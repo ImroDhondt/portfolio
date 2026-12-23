@@ -21,7 +21,7 @@ const { routeTo } = useLocale()
   position: sticky;
   top: 0;
   z-index: 20;
-  background-color: color-mix(in srgb, var(--bg) 78%, transparent);
+  background-color: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(14px);
 }
 
@@ -36,7 +36,8 @@ const { routeTo } = useLocale()
 
 .header__brand {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
+  min-height: 44px;
   gap: var(--space-3);
   text-decoration: none;
   color: var(--text);

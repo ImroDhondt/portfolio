@@ -10,25 +10,22 @@
   color: var(--ink);
 }
 
-/* Primary: mirror foil with dark ink. --lx and --ly come from useFoil. */
+/* Primary: foil in three cool tones, with dark ink. --lx and --ly come from useFoil. */
 .finish--primary {
   --ink: #05191c;
   --ink-soft: #16393d;
   background:
     radial-gradient(
       circle 190px at calc(var(--lx, 0.5) * 100vw) calc(var(--ly, 0.3) * 100vh),
-      rgb(255 255 255 / 0.85),
+      rgb(255 255 255 / 0.42),
       transparent
     ),
     repeating-linear-gradient(
       112deg,
-      #9df5e8 0,
-      #b4d3ff 70px,
-      #d6c2ff 130px,
-      #ffc9dc 190px,
-      #ffeab0 250px,
-      #bdf7cf 310px,
-      #9df5e8 370px
+      #a9ddd3 0,
+      #b3cae4 130px,
+      #c5bee2 250px,
+      #a9ddd3 370px
     );
   background-position:
     0 0,
@@ -37,7 +34,7 @@
     100% 100%,
     1600px 100%;
   box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.75),
+    inset 0 0 0 1px rgb(255 255 255 / 0.5),
     inset 0 -3px 0 rgb(5 40 45 / 0.22),
     0 -5px 14px -4px rgb(1 10 12 / 0.6);
 }
@@ -66,7 +63,11 @@
   --ink: #f3e7c4;
   --ink-soft: #cbbf9d;
   background: #0a2024;
+  box-shadow: 0 -5px 14px -4px rgb(1 10 12 / 0.65);
+}
+
+/* The pencil line gives way to the focus ring. */
+.finish--learning:not(:focus-visible) {
   outline: 1.5px dashed #cbbf9d;
   outline-offset: -2px;
-  box-shadow: 0 -5px 14px -4px rgb(1 10 12 / 0.65);
 }

@@ -10,7 +10,7 @@
   overflow: hidden;
   border-radius: calc(var(--radius) + 6px);
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--hue) 34%, transparent),
+    0 0 0 1px var(--border),
     0 24px 50px -24px var(--shadow);
   transition:
     box-shadow 300ms ease,
@@ -19,10 +19,10 @@
 
 .entry:hover,
 .entry:focus-within {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
   box-shadow:
-    0 0 0 1.5px var(--hue),
-    0 36px 70px -26px color-mix(in srgb, var(--hue) 42%, black);
+    0 0 0 1px var(--border-strong),
+    0 32px 60px -26px black;
 }
 
 /* The art keeps clear of the text and melts into the petrol of the card. */
@@ -39,14 +39,21 @@
 .entry__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, var(--deep) 35%, rgb(10 35 40 / 0.82) 47%, transparent 70%);
+  display: none;
 }
 
 .entry__body {
   position: relative;
   display: grid;
   gap: var(--space-2);
-  padding: var(--space-5);
+  /* The shade belongs to the text, so it always reaches above the first line. */
+  padding: var(--space-9) var(--space-5) var(--space-5);
+  background: linear-gradient(transparent, rgb(10 35 40 / 0.9) 5.5rem, var(--deep) 9rem);
+}
+
+/* A badge can land on a bright part of the picture. */
+.entry__meta :deep(.badge) {
+  background-color: var(--deep);
 }
 
 .entry__meta {
@@ -61,8 +68,8 @@
 
 .entry__title {
   font-size: var(--text-2xl);
-  font-weight: 800;
-  line-height: 1;
+  font-weight: var(--speak-weight);
+  line-height: 1.05;
 }
 
 /* The whole card is clickable, but only the title is a real link. */
@@ -93,11 +100,11 @@
 }
 
 .entry--feature {
-  min-height: 560px;
+  min-height: 500px;
 }
 
 .entry--feature .entry__title {
-  font-size: clamp(2.2rem, 1.2rem + 4.4vw, 5rem);
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem);
 }
 
 .entry--feature .entry__summary {
@@ -117,18 +124,21 @@
 
   .entry--feature .entry__scrim,
   .entry--wide .entry__scrim {
+    display: block;
     background: linear-gradient(to right, var(--deep) 36.5%, rgb(10 35 40 / 0.7) 47%, transparent 66%);
   }
 
   .entry--feature .entry__body {
-    max-width: 56%;
+    max-width: 51%;
     gap: var(--space-4);
+    background: none;
     padding: var(--space-8) var(--space-7);
   }
 
   .entry--wide .entry__body {
     max-width: 54%;
     gap: var(--space-3);
+    background: none;
     padding: var(--space-6);
   }
 }
@@ -137,7 +147,16 @@
 @media (max-width: 719px) {
   .entry,
   .entry--feature {
-    min-height: 470px;
+    min-height: 560px;
+  }
+
+  .entry__art {
+    bottom: 46%;
+  }
+
+  .entry__body {
+    padding: var(--space-7) var(--space-4) var(--space-5);
+    background: linear-gradient(transparent, rgb(10 35 40 / 0.94) 3.5rem, var(--deep) 6rem);
   }
 
   .entry:hover,

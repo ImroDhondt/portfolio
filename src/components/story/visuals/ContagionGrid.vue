@@ -240,7 +240,7 @@ onBeforeUnmount(() => {
   font-weight: 800;
   font-stretch: 120%;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   line-height: 1.1;
   color: var(--muted);
 }

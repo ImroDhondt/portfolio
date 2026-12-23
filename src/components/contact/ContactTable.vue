@@ -38,11 +38,11 @@ const compact = computed(() => props.heading === 'p')
 
 .table__statement {
   max-width: 13ch;
-  font-size: clamp(2.5rem, 1.35rem + 4.9vw, 5.1rem);
-  font-weight: 850;
+  font-size: clamp(2.3rem, 1.35rem + 3.9vw, 4.6rem);
+  font-weight: 820;
   font-stretch: 122%;
   line-height: 0.95;
-  letter-spacing: -0.042em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -64,16 +64,6 @@ const compact = computed(() => props.heading === 'p')
   width: min(72%, 330px);
   margin-block: var(--space-5);
   transform: rotate(4deg);
-}
-
-/* The place on the table where this card belongs. */
-.table__ace::before {
-  content: '';
-  position: absolute;
-  inset: -5%;
-  border: 2px dashed var(--border-strong);
-  border-radius: 34px;
-  transform: rotate(-9deg);
 }
 
 @media (min-width: 620px) {
@@ -101,7 +91,7 @@ const compact = computed(() => props.heading === 'p')
   }
 
   .table__statement {
-    font-size: clamp(3.4rem, 5.3vw, 5rem);
+    font-size: clamp(3rem, 4.8vw, 4.5rem);
   }
 
   .table__channels {
@@ -113,7 +103,7 @@ const compact = computed(() => props.heading === 'p')
   }
 
   .table--compact .table__statement {
-    font-size: clamp(3rem, 4.6vw, 4.3rem);
+    font-size: clamp(2.4rem, 3.6vw, 3.4rem);
   }
 }
 </style>

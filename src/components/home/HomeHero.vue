@@ -46,7 +46,7 @@ onMounted(() => {
     gsap
       .timeline({ onComplete: () => stretchNearPointer(letters) })
       .from(letters, { yPercent: 115, duration: 1.1, ease: 'expo.out', stagger: 0.035 })
-      .fromTo(letters, { '--w': 62 }, { '--w': REST, duration: 1.3, ease: 'elastic.out(1, 0.7)', stagger: 0.035 }, 0.1)
+      .fromTo(letters, { '--w': 62 }, { '--w': REST, duration: 1.1, ease: 'expo.out', stagger: 0.035 }, 0.1)
       .from('.hero__side > *', { y: 24, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08 }, 0.35)
   }, root.value!)
 })

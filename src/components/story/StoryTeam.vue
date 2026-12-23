@@ -72,11 +72,11 @@ useScene(root, () => {
 }
 
 .team__row dt {
-  font-size: clamp(2.4rem, 1rem + 5.2vw, 6rem);
-  font-weight: 820;
-  font-stretch: 125%;
-  letter-spacing: -0.045em;
-  line-height: 0.95;
+  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3.4rem);
+  font-weight: var(--speak-weight);
+  font-stretch: var(--speak-width);
+  letter-spacing: var(--speak-tracking);
+  line-height: 1.05;
   color: var(--text-soft);
 }
 

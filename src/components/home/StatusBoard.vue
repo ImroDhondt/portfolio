@@ -3,16 +3,14 @@ import { useI18n } from 'vue-i18n'
 import { useLocale } from '@/composables/useLocale'
 import { profile } from '@/data/profile'
 import { vReveal } from '@/directives/reveal'
-import SystemMap from './SystemMap.vue'
 
-/** What Imro is doing right now, next to the map of areas he works in. */
+/** What Imro is doing right now. */
 const { t } = useI18n()
 const { text } = useLocale()
 </script>
 
 <template>
-  <div class="board">
-    <div v-reveal class="board__text">
+  <div v-reveal class="board">
       <p class="board__intro">{{ text(profile.shortIntro) }}</p>
       <dl class="board__rows">
         <div v-for="row in profile.statusRows" :key="row.key" class="board__row">
@@ -20,16 +18,14 @@ const { text } = useLocale()
           <dd>{{ text(row.value) }}</dd>
         </div>
       </dl>
-    </div>
-    <SystemMap v-reveal="1" />
   </div>
 </template>
 
 <style scoped>
 .board {
   display: grid;
-  gap: var(--space-7);
-  align-items: center;
+  gap: var(--space-6);
+  align-items: start;
 }
 
 @media (min-width: 900px) {
@@ -46,7 +42,6 @@ const { text } = useLocale()
 
 .board__rows {
   display: grid;
-  margin-top: var(--space-5);
 }
 
 .board__row {

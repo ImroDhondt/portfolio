@@ -6,7 +6,7 @@ import { featuredProjects } from '@/data/projects'
 import SectionHeading from '@/components/common/SectionHeading.vue'
 import HomeHero from '@/components/home/HomeHero.vue'
 import ProjectArchive from '@/components/project/ProjectArchive.vue'
-import TechMarquee from '@/components/home/TechMarquee.vue'
+import TechLine from '@/components/home/TechLine.vue'
 import StatusBoard from '@/components/home/StatusBoard.vue'
 import EdgeCaseDrop from '@/components/project/EdgeCaseDrop.vue'
 import CapabilityMatrix from '@/components/home/CapabilityMatrix.vue'
@@ -35,10 +35,8 @@ useSeo({
         </RouterLink>
       </div>
       <ProjectArchive :projects="featuredProjects" />
-      <p class="swipe-hint" aria-hidden="true">{{ t('home.swipeHint') }} →</p>
+      <TechLine class="section__techs" />
     </section>
-
-    <TechMarquee />
 
     <section class="container section" aria-labelledby="demo-title">
       <EdgeCaseDrop title-id="demo-title" link />
@@ -98,7 +96,14 @@ useSeo({
   color: var(--text-soft);
 }
 
+.section__techs {
+  margin-top: var(--space-6);
+}
+
 .section__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: 550;
   font-size: var(--text-sm);
   text-decoration: none;

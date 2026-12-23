@@ -24,7 +24,7 @@ useScene(root, (el) => {
   gsap.from('.split__contract', {
     scale: 0,
     rotate: -50,
-    ease: 'back.out(1.6)',
+    ease: 'power3.out',
     duration: 0.8,
     scrollTrigger: { trigger: el, start: 'top 32%', once: true },
   })
@@ -64,11 +64,11 @@ useScene(root, (el) => {
 }
 
 .split__words h2 {
-  font-size: clamp(2.1rem, 1.2rem + 3.9vw, 5rem);
-  font-weight: 790;
-  font-stretch: 118%;
-  letter-spacing: -0.038em;
-  line-height: 1;
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.5rem);
+  font-weight: var(--speak-weight);
+  font-stretch: var(--speak-width);
+  letter-spacing: var(--speak-tracking);
+  line-height: 1.06;
 }
 
 .split__words p {
@@ -86,7 +86,7 @@ useScene(root, (el) => {
   display: grid;
   align-content: center;
   gap: var(--space-4);
-  min-height: clamp(340px, 44vw, 660px);
+  min-height: clamp(300px, 32vw, 500px);
   padding: clamp(1.5rem, 5vw, 5rem);
 }
 
@@ -95,10 +95,10 @@ useScene(root, (el) => {
 }
 
 .half__runtime {
-  font-size: clamp(3.4rem, 8vw, 9rem);
+  font-size: clamp(2.6rem, 5vw, 5rem);
   font-weight: 830;
   font-stretch: 125%;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.03em;
   line-height: 0.9;
   white-space: nowrap;
 }
@@ -110,7 +110,7 @@ useScene(root, (el) => {
 }
 
 .half--left {
-  background-color: var(--hue);
+  background-color: color-mix(in oklab, var(--hue) 84%, #1d4c53);
   color: var(--bg);
 }
 

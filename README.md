@@ -41,7 +41,7 @@ tests/                 content rules and filter behaviour
 | p5.js | `sketches/drop.ts`, a playable round of Edge Case |
 | GSAP | dealing the cards, the name in the hero, scroll entrances |
 | Motion (`motion-v`) | page changes, navigation pill, filter layout, buttons |
-| Magic UI | Marquee, Border Beam, Magic Card and Animated Beam. Magic UI is React only, so these are small Vue versions in `components/magic`, `base.css` and `SystemMap.vue` |
+| Magic UI | Magic Card. Magic UI is React only, so this is a small Vue version: `v-spotlight` and `.spotlight` in `base.css` |
 
 - three.js and p5.js load on demand, and drawing stops when a canvas is off screen.
 - Without WebGL the same art is shown as plain pictures. With reduced motion everything is still.

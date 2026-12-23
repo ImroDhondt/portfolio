@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { projects } from '@/data/projects'
 import { archiveEntry } from '@/data/archive'
@@ -19,6 +19,13 @@ const played = computed(() =>
   projects.filter((project) => skills.some((skill) => skill.evidence.includes(project.slug))),
 )
 
+const filtered = computed(() => {
+  const { suit, level, project, query } = props.state
+  return Boolean(suit || level || project || query)
+})
+/** Suits and projects stay folded until someone asks for them. */
+const open = ref(false)
+
 function toggle(key: 'suit' | 'project', value: string) {
   emit('change', { [key]: props.state[key] === value ? null : value })
 }
@@ -27,12 +34,9 @@ function toggle(key: 'suit' | 'project', value: string) {
 <template>
   <div class="controls">
     <div class="controls__top">
-      <button type="button" class="deck" @click="emit('deal')">
-        <span class="deck__pile" aria-hidden="true" data-deck>
-          <span v-for="i in 4" :key="i" class="deck__card"></span>
-        </span>
-        {{ t('skillsPage.dealAll') }}
-      </button>
+      <span class="deck" aria-hidden="true" data-deck>
+        <span v-for="i in 4" :key="i" class="deck__card"></span>
+      </span>
 
       <div class="search">
         <label class="search__label" for="skill-search">{{ t('skillsPage.search') }}</label>
@@ -67,40 +71,48 @@ function toggle(key: 'suit' | 'project', value: string) {
           </button>
         </div>
       </div>
-    </div>
 
-    <div class="suits" role="group" :aria-label="t('skillsPage.suitsLabel')">
-      <button
-        v-for="suit in SKILL_GROUPS"
-        :key="suit"
-        type="button"
-        class="suit"
-        :style="{ '--hue': suits[suit].hue }"
-        :aria-pressed="state.suit === suit"
-        @click="toggle('suit', suit)"
-      >
-        <SuitMark :suit="suit" cut class="suit__mark" />
-        <span>{{ t(`skillsPage.suit.${suit}`) }}</span>
+      <button type="button" class="button more" :aria-expanded="open" aria-controls="skill-filters" @click="open = !open">
+        {{ t('skillsPage.moreFilters') }}
+        <svg class="more__sign" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" /></svg>
       </button>
     </div>
 
-    <div class="projects" role="group" :aria-label="t('skillsPage.projectsLabel')">
-      <button
-        v-for="project in played"
-        :key="project.slug"
-        type="button"
-        class="project"
-        :style="{ '--hue': archiveEntry(project.slug).hue }"
-        :aria-pressed="state.project === project.slug"
-        @click="toggle('project', project.slug)"
-      >
-        <img :src="`${base}art/${project.slug}/small.webp`" alt="" width="32" height="42" />
-        <span>{{ project.title }}</span>
-      </button>
+    <div v-show="open" id="skill-filters" class="filters">
+      <div class="suits" role="group" :aria-label="t('skillsPage.suitsLabel')">
+        <button
+          v-for="suit in SKILL_GROUPS"
+          :key="suit"
+          type="button"
+          class="suit"
+          :style="{ '--hue': suits[suit].hue }"
+          :aria-pressed="state.suit === suit"
+          @click="toggle('suit', suit)"
+        >
+          <SuitMark :suit="suit" cut class="suit__mark" />
+          <span>{{ t(`skillsPage.suit.${suit}`) }}</span>
+        </button>
+      </div>
+
+      <div class="projects" role="group" :aria-label="t('skillsPage.projectsLabel')">
+        <button
+          v-for="project in played"
+          :key="project.slug"
+          type="button"
+          class="project"
+          :style="{ '--hue': archiveEntry(project.slug).hue }"
+          :aria-pressed="state.project === project.slug"
+          @click="toggle('project', project.slug)"
+        >
+          <img :src="`${base}art/${project.slug}/small.webp`" alt="" width="32" height="42" />
+          <span>{{ project.title }}</span>
+        </button>
+      </div>
     </div>
 
     <p class="controls__status">
       <strong aria-live="polite">{{ t('skillsPage.onTable', count) }}</strong>
+      <button v-if="filtered" type="button" class="clear" @click="emit('deal')">{{ t('projects.clearFilters') }}</button>
       <span>{{ t('skillsPage.caveatNote') }}</span>
     </p>
   </div>
@@ -119,50 +131,66 @@ function toggle(key: 'suit' | 'project', value: string) {
 
 /* The rest of the deck. Cards are dealt from here and swept back to it. */
 .deck {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  min-height: 72px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-weight: 650;
-  text-align: left;
-  cursor: pointer;
-}
-
-.deck:hover {
-  color: var(--cyan-bright);
-}
-
-.deck__pile {
   position: relative;
+  display: none;
   flex: none;
-  width: 50px;
-  height: 68px;
+  width: 38px;
+  height: 52px;
+  margin-inline: 4px;
 }
 
 .deck__card {
   position: absolute;
   inset: 0;
-  border: 1px solid #5fa39f;
-  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
   background:
-    radial-gradient(circle at center, var(--cyan) 0 4px, #0d3238 4.5px 8px, transparent 8.5px),
-    repeating-linear-gradient(45deg, #5fd8cb38 0 1.5px, transparent 1.5px 6px),
-    repeating-linear-gradient(-45deg, #5fd8cb38 0 1.5px, transparent 1.5px 6px),
+    radial-gradient(circle at center, var(--cyan) 0 3px, transparent 3.5px),
     #12424a;
   box-shadow: inset 0 0 0 3px #0d3238;
-  transition: transform 320ms var(--ease-out);
 }
 
-.deck__card:nth-child(1) { transform: translate(-3px, 5px) rotate(-7deg); }
-.deck__card:nth-child(2) { transform: translate(2px, 2px) rotate(4deg); }
+.deck__card:nth-child(1) { transform: translate(-2px, 3px) rotate(-6deg); }
+.deck__card:nth-child(2) { transform: translate(1px, 1px) rotate(3deg); }
 .deck__card:nth-child(3) { transform: rotate(-2deg); }
-.deck__card:nth-child(4) { transform: translate(1px, -3px) rotate(1deg); }
-.deck:hover .deck__card:nth-child(1) { transform: translate(-8px, 6px) rotate(-16deg); }
-.deck:hover .deck__card:nth-child(2) { transform: translate(8px, 3px) rotate(12deg); }
-.deck:hover .deck__card:nth-child(4) { transform: translate(0, -7px) rotate(-3deg); }
+.deck__card:nth-child(4) { transform: translate(1px, -2px) rotate(1deg); }
+
+.more {
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+.more__sign {
+  width: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 260ms var(--ease-out);
+}
+
+.more[aria-expanded='true'] .more__sign {
+  rotate: 180deg;
+}
+
+.filters {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.clear {
+  min-height: 44px;
+  margin-block: -11px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 650;
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
 
 .search__label,
 .arrange__label {
@@ -253,16 +281,20 @@ function toggle(key: 'suit' | 'project', value: string) {
   border: 0;
   border-radius: 12px;
   background: none;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--text-soft);
   cursor: pointer;
 }
 
 .suit__mark {
-  font-size: 28px;
+  font-size: 24px;
+  color: var(--muted);
+  transition: color 200ms ease;
+}
+
+.suit[aria-pressed='true'] .suit__mark {
   color: var(--hue);
-  transition: transform 420ms var(--ease-spring);
 }
 
 .suit[aria-pressed='true'] {
@@ -335,7 +367,7 @@ function toggle(key: 'suit' | 'project', value: string) {
   }
 
   .suit:hover .suit__mark {
-    transform: translateY(-4px) scale(1.12);
+    color: var(--hue);
   }
 
   .project:hover {
@@ -346,9 +378,9 @@ function toggle(key: 'suit' | 'project', value: string) {
 
 @media (min-width: 820px) {
   .controls__top {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
     align-items: end;
-    gap: var(--space-6);
+    gap: var(--space-5);
   }
 
   .suits {
@@ -360,7 +392,15 @@ function toggle(key: 'suit' | 'project', value: string) {
   }
 
   .suit__mark {
-    font-size: 34px;
+    font-size: 28px;
+  }
+
+  .deck {
+    display: block;
+  }
+
+  .more {
+    min-height: 50px;
   }
 }
 

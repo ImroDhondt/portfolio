@@ -55,14 +55,6 @@
     "evidenceFrom": "Evidence:",
     "learningQueue": "Learning queue · {count} items",
     "contactHeadline": "Open a conversation.",
-    "map": {
-      "label": "Map of the areas I work in: web, Android, distributed systems, game development and deployment.",
-      "web": "Web",
-      "android": "Android",
-      "distributed": "Distributed",
-      "gamedev": "Games",
-      "deployment": "Deployment"
-    },
     "timeline": {
       "label": "Path so far",
       "interest": "Early interest in computers and how software is made",

@@ -162,7 +162,7 @@ const seats = Array.from({ length: 60 }, (_, i) => ({
   background-color: color-mix(in srgb, var(--hue) 30%, #0c2236);
   box-shadow: inset 0 -5px 0 rgb(3 14 24 / 0.45);
   transform: translateY(var(--bend));
-  transition: background-color 420ms ease, transform 520ms var(--ease-spring);
+  transition: background-color 420ms ease, transform 520ms var(--ease-out);
 }
 
 .seat--held {
@@ -303,7 +303,7 @@ const seats = Array.from({ length: 60 }, (_, i) => ({
 
 .till__tickets--on .ticket {
   transform: rotate(calc((var(--n) - 2) * 5deg));
-  transition: transform 700ms var(--ease-spring) calc(var(--n) * 110ms);
+  transition: transform 700ms var(--ease-out) calc(var(--n) * 110ms);
 }
 
 .flow__foot {

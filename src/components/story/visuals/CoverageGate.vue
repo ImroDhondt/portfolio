@@ -30,10 +30,10 @@ const lit = computed(() => Math.round(part(progress.value, 0, 0.92) * 95))
   /* The number ends where the gate stands. */
   margin-right: 5%;
   text-align: right;
-  font-size: clamp(6rem, 27vw, 27rem);
-  font-weight: 850;
+  font-size: clamp(4.5rem, 15vw, 13rem);
+  font-weight: 820;
   font-stretch: 125%;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.03em;
   line-height: 0.76;
   color: color-mix(in srgb, var(--hue) 34%, #0c272b);
   transition: color 420ms ease;

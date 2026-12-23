@@ -61,11 +61,11 @@ useSeo({
 }
 
 .projects__title {
-  font-size: clamp(3.2rem, 1.6rem + 5.6vw, 6.5rem);
-  font-weight: 850;
+  font-size: clamp(2.8rem, 1.8rem + 3.4vw, 4.75rem);
+  font-weight: 820;
   font-stretch: 125%;
   line-height: 0.9;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
 }
 
 .projects__intro {
@@ -102,7 +102,7 @@ useSeo({
   }
 
   .projects__title {
-    font-size: 4rem;
+    font-size: 3.4rem;
   }
 
   .projects__intro {

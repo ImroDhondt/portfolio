@@ -135,7 +135,7 @@ defineExpose({ show })
   justify-content: space-between;
   gap: var(--space-5) var(--space-7);
   padding: clamp(1.5rem, 3.5vw, 3.25rem);
-  border: 2px solid var(--border-strong);
+  border: 1px solid var(--border-strong);
   border-radius: clamp(20px, 2.4vw, 32px);
   background-color: color-mix(in srgb, var(--surface) 82%, transparent);
   cursor: pointer;
@@ -148,7 +148,7 @@ defineExpose({ show })
 }
 
 .details__summary:hover {
-  border-color: var(--hue);
+  border-color: var(--cyan);
   background-color: var(--surface-elevated);
 }
 
@@ -158,11 +158,11 @@ defineExpose({ show })
 }
 
 .details__title {
-  font-size: clamp(2.1rem, 1.2rem + 3.2vw, 4.4rem);
-  font-weight: 800;
-  font-stretch: 120%;
-  letter-spacing: -0.04em;
-  line-height: 1;
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.5rem);
+  font-weight: var(--speak-weight);
+  font-stretch: var(--speak-width);
+  letter-spacing: var(--speak-tracking);
+  line-height: 1.06;
 }
 
 .details__hint {
@@ -177,8 +177,8 @@ defineExpose({ show })
   gap: var(--space-3);
   min-height: 48px;
   padding-inline: var(--space-5);
-  border-radius: var(--radius-pill);
-  background-color: var(--hue);
+  border-radius: var(--radius-sm);
+  background-color: var(--cyan);
   color: var(--bg);
   font-weight: 650;
 }

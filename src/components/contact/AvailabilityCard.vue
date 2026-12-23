@@ -101,18 +101,10 @@ onBeforeUnmount(() => context?.revert())
   inset: -45%;
   background: repeating-conic-gradient(
     from 0deg at 50% 50%,
-    var(--motif-edge) 0 8deg,
-    #07262b 8deg 17.14deg,
-    var(--motif-keepers) 17.14deg 25.14deg,
-    #07262b 25.14deg 34.28deg,
-    var(--cyan) 34.28deg 42.28deg,
-    #07262b 42.28deg 51.42deg,
-    var(--blue) 51.42deg 59.42deg,
-    #07262b 59.42deg 68.56deg,
-    var(--motif-freeze) 68.56deg 76.56deg,
-    #07262b 76.56deg 85.7deg,
-    var(--motif-ghost) 85.7deg 93.7deg,
-    #07262b 93.7deg 102.857deg
+    color-mix(in oklab, var(--cyan) 72%, #07262b) 0 8deg,
+    #07262b 8deg 18deg,
+    color-mix(in oklab, var(--motif-keepers) 72%, #07262b) 18deg 26deg,
+    #07262b 26deg 36deg
   );
 }
 
@@ -134,6 +126,7 @@ onBeforeUnmount(() => context?.revert())
   font-weight: 900;
   font-stretch: 125%;
   line-height: 0.76;
+  /* Lettering drawn to fit the window, not running text. */
   letter-spacing: -0.06em;
   color: #f7fffc;
   text-shadow:

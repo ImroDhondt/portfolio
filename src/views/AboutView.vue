@@ -10,7 +10,7 @@ import LessonStack from '@/components/about/LessonStack.vue'
 import LitText from '@/components/about/LitText.vue'
 import ProudScenes from '@/components/about/ProudScenes.vue'
 import StudyYears from '@/components/about/StudyYears.vue'
-import TeamHand from '@/components/about/TeamHand.vue'
+import TeamList from '@/components/about/TeamList.vue'
 
 const { t } = useI18n()
 const { text, routeTo } = useLocale()
@@ -39,17 +39,13 @@ const intro = computed(() => {
     </header>
 
     <div class="focus">
-      <LitText
-        v-for="(paragraph, i) in intro.rest"
-        :key="i"
-        :class="i === 0 ? 'focus__main' : 'focus__side'"
-        :text="paragraph"
-      />
+      <LitText v-if="intro.rest[0]" class="focus__main" :text="intro.rest[0]" />
+      <p v-for="paragraph in intro.rest.slice(1)" :key="paragraph" class="focus__side">{{ paragraph }}</p>
     </div>
 
     <JourneyTrail />
     <LessonStack />
-    <TeamHand />
+    <TeamList />
     <ProudScenes />
     <StudyYears />
 
@@ -68,7 +64,7 @@ const intro = computed(() => {
   display: grid;
   /* `clip` keeps sticky working, `hidden` would not. */
   overflow-x: clip;
-  gap: clamp(6rem, 12vw, 10rem);
+  gap: clamp(5rem, 9vw, 8rem);
   grid-template-columns: minmax(0, 1fr);
   padding-block: var(--space-6) var(--space-9);
 }
@@ -79,11 +75,11 @@ const intro = computed(() => {
 }
 
 .hero h1 {
-  font-size: clamp(2.05rem, 1.3rem + 3vw, 4rem);
+  font-size: clamp(2rem, 1.3rem + 2.7vw, 3.75rem);
   font-weight: 820;
   font-stretch: 116%;
   line-height: 1.01;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
   text-wrap: pretty;
 }
 
@@ -105,9 +101,9 @@ const intro = computed(() => {
 }
 
 .focus__main {
-  font-size: clamp(1.4rem, 1rem + 1.9vw, 2.5rem);
-  font-weight: 700;
-  font-stretch: 108%;
+  font-size: clamp(1.3rem, 1rem + 1.3vw, 2.1rem);
+  font-weight: 620;
+  font-stretch: 104%;
   line-height: 1.18;
   letter-spacing: -0.03em;
 }
@@ -124,8 +120,8 @@ const intro = computed(() => {
 
 .ending p {
   max-width: 24em;
-  font-size: clamp(1.4rem, 1rem + 1.6vw, 2.2rem);
-  font-weight: 700;
+  font-size: clamp(1.3rem, 1rem + 1.2vw, 1.9rem);
+  font-weight: 640;
   font-stretch: 108%;
   line-height: 1.2;
   letter-spacing: -0.028em;

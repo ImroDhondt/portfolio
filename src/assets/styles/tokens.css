@@ -19,10 +19,10 @@
   --muted: #93afad;
 
   /* Accents */
-  --cyan: #51e3d1;
-  --cyan-bright: #7cfff0;
-  --blue: #7aa2f7;
-  --warning: #f2cc60;
+  --cyan: #62d8c8;
+  --cyan-bright: #9af0e4;
+  --blue: #88a7e8;
+  --warning: #dec57a;
   --error: #ff7184;
   --success: #63e6be;
 
@@ -30,17 +30,17 @@
    * Per-project motif hues. Each archive entry gets one quiet secondary
    * colour for its drawing; cyan stays the brand accent for interaction.
    */
-  --motif-edge: #ff6f8a;
-  --motif-keepers: #ffc45c;
+  --motif-edge: #ee8396;
+  --motif-keepers: #e6bd76;
   --motif-qhse: var(--cyan);
   --motif-howestprime: var(--blue);
-  --motif-freeze: #8fd9ff;
+  --motif-freeze: #9ccfe8;
   --motif-adria: var(--warning);
-  --motif-ghost: #b7a6ff;
+  --motif-ghost: #b6abea;
 
   /* Translucent accents for backgrounds and glows */
-  --cyan-dim: rgba(81, 227, 209, 0.12);
-  --cyan-faint: rgba(81, 227, 209, 0.06);
+  --cyan-dim: rgba(98, 216, 200, 0.12);
+  --cyan-faint: rgba(98, 216, 200, 0.06);
   --shadow: rgba(1, 10, 12, 0.6);
 
   /* Typography */
@@ -56,12 +56,20 @@
   --text-xl: 1.375rem;
   --text-2xl: clamp(1.75rem, 1.35rem + 1.6vw, 2.6rem);
   --text-3xl: clamp(1.9rem, 1.4rem + 2.2vw, 2.9rem);
-  --text-4xl: clamp(2.4rem, 1.6rem + 3.6vw, 4.25rem);
+  --text-4xl: clamp(1.75rem, 1.3rem + 2vw, 3rem);
+
+  /*
+   * Three voices. One line per page shouts (820, wide); section headings
+   * speak in the voice below; everything else is quiet.
+   */
+  --speak-weight: 700;
+  --speak-width: 110%;
+  --speak-tracking: -0.025em;
   --tracking-label: 0.12em;
 
   --leading-tight: 1.2;
   --leading-normal: 1.6;
-  --measure: 68ch;
+  --measure: 56ch;
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -81,7 +89,6 @@
   --border-width: 1px;
   --transition: 160ms ease;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: linear(0, 0.36 8%, 0.88 18%, 1.08 26%, 1.12 32%, 1.06 44%, 0.99 58%, 0.99 72%, 1);
   --container: 1240px;
   --container-narrow: 820px;
 }

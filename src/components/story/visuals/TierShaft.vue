@@ -83,10 +83,10 @@ const floor = computed(() => Math.min(5, Math.floor(progress.value * 6)))
 
 .floor__name,
 .floor__points {
-  color: var(--tier);
+  color: color-mix(in oklab, var(--tier) 72%, white);
   font-weight: 800;
   font-stretch: 125%;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   line-height: 1;
   transition: opacity 400ms ease;
 }
@@ -103,7 +103,7 @@ const floor = computed(() => Math.min(5, Math.floor(progress.value * 6)))
 
 .floor:not(.floor--lit) .floor__name,
 .floor:not(.floor--lit) .floor__points {
-  opacity: 0.62;
+  opacity: 0.85;
 }
 
 .shaft__thread {

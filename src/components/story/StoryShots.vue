@@ -125,11 +125,11 @@ useScene(root, () => {
 }
 
 .shots__head h2 {
-  font-size: clamp(2.1rem, 1.2rem + 3.9vw, 5rem);
-  font-weight: 790;
-  font-stretch: 118%;
-  letter-spacing: -0.038em;
-  line-height: 1;
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.5rem);
+  font-weight: var(--speak-weight);
+  font-stretch: var(--speak-width);
+  letter-spacing: var(--speak-tracking);
+  line-height: 1.06;
 }
 
 .shots__head p {
@@ -163,15 +163,14 @@ useScene(root, () => {
   background-color: #1c454b;
   box-shadow:
     0 0 0 1.5px color-mix(in srgb, var(--hue) 60%, transparent) inset,
-    0 60px 80px -40px rgb(1 10 12 / 0.9),
-    0 0 120px -30px color-mix(in srgb, var(--hue) 45%, transparent);
+    0 60px 80px -40px rgb(1 10 12 / 0.9);
   transform-style: preserve-3d;
   transition: background-color 260ms ease;
 }
 
 .shot__button:hover .shot__screen,
 .shot__button:focus-visible .shot__screen {
-  background-color: var(--hue);
+  background-color: var(--border-strong);
 }
 
 .shot__screen img {
@@ -225,11 +224,11 @@ useScene(root, () => {
     margin-inline: calc(-1 * clamp(18px, 2vw, 34px));
     perspective: none;
     transform: translateX(calc((1 - var(--spread)) * var(--n) * -62%)) translateY(calc(var(--n) * var(--n) * var(--spread) * 15px))
-      rotate(calc(var(--n) * var(--spread) * 5.5deg));
+      rotate(calc(var(--n) * var(--spread) * 3.5deg));
   }
 
   .shots--phones .shot__screen {
-    transition: transform 460ms var(--ease-spring), background-color 260ms ease;
+    transition: transform 460ms var(--ease-out), background-color 260ms ease;
   }
 
   /* The one under the pointer comes up out of the hand. */
@@ -240,7 +239,7 @@ useScene(root, () => {
 
   .shots--phones .shot__button:hover .shot__screen,
   .shots--phones .shot__button:focus-visible .shot__screen {
-    transform: translateY(-34px) scale(1.05);
+    transform: translateY(-22px);
   }
 
   .shots--phones .shot__caption {

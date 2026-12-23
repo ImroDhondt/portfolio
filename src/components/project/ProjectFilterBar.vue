@@ -102,7 +102,6 @@ function onTech(event: Event) {
 .filters__tabs {
   display: flex;
   gap: 2px;
-  margin-left: -13px;
 }
 
 .tab {
@@ -192,7 +191,18 @@ function onTech(event: Event) {
   text-underline-offset: 0.25em;
 }
 
-@media (max-width: 1439px) {
+@media (min-width: 1240px) and (max-width: 1480px) {
+  .tab {
+    padding-inline: 9px;
+    font-size: 0.94rem;
+  }
+
+  .pick {
+    width: 9rem;
+  }
+}
+
+@media (max-width: 1239px) {
   .filters {
     display: grid;
     justify-content: stretch;
@@ -200,7 +210,7 @@ function onTech(event: Event) {
 
   .filters__tabs {
     margin-inline: calc(-1 * var(--space-4));
-    padding-inline: var(--space-2);
+    padding-inline: var(--space-4);
     overflow-x: auto;
     scrollbar-width: none;
     /* The last tab fades out, so it is clear that the row goes on. */

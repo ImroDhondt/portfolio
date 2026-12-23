@@ -57,21 +57,19 @@ const words = computed(() => text(props.beat.title).split(' '))
 const root = ref<HTMLElement | null>(null)
 useScene(root, (el) => {
   gsap.from('.beat__word', {
-    yPercent: 70,
+    yPercent: 35,
     opacity: 0,
-    rotate: 3,
-    duration: 0.9,
-    stagger: 0.035,
+    duration: 0.8,
+    stagger: 0.02,
     ease: 'expo.out',
     clearProps: 'transform,opacity',
     scrollTrigger: { trigger: '.beat__title', start: 'top 88%', once: true },
   })
   if (el.classList.contains('beat--field')) {
-    // A large card laid on the table: it lands flat as it arrives.
+    // The panel settles as it arrives.
     gsap.from('.beat__inner', {
-      rotate: 4,
-      scale: 0.88,
-      y: 90,
+      scale: 0.97,
+      y: 40,
       ease: 'none',
       scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 30%', scrub: 0.4 },
     })
@@ -114,11 +112,11 @@ useScene(root, (el) => {
 }
 
 .beat__title {
-  font-size: clamp(2.1rem, 1.2rem + 3.9vw, 5rem);
-  font-weight: 790;
-  font-stretch: 118%;
-  letter-spacing: -0.038em;
-  line-height: 1;
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.5rem);
+  font-weight: var(--speak-weight);
+  font-stretch: var(--speak-width);
+  letter-spacing: var(--speak-tracking);
+  line-height: 1.06;
 }
 
 .beat__word {
@@ -159,10 +157,9 @@ useScene(root, (el) => {
 
 .beat--voice .beat__title {
   max-width: 21ch;
-  font-size: clamp(1.85rem, 0.75rem + 4.7vw, 5.6rem);
-  font-stretch: 110%;
-  line-height: 1.04;
-  color: var(--hue);
+  font-size: clamp(1.75rem, 1.1rem + 2.9vw, 3.9rem);
+  font-stretch: 106%;
+  line-height: 1.12;
 }
 
 /* The colour of the project fills a card as wide as the table. */
@@ -171,7 +168,7 @@ useScene(root, (el) => {
   max-width: none;
   padding: clamp(2.25rem, 6vw, 6rem) clamp(1.25rem, 5vw, 5.5rem);
   border-radius: clamp(24px, 3.4vw, 48px);
-  background-color: var(--hue);
+  background-color: color-mix(in oklab, var(--hue) 84%, #1d4c53);
   color: var(--bg);
   box-shadow: 0 50px 90px -40px rgb(1 10 12 / 0.8);
 }
@@ -220,7 +217,7 @@ useScene(root, (el) => {
   .beat--left .beat__title,
   .beat--right .beat__title,
   .beat--field .beat__title {
-    font-size: clamp(2.6rem, 0.8rem + 3.5vw, 4.4rem);
+    font-size: clamp(2rem, 1rem + 2.1vw, 3.2rem);
   }
 
   .beat--left .beat__words + .beat__visual,

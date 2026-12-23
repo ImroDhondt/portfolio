@@ -75,24 +75,24 @@ useScene(root, () => {
   display: grid;
   align-items: end;
   max-width: 1560px;
-  min-height: min(82svh, 780px);
+  min-height: min(54svh, 520px);
   margin-inline: auto;
   overflow: hidden;
-  border: 10px solid #1c454b;
+  border: 8px solid #143a40;
   border-radius: clamp(24px, 3.4vw, 48px);
   box-shadow:
     0 0 0 2px color-mix(in srgb, var(--hue) 70%, transparent) inset,
     0 50px 90px -40px rgb(1 10 12 / 0.9);
   color: var(--text);
   text-decoration: none;
-  transform: scale(calc(1 - var(--shut) * 0.42)) rotate(calc(var(--shut) * -7deg));
+  transform: scale(calc(1 - var(--shut) * 0.1)) rotate(calc(var(--shut) * -1.5deg));
   transform-origin: 50% 20%;
   transition: border-color 260ms ease;
 }
 
 .next__card:hover,
 .next__card:focus-visible {
-  border-color: var(--hue);
+  border-color: color-mix(in oklab, var(--hue) 55%, #143a40);
   color: var(--text);
 }
 
@@ -105,7 +105,9 @@ useScene(root, () => {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(6 24 27 / 0.96), rgb(6 24 27 / 0.72) 34%, transparent 70%);
+  background:
+    linear-gradient(to right, rgb(6 24 27 / 0.6), transparent 60%),
+    linear-gradient(to top, rgb(6 24 27 / 0.96), rgb(6 24 27 / 0.78) 38%, transparent 80%);
 }
 
 .next__words {
@@ -116,17 +118,17 @@ useScene(root, () => {
 }
 
 .next__label {
-  color: var(--hue);
-  font-size: var(--text-lg);
-  font-weight: 650;
+  color: color-mix(in oklab, var(--hue) 55%, white);
+  font-size: var(--text-base);
+  font-weight: 600;
 }
 
 .next__title {
   max-width: 12em;
-  font-size: clamp(2.2rem, min(7.4vw, calc(80vw / (var(--word) * 0.68))), 7.5rem);
+  font-size: clamp(2.2rem, min(7.4vw, calc(80vw / (var(--word) * 0.7))), 4.5rem);
   font-weight: 820;
   font-stretch: 122%;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
   line-height: 0.94;
   text-wrap: balance;
 }
@@ -143,23 +145,23 @@ useScene(root, () => {
   top: clamp(1.25rem, 3vw, 3rem);
   display: grid;
   place-items: center;
-  width: clamp(3.25rem, 6vw, 5.5rem);
+  width: clamp(3rem, 4vw, 3.75rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background-color: var(--hue);
-  color: var(--bg);
-  font-size: clamp(1.5rem, 2.4vw, 2.4rem);
+  background-color: rgb(6 24 27 / 0.72);
+  color: var(--text);
+  font-size: clamp(1.3rem, 1.8vw, 1.7rem);
   font-weight: 700;
-  transition: transform 420ms var(--ease-spring);
+  transition: transform 420ms var(--ease-out);
 }
 
 .next__card:hover .next__arrow {
-  transform: translateX(8px) scale(1.06);
+  transform: translateX(6px);
 }
 
 @media (max-width: 719px) {
   .next__card {
-    min-height: 74svh;
+    min-height: 56svh;
   }
 }
 </style>

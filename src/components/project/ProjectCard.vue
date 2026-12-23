@@ -125,9 +125,10 @@ const made = computed(() => {
 /* The accent trim around the window, like on the cards in the hand. */
 .card__frame {
   position: absolute;
-  inset: calc(var(--edge) - 2px);
-  border: 3px solid var(--hue);
-  border-radius: calc(var(--corner) - var(--edge) + 2px);
+  inset: calc(var(--edge) - 1px);
+  border: 1.5px solid color-mix(in srgb, var(--hue) 65%, transparent);
+  border-radius: calc(var(--corner) - var(--edge) + 1px);
+  transition: border-color 260ms ease;
   pointer-events: none;
 }
 
@@ -179,7 +180,7 @@ const made = computed(() => {
 
 /* Folded: a dark foot below the title on the spine. */
 .card__shade::before {
-  background: linear-gradient(0deg, rgba(3, 17, 20, 0.94), rgba(3, 17, 20, 0.6) 42%, transparent 88%);
+  background: linear-gradient(0deg, rgba(3, 17, 20, 0.94), rgba(3, 17, 20, 0.64) 42%, rgba(3, 17, 20, 0.22) 88%);
 }
 
 /* Open: the text side is dark, the subject stays clear. */
@@ -189,7 +190,7 @@ const made = computed(() => {
   mask-image: linear-gradient(transparent 4%, #000 42%);
   background:
     linear-gradient(0deg, rgba(3, 17, 20, 0.88), rgba(3, 17, 20, 0.4) 34%, transparent 62%),
-    linear-gradient(90deg, rgba(3, 17, 20, 0.9), rgba(3, 17, 20, 0.74) 38%, transparent 74%);
+    linear-gradient(90deg, rgba(3, 17, 20, 0.9), rgba(3, 17, 20, 0.8) 44%, transparent 76%);
 }
 
 .card__spine {
@@ -200,9 +201,9 @@ const made = computed(() => {
   writing-mode: vertical-rl;
   transform: translateX(-50%) rotate(180deg);
   white-space: nowrap;
-  font-size: clamp(1.2rem, 4.7cqh, 1.95rem);
-  font-weight: 800;
-  font-stretch: 118%;
+  font-size: clamp(1.15rem, 4cqh, 1.6rem);
+  font-weight: 700;
+  font-stretch: 112%;
   line-height: 1;
   letter-spacing: -0.015em;
   color: #fff;
@@ -225,7 +226,7 @@ const made = computed(() => {
 
 .card__title {
   font-size: var(--title-size, 3rem);
-  font-weight: 850;
+  font-weight: 820;
   font-stretch: 122%;
   line-height: 0.94;
   letter-spacing: -0.035em;
@@ -284,8 +285,8 @@ const made = computed(() => {
   min-height: 46px;
   margin-top: var(--space-2);
   padding-inline: var(--space-5);
-  border-radius: var(--radius-pill);
-  background-color: var(--hue);
+  border-radius: var(--radius-sm);
+  background-color: var(--cyan);
   color: #04171a;
   font-weight: 700;
 }
@@ -335,7 +336,7 @@ const made = computed(() => {
 }
 
 .gallery--fan .card:not(.card--open):hover .card__frame {
-  box-shadow: 0 0 26px var(--hue);
+  border-color: var(--hue);
 }
 
 .card--open .card__shade::before {

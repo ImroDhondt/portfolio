@@ -16,7 +16,7 @@ let timer = 0
 const channels = computed(() => [
   { id: 'email', name: t('contact.emailLabel'), href: `mailto:${profile.email}`, address: profile.email, action: t('contactPage.emailAction') },
   { id: 'github', name: t('contact.githubLabel'), href: profile.github, address: 'github.com/ImroDhondt', action: t('contactPage.githubAction') },
-  { id: 'linkedin', name: t('contact.linkedinLabel'), href: profile.linkedin, address: 'linkedin.com/in/imro-dhondt', action: t('contactPage.linkedinAction') },
+  { id: 'linkedin', name: t('contact.linkedinLabel'), href: profile.linkedin, address: profile.linkedin.replace(/^https?:\/\/(www\.)?|\/$/g, ''), action: t('contactPage.linkedinAction') },
 ])
 
 const copyLabel = computed(() => {
@@ -71,8 +71,8 @@ onMounted(() => {
   context = gsap.context(() => {
     if (still()) return
     gsap.from('.channel__card', {
-      y: 90,
-      rotation: (i) => 14 - i * 9,
+      y: 48,
+      rotation: (i) => 5 - i * 3,
       duration: 0.9,
       delay: 0.12,
       ease: 'expo.out',
@@ -169,16 +169,15 @@ onBeforeUnmount(() => {
 
 .channel {
   --face: var(--cyan);
+  --ink: #04171a;
   position: relative;
   perspective: 1000px;
 }
 
-.channel--github {
-  --face: #f1f6f0;
-}
-
+.channel--github,
 .channel--linkedin {
-  --face: #8fb1ff;
+  --face: #14414a;
+  --ink: var(--text);
 }
 
 .channel__card {
@@ -190,11 +189,11 @@ onBeforeUnmount(() => {
   height: 100%;
   padding: var(--space-4);
   border-radius: 18px;
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.3), transparent 42%) var(--face);
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.12), transparent 42%) var(--face);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.25) inset,
+    0 0 0 1px rgba(255, 255, 255, 0.14) inset,
     0 18px 34px -16px rgba(1, 10, 12, 0.95);
-  color: #04171a;
+  color: var(--ink);
 }
 
 .channel__pip {
@@ -216,7 +215,7 @@ onBeforeUnmount(() => {
   stroke: #9ed7ce;
   stroke-width: 4;
   stroke-linecap: round;
-  transition: transform 520ms var(--ease-spring);
+  transition: transform 520ms var(--ease-out);
 }
 
 .mail__letter rect {
@@ -260,8 +259,8 @@ onBeforeUnmount(() => {
 
 .channel__name {
   font-size: 1.6rem;
-  font-weight: 850;
-  font-stretch: 120%;
+  font-weight: 760;
+  font-stretch: 112%;
   letter-spacing: -0.03em;
   line-height: 1.1;
 }
@@ -292,7 +291,13 @@ onBeforeUnmount(() => {
   color: #fff;
   transition:
     background-color var(--transition),
-    transform 420ms var(--ease-spring);
+    transform 420ms var(--ease-out);
+}
+
+/* The card itself is cyan, so the ring is dark here. */
+.channel__copy:focus-visible {
+  outline: 3px solid #05191c;
+  outline-offset: 3px;
 }
 
 .channel__copy:hover {
@@ -323,7 +328,7 @@ onBeforeUnmount(() => {
   opacity: 0;
   pointer-events: none;
   clip-path: polygon(50% 0, 82% 50%, 50% 100%, 18% 50%);
-  background-color: hsl(calc(var(--spark) * 51deg + 168deg) 95% 74%);
+  background-color: color-mix(in oklab, var(--cyan-bright), white calc(var(--spark) * 8%));
 }
 
 /* Upright cards, held like a hand ------------------------------------ */
@@ -336,22 +341,22 @@ onBeforeUnmount(() => {
 
   .channel {
     container-type: inline-size;
-    transform: rotate(-4deg);
+    transform: rotate(-1.5deg);
     transition: transform 460ms var(--ease-out);
   }
 
   .channel--github {
-    transform: translate(-1%, 5px) rotate(0.5deg);
+    transform: translate(-1%, 3px);
   }
 
   .channel--linkedin {
-    transform: translate(-3%, 16px) rotate(5deg);
+    transform: translate(-2%, 8px) rotate(1.5deg);
   }
 
   .channel:hover,
   .channel:focus-within {
     z-index: 2;
-    transform: translateY(-16px) scale(1.03);
+    transform: translateY(-10px);
   }
 
   /* Keeps the card under the pointer while it lifts. */
@@ -363,7 +368,7 @@ onBeforeUnmount(() => {
 
   .channel:hover .mail__letter,
   .channel:focus-within .mail__letter {
-    transform: translateY(-17px);
+    transform: translateY(-10px);
   }
 
   .channel__card {

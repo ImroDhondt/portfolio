@@ -6,10 +6,10 @@ import { useLocale } from '@/composables/useLocale'
 import { capabilities } from '@/data/capabilities'
 import { archiveEntry } from '@/data/archive'
 import { findProject } from '@/data/projects'
-import ArtScene from '@/components/art/ArtScene.vue'
 
 /** What Imro can do, with the project that proves it on stage beside it. */
 const { t } = useI18n()
+const base = import.meta.env.BASE_URL
 const { text, routeTo } = useLocale()
 
 const rows = capabilities.map((item) => ({ ...item, projects: item.evidence.flatMap((slug) => findProject(slug) ?? []) }))
@@ -50,18 +50,18 @@ function show(key: string, slug: string) {
       </li>
     </ul>
 
-    <div class="can__stage" data-art-area aria-hidden="true">
+    <div class="can__stage" aria-hidden="true">
       <AnimatePresence :initial="false">
         <motion.div
           :key="shown"
           class="can__card"
           :style="{ '--hue': archiveEntry(shown).hue }"
-          :initial="{ rotateY: 70, x: 90, opacity: 0 }"
-          :animate="{ rotateY: 0, x: 0, opacity: 1 }"
-          :exit="{ rotateZ: -9, x: -110, opacity: 0 }"
-          :transition="{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }"
+          :initial="{ x: 24, opacity: 0 }"
+          :animate="{ x: 0, opacity: 1 }"
+          :exit="{ x: -24, opacity: 0 }"
+          :transition="{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }"
         >
-          <ArtScene :slug="shown" />
+          <img class="can__art" :src="`${base}art/${shown}/card-full.webp`" alt="" />
           <span class="can__name">{{ project.title }}</span>
         </motion.div>
       </AnimatePresence>
@@ -82,12 +82,12 @@ function show(key: string, slug: string) {
 }
 
 .can__title {
-  font-size: clamp(1.7rem, 1.1rem + 2.6vw, 3.4rem);
-  font-weight: 800;
-  line-height: 1;
+  font-size: clamp(1.4rem, 1.2rem + 0.9vw, 2rem);
+  line-height: 1.1;
 }
 
 .can__items {
+  max-width: var(--measure);
   color: var(--text-soft);
 }
 
@@ -120,21 +120,13 @@ function show(key: string, slug: string) {
     align-items: center;
   }
 
-  .can__row {
-    transition: opacity 300ms ease;
-  }
-
   /* Dimmed rows keep readable contrast; only the emphasis moves. */
   .can__title {
-    font-stretch: 100%;
-    color: var(--muted);
-    transition:
-      color 300ms ease,
-      font-stretch 500ms var(--ease-out);
+    color: var(--text-soft);
+    transition: color 300ms ease;
   }
 
   .can__row--on .can__title {
-    font-stretch: 125%;
     color: var(--text);
   }
 
@@ -155,8 +147,16 @@ function show(key: string, slug: string) {
     border: 9px solid #0d3036;
     border-radius: 24px;
     box-shadow:
-      0 0 0 1.5px var(--hue),
+      0 0 0 1px color-mix(in srgb, var(--hue) 60%, transparent),
       0 40px 80px -30px black;
+  }
+
+  .can__art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .can__name {

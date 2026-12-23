@@ -48,7 +48,7 @@ const page = computed(() => `${String(route.name)}/${String(route.params.slug ??
   border: var(--border-width) solid var(--cyan);
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   text-decoration: none;
   transform: translateY(-200%);
   transition: transform var(--transition);

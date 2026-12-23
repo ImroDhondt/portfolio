@@ -55,7 +55,7 @@ useScene(root, (el) => {
       el,
       {
         clipPath: `inset(${top}px ${left}px ${el.offsetHeight - top - tall}px ${left}px round 24px)`,
-        rotate: -7,
+        rotate: -4,
         transformOrigin: `50% ${height / 2}px`,
       },
       {
@@ -192,6 +192,9 @@ useScene(root, (el) => {
 }
 
 .open__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   justify-self: start;
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-pill);
@@ -205,10 +208,10 @@ useScene(root, (el) => {
 .open__title {
   align-self: end;
   margin-bottom: clamp(1rem, 2.6svh, 2rem);
-  font-size: clamp(2.5rem, calc(90vw / (var(--word) * 0.735)), 8rem);
+  font-size: clamp(2.5rem, calc(90vw / (var(--word) * 0.76)), 8rem);
   font-weight: 820;
   font-stretch: 125%;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
   line-height: 0.92;
   text-wrap: wrap;
 }
@@ -268,18 +271,18 @@ useScene(root, (el) => {
 .open__lead {
   display: grid;
   align-items: center;
-  min-height: 92svh;
-  padding-block: 18svh 20svh;
+  min-height: 64svh;
+  padding-block: 12svh 14svh;
   background: linear-gradient(to bottom, rgb(6 24 27 / 0.97), rgb(6 24 27 / 0.66) 30%, rgb(6 24 27 / 0.7) 70%, rgb(6 24 27 / 0.9));
 }
 
 .open__lead p {
-  max-width: 24ch;
-  font-size: clamp(1.62rem, 0.65rem + 4.4vw, 4.9rem);
-  font-weight: 720;
-  font-stretch: 112%;
-  letter-spacing: -0.032em;
-  line-height: 1.08;
+  max-width: 28ch;
+  font-size: clamp(1.5rem, 0.9rem + 2.7vw, 3.4rem);
+  font-weight: 640;
+  font-stretch: 106%;
+  letter-spacing: -0.024em;
+  line-height: 1.14;
   text-wrap: balance;
 }
 
@@ -303,7 +306,7 @@ useScene(root, (el) => {
 
 @media (min-width: 720px) {
   .open__title {
-    font-size: clamp(3rem, min(calc(90vw / (var(--line) * 0.735)), 25svh), 15rem);
+    font-size: clamp(3rem, min(calc(90vw / (var(--line) * 0.76)), 22svh), 8.5rem);
   }
 
   .open__line {

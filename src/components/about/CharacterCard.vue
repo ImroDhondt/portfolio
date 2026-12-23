@@ -52,7 +52,7 @@ function turn() {
     return
   }
   gsap.timeline()
-    .to(body.value, { rotationY: goal, duration: 1, ease: 'back.out(1.15)', overwrite: true })
+    .to(body.value, { rotationY: goal, duration: 1, ease: 'power3.out', overwrite: true })
     .fromTo(lean.value, { z: 0 }, { z: 90, duration: 0.3, yoyo: true, repeat: 1, ease: 'power2.inOut' }, 0)
   turnedBy.value = goal
 }
@@ -102,7 +102,7 @@ onMounted(() => {
     rotation: 0,
     duration: 1.1,
     delay: 0.45,
-    ease: 'back.out(1.5)',
+    ease: 'power3.out',
     clearProps: 'transform',
   })
 
@@ -352,7 +352,7 @@ onBeforeUnmount(() => {
   font-weight: 820;
   font-stretch: 116%;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   white-space: nowrap;
 }
 

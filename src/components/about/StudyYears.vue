@@ -81,10 +81,10 @@ onBeforeUnmount(() => media?.revert())
 
 .study h2 {
   font-size: var(--text-4xl);
-  font-weight: 810;
-  font-stretch: 118%;
-  letter-spacing: -0.04em;
-  line-height: 1.02;
+  font-weight: var(--speak-weight);
+  font-stretch: var(--speak-width);
+  letter-spacing: var(--speak-tracking);
+  line-height: 1.06;
 }
 
 .study__facts {
@@ -143,7 +143,7 @@ onBeforeUnmount(() => media?.revert())
 }
 
 .year__label {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.2;
   color: var(--text-soft);
@@ -172,7 +172,7 @@ onBeforeUnmount(() => media?.revert())
 
 .year--now {
   color: #05191c;
-  background: linear-gradient(118deg, #9df5e8, #b4d3ff 28%, #d6c2ff 46%, #ffc9dc 62%, #ffeab0 80%, #bdf7cf);
+  background: linear-gradient(118deg, #a9ddd3, #b3cae4 45%, #c5bee2 75%, #a9ddd3);
 }
 
 .year--now .year__label {
@@ -186,7 +186,7 @@ onBeforeUnmount(() => media?.revert())
 .year__now {
   position: absolute;
   right: 12px;
-  top: -13px;
+  top: -21px;
   padding: 3px 13px 4px;
   border-radius: 999px;
   background: var(--cyan);
@@ -213,7 +213,7 @@ onBeforeUnmount(() => media?.revert())
     padding: 18px 16px;
   }
 
-  .year:nth-child(1) { rotate: -3deg; translate: 0 16px; }
-  .year:nth-child(3) { rotate: 3deg; translate: 0 8px; }
+  .year:nth-child(1) { translate: 0 10px; }
+  .year:nth-child(3) { translate: 0 10px; }
 }
 </style>

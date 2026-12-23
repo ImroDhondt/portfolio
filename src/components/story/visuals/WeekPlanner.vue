@@ -92,7 +92,7 @@ useScene(root, (el) => {
     scale: 0,
     duration: 0.7,
     stagger: 0.06,
-    ease: 'back.out(1.7)',
+    ease: 'power3.out',
     clearProps: 'transform',
     scrollTrigger: { trigger: el, start: 'top 70%', once: true },
   })
@@ -240,7 +240,7 @@ useScene(root, (el) => {
 .block--mine {
   background-color: var(--hue);
   color: var(--bg);
-  animation: land 460ms var(--ease-spring);
+  animation: land 460ms var(--ease-out);
 }
 
 .block--preview {

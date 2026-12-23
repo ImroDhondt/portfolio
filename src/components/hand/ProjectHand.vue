@@ -164,6 +164,8 @@ onBeforeUnmount(() => {
 }
 
 .hand__title {
+  display: inline-block;
+  padding-block: 9px;
   font-size: var(--text-lg);
   font-weight: 700;
   font-stretch: 112%;
@@ -190,7 +192,7 @@ onBeforeUnmount(() => {
   cursor: pointer;
   transition:
     border-color var(--transition),
-    transform 420ms var(--ease-spring);
+    transform 420ms var(--ease-out);
 }
 
 .hand__step:hover {

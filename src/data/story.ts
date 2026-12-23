@@ -451,7 +451,7 @@ const stories: Record<string, Story> = {
       },
       {
         id: 'blank',
-        staging: 'field',
+        staging: 'left',
         visual: 'blank',
         title: { en: 'This part is not written yet', nl: 'Dit deel is nog niet geschreven' },
         text: {

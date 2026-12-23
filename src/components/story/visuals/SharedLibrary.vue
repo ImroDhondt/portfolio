@@ -39,7 +39,7 @@ const progress = useProgress(root, 'top 80%', 'center 48%')
   font-size: clamp(1.6rem, 1rem + 2.3vw, 3.3rem);
   font-weight: 800;
   font-stretch: 118%;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   line-height: 1;
 }
 

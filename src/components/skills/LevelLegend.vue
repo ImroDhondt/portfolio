@@ -20,7 +20,7 @@ const count = (level: SkillLevel) => skills.filter((skill) => skill.level === le
       type="button"
       class="sample finish"
       :class="`finish--${level}`"
-      :style="{ '--tilt': `${(i - 1.5) * 3.4}deg`, '--drop': `${Math.abs(i - 1.5) ** 2 * 7}px` }"
+      :style="{ '--tilt': `${(i - 1.5) * 2}deg`, '--drop': `${Math.abs(i - 1.5) ** 2 * 4}px` }"
       :data-foil="level === 'primary' ? '' : undefined"
       :aria-pressed="selected === level"
       @click="$emit('select', selected === level ? null : level)"
@@ -61,14 +61,14 @@ const count = (level: SkillLevel) => skills.filter((skill) => skill.level === le
 .sample__count {
   grid-column: 3;
   grid-row: 1;
-  font-weight: 750;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .sample__name {
   grid-column: 2;
   grid-row: 1;
-  font-weight: 720;
+  font-weight: 680;
   font-stretch: 106%;
   line-height: 1.15;
   letter-spacing: -0.015em;
@@ -88,7 +88,7 @@ const count = (level: SkillLevel) => skills.filter((skill) => skill.level === le
 
 @media (min-width: 720px) {
   .legend {
-    grid-template-columns: repeat(4, minmax(0, 11rem));
+    grid-template-columns: repeat(4, minmax(0, 9.75rem));
     gap: 0;
     padding-block: var(--space-3) var(--space-5);
   }
@@ -110,7 +110,7 @@ const count = (level: SkillLevel) => skills.filter((skill) => skill.level === le
   .sample__count {
     font-size: var(--text-2xl);
     font-stretch: 118%;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1;
     letter-spacing: -0.03em;
   }

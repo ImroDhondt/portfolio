@@ -34,13 +34,12 @@ onMounted(() => {
     })
     gsap.utils.toArray<HTMLElement>('.stop__card').forEach((card, i) => {
       gsap.from(card, {
-        y: 150,
-        x: -60,
-        rotation: -18,
+        y: 40,
+        rotation: -3,
         opacity: 0,
         duration: 1,
         delay: i * 0.14,
-        ease: 'back.out(1.25)',
+        ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: { trigger: card.parentElement, start: 'top 88%', once: true },
       })
@@ -99,10 +98,10 @@ onBeforeUnmount(() => media?.revert())
 
 .journey__words h2 {
   font-size: var(--text-4xl);
-  font-weight: 810;
-  font-stretch: 118%;
-  letter-spacing: -0.04em;
-  line-height: 1.02;
+  font-weight: var(--speak-weight);
+  font-stretch: var(--speak-width);
+  letter-spacing: var(--speak-tracking);
+  line-height: 1.06;
 }
 
 .journey__words p {
@@ -128,10 +127,10 @@ onBeforeUnmount(() => media?.revert())
 
 .trail__dots {
   stroke: var(--cyan);
-  stroke-width: 4;
+  stroke-width: 3;
   stroke-dasharray: 2 14;
   stroke-linecap: round;
-  opacity: 0.75;
+  opacity: 0.5;
 }
 
 .trail__mask {
@@ -159,14 +158,11 @@ onBeforeUnmount(() => media?.revert())
     0 26px 46px -18px rgb(0 0 0 / 0.8);
 }
 
-.stop:nth-child(1) { rotate: -2deg; }
-.stop:nth-child(2) { rotate: 1.6deg; }
-.stop:nth-child(3) { rotate: -1deg; }
-
 .stop__scene {
   width: 100%;
-  border: 2.5px solid var(--hue);
+  border: 1.5px solid color-mix(in oklab, var(--hue) 65%, transparent);
   border-radius: 11px;
+  filter: saturate(0.8);
 }
 
 .stop__name {

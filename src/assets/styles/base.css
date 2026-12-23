@@ -208,7 +208,7 @@ samp {
     border-color var(--transition),
     color var(--transition),
     background-color var(--transition),
-    transform 420ms var(--ease-spring);
+    transform 420ms var(--ease-out);
 }
 
 .button:hover {

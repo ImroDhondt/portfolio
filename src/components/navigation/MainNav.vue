@@ -113,13 +113,15 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 .nav__link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
   font-weight: 550;
   font-size: var(--text-sm);
   text-decoration: none;
-  color: var(--muted);
+  color: var(--text-soft);
   transition: color var(--transition), background-color var(--transition);
 }
 
@@ -155,8 +157,8 @@ function onKeydown(event: KeyboardEvent) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   background: transparent;
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius-sm);

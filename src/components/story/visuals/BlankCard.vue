@@ -30,10 +30,10 @@ const progress = useProgress(root, 'top 80%', 'center 48%')
   width: min(78%, 380px);
   overflow: visible;
   fill: none;
-  stroke: var(--bg);
-  stroke-width: 9;
+  stroke: var(--border-strong);
+  stroke-width: 5;
   stroke-linecap: round;
-  transform: rotate(7deg);
+  transform: rotate(3deg);
 }
 
 .blank__edge {
@@ -42,7 +42,7 @@ const progress = useProgress(root, 'top 80%', 'center 48%')
 }
 
 .blank__inside {
-  stroke-width: 6;
+  stroke-width: 4;
   stroke-dasharray: 5 17;
 }
 </style>

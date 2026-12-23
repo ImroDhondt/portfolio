@@ -210,7 +210,7 @@ onBeforeUnmount(() => timers.forEach((id) => window.clearTimeout(id)))
 .road--refused .pass b {
   opacity: 1;
   transform: rotate(-14deg);
-  transition: transform 300ms var(--ease-spring), opacity 120ms ease;
+  transition: transform 300ms var(--ease-out), opacity 120ms ease;
 }
 
 .road--refused .pass b {
@@ -269,7 +269,7 @@ onBeforeUnmount(() => timers.forEach((id) => window.clearTimeout(id)))
   border-radius: 7px;
   background: repeating-linear-gradient(to bottom, #eef7f4 0 22px, var(--error) 22px 44px);
   transform-origin: 50% 7px;
-  transition: transform 620ms var(--ease-spring);
+  transition: transform 620ms var(--ease-out);
 }
 
 .road--open .barrier__arm::before {

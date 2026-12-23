@@ -175,16 +175,11 @@ const base = import.meta.env.BASE_URL
   flex: 1;
   place-items: center;
   overflow: hidden;
-  border: 2px solid var(--hue);
+  border: 1.5px solid color-mix(in oklab, var(--hue) 60%, transparent);
   border-radius: 9px;
   color: var(--hue);
   background:
-    radial-gradient(circle at 50% 46%, color-mix(in oklab, var(--hue) 46%, transparent), transparent 62%),
-    repeating-conic-gradient(
-      from 4deg at 50% 46%,
-      color-mix(in oklab, var(--hue) 15%, transparent) 0 8deg,
-      transparent 8deg 18deg
-    ),
+    radial-gradient(circle at 50% 46%, color-mix(in oklab, var(--hue) 28%, transparent), transparent 66%),
     linear-gradient(color-mix(in oklab, var(--hue) 34%, #06181b), color-mix(in oklab, var(--hue) 10%, #06181b));
 }
 
@@ -199,7 +194,7 @@ const base = import.meta.env.BASE_URL
 .card__echo {
   position: absolute;
   font-size: 62cqw;
-  opacity: 0.1;
+  opacity: 0.05;
 }
 
 .card__echo--left {
@@ -313,7 +308,7 @@ const base = import.meta.env.BASE_URL
 
   .card__name {
     font-size: 0.8125rem;
-    font-stretch: 98%;
+    font-stretch: 88%;
   }
 
   .card__pip {
@@ -323,7 +318,7 @@ const base = import.meta.env.BASE_URL
 
 @media (hover: hover) {
   .card:not(.card--turned):hover {
-    translate: 0 -9px;
+    translate: 0 -6px;
   }
 }
 </style>

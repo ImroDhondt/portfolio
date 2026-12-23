@@ -54,6 +54,8 @@ const onScreen = (box: DOMRect) => box.bottom > -80 && box.top < window.innerHei
 
 function deckPoint(): { x: number; y: number } {
   const box = root.value!.querySelector('[data-deck]')!.getBoundingClientRect()
+  // Phones do not show the pile: deal from the top of the table.
+  if (!box.width) return { x: window.innerWidth / 2, y: table.value!.getBoundingClientRect().top }
   return { x: box.left + box.width / 2, y: box.top + box.height / 2 }
 }
 
@@ -157,7 +159,7 @@ function update(patch: Partial<DeckState>) {
   })
 }
 
-/** Collects every card on the deck and deals again, without filters. */
+/** Clears the filters: collects every card on the deck and deals again. */
 async function dealAgain() {
   turned.value = null
   const cards = pieces().filter((piece) => piece.classList.contains('finish'))
@@ -203,7 +205,7 @@ function turn(name: string) {
     .fromTo(
       card,
       { rotationY: -90 },
-      { rotationY: 0, y: 0, scale: 1, duration: 0.42, ease: 'back.out(1.4)', clearProps: 'transform', immediateRender: false },
+      { rotationY: 0, y: 0, scale: 1, duration: 0.42, ease: 'power3.out', clearProps: 'transform', immediateRender: false },
       '+=0.02',
     )
 }
@@ -273,7 +275,7 @@ onBeforeUnmount(() => {
 
       <div v-if="!picked.length" class="empty">
         <p>{{ t('skillsPage.empty') }}</p>
-        <button type="button" class="button" @click="dealAgain">{{ t('skillsPage.dealAll') }}</button>
+        <button type="button" class="button" @click="dealAgain">{{ t('projects.clearFilters') }}</button>
       </div>
     </div>
 
@@ -291,15 +293,15 @@ onBeforeUnmount(() => {
 .intro {
   display: grid;
   gap: var(--space-6);
-  padding-block: var(--space-6) var(--space-7);
+  padding-block: var(--space-5) var(--space-5);
 }
 
 .intro h1 {
-  font-size: clamp(3.4rem, 1.8rem + 7vw, 8rem);
+  font-size: clamp(2.8rem, 1.8rem + 3.8vw, 5rem);
   font-weight: 820;
   font-stretch: 122%;
-  letter-spacing: -0.05em;
-  line-height: 0.88;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
 }
 
 .intro p {

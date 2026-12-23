@@ -14,8 +14,8 @@ const route = useRoute()
 const year = new Date().getFullYear()
 
 const pages = ['home', 'projects', 'about', 'skills', 'contact']
-/** These pages already lay the cards out themselves. */
-const showDeck = computed(() => route.name !== 'projects' && route.name !== 'not-found')
+/** Only on pages that do not deal the project cards themselves. */
+const showDeck = computed(() => route.name === 'about' || route.name === 'skills')
 </script>
 
 <template>
@@ -71,11 +71,11 @@ const showDeck = computed(() => route.name !== 'projects' && route.name !== 'not
 }
 
 .footer__name {
-  font-size: clamp(2.6rem, 1.5rem + 4.4vw, 5rem);
-  font-weight: 850;
-  font-stretch: 125%;
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 3rem);
+  font-weight: var(--speak-weight);
+  font-stretch: var(--speak-width);
+  line-height: 1.05;
+  letter-spacing: var(--speak-tracking);
 }
 
 .footer__rights {
@@ -117,13 +117,13 @@ const showDeck = computed(() => route.name !== 'projects' && route.name !== 'not
   }
 
   .footer__links a {
-    min-height: 36px;
+    min-height: 44px;
   }
 }
 
 /* A hand held at the bottom edge of the page, half out of sight. */
 .deck {
-  --size: clamp(92px, 25vw, 190px);
+  --size: clamp(88px, 21vw, 150px);
   position: relative;
   height: calc(var(--size) * 0.92);
 }
@@ -134,8 +134,8 @@ const showDeck = computed(() => route.name !== 'projects' && route.name !== 'not
   left: calc(50% - var(--size) / 2);
   width: var(--size);
   /* On phones the cards overlap to stay within the screen. */
-  transform: translateX(calc(var(--at) * min(86%, 13.2vw))) translateY(calc(var(--at) * var(--at) * 2.6%))
-    rotate(calc(var(--at) * 3.4deg));
+  transform: translateX(calc(var(--at) * min(92%, 13.2vw))) translateY(calc(var(--at) * var(--at) * 2.6%))
+    rotate(calc(var(--at) * 2deg));
 }
 
 .deck a {

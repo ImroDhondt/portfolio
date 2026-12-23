@@ -76,7 +76,7 @@ onMounted(() => void document.fonts?.ready.then(() => ScrollTrigger.refresh()))
 .story {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(6.5rem, 13vw, 12rem);
+  gap: clamp(5rem, 9.5vw, 9rem);
   /* The opening card tilts past the edges. Clip keeps sticky working. */
   overflow-x: clip;
 }
@@ -89,11 +89,11 @@ onMounted(() => void document.fonts?.ready.then(() => ScrollTrigger.refresh()))
 }
 
 .story__play :deep(h2) {
-  font-size: clamp(2.1rem, 1.2rem + 3.9vw, 5rem);
-  font-weight: 790;
-  font-stretch: 118%;
-  letter-spacing: -0.038em;
-  line-height: 1;
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.5rem);
+  font-weight: var(--speak-weight);
+  font-stretch: var(--speak-width);
+  letter-spacing: var(--speak-tracking);
+  line-height: 1.06;
 }
 
 /* Real buttons bring their own grey, unlike links that look the same. */

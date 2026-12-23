@@ -55,14 +55,6 @@
     "evidenceFrom": "Bewijs:",
     "learningQueue": "Leerwachtrij · {count} items",
     "contactHeadline": "Start een gesprek.",
-    "map": {
-      "label": "Kaart van de domeinen waarin ik werk: web, Android, gedistribueerde systemen, game development en deployment.",
-      "web": "Web",
-      "android": "Android",
-      "distributed": "Gedistribueerd",
-      "gamedev": "Games",
-      "deployment": "Deployment"
-    },
     "timeline": {
       "label": "Traject tot nu",
       "interest": "Vroege interesse in computers en hoe software gemaakt wordt",

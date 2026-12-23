@@ -68,7 +68,7 @@ useScene(root, (el) => {
   position: relative;
   aspect-ratio: 5 / 7;
   transform-style: preserve-3d;
-  transition: transform 500ms var(--ease-spring);
+  transition: transform 500ms var(--ease-out);
 }
 
 .seat:hover .card {
@@ -132,7 +132,7 @@ useScene(root, (el) => {
   font-size: clamp(1.1rem, 2.7vw, 2.9rem);
   font-weight: 830;
   font-stretch: 118%;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
   line-height: 1;
 }
 

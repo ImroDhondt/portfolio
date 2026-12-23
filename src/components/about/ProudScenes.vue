@@ -79,17 +79,17 @@ onBeforeUnmount(() => media?.revert())
 
 .proud h2 {
   font-size: var(--text-4xl);
-  font-weight: 810;
-  font-stretch: 118%;
-  letter-spacing: -0.04em;
-  line-height: 1.02;
+  font-weight: var(--speak-weight);
+  font-stretch: var(--speak-width);
+  letter-spacing: var(--speak-tracking);
+  line-height: 1.06;
 }
 
 .scene__art {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border: 3px solid var(--hue);
+  border: 1.5px solid color-mix(in oklab, var(--hue) 65%, transparent);
   border-radius: 20px;
   box-shadow:
     0 0 0 8px #14404799,
@@ -113,8 +113,8 @@ onBeforeUnmount(() => media?.revert())
 
 .scene__words h3 {
   font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2.2rem);
-  font-weight: 780;
-  font-stretch: 114%;
+  font-weight: 700;
+  font-stretch: 108%;
   letter-spacing: -0.035em;
   line-height: 1.06;
 }
@@ -160,7 +160,6 @@ onBeforeUnmount(() => media?.revert())
     margin: 0;
     padding: 1.9rem 1.9rem 0.9rem;
     translate: 0 2.6rem;
-    rotate: 1.2deg;
   }
 
   .scene--mirrored .scene__art {
@@ -169,7 +168,6 @@ onBeforeUnmount(() => media?.revert())
 
   .scene--mirrored .scene__words {
     grid-area: 1 / 1 / 2 / 6;
-    rotate: -1.2deg;
   }
 
   .scene + .scene {

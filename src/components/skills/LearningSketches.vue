@@ -73,7 +73,7 @@ onMounted(() => {
         scrollTrigger: { trigger: sheet, start: 'top 88%', once: true },
       })
       line
-        .from(sheet, { y: 70, rotation: i % 2 ? 7 : -7, opacity: 0, duration: 0.8, ease: 'expo.out', clearProps: 'transform,opacity' })
+        .from(sheet, { y: 28, duration: 0.8, ease: 'expo.out', clearProps: 'transform' })
         .from(sheet.querySelectorAll('.sheet__guide'), { strokeDashoffset: 1, duration: 0.5, stagger: 0.06, ease: 'power1.inOut' }, 0.2)
         .from(sheet.querySelectorAll('.sheet__line'), { strokeDashoffset: 1, duration: 0.9, stagger: 0.16, ease: 'power2.inOut' }, 0.45)
     })
@@ -90,7 +90,7 @@ onBeforeUnmount(() => media?.revert())
       <p>{{ t('skillsPage.learningIntro') }}</p>
     </div>
     <ul ref="root" class="learning__sheets">
-      <li v-for="(item, i) in currentlyLearning" :key="item.name" class="sheet" :style="{ '--tilt': `${[-2.2, 1.3, -1, 2.4][i % 4]}deg` }">
+      <li v-for="(item, i) in currentlyLearning" :key="item.name" class="sheet" :style="{ '--tilt': `${[-0.8, 0.5, -0.4, 0.9][i % 4]}deg` }">
         <svg class="sheet__art" viewBox="0 0 200 150" aria-hidden="true">
           <path v-for="d in sketches[i % 4]!.guides" :key="d" class="sheet__guide" :d="d" pathLength="1" />
           <path v-for="d in sketches[i % 4]!.lines" :key="d" class="sheet__line" :d="d" pathLength="1" />
@@ -115,10 +115,10 @@ onBeforeUnmount(() => media?.revert())
 
 .learning__head h2 {
   font-size: var(--text-4xl);
-  font-weight: 800;
-  font-stretch: 120%;
-  letter-spacing: -0.035em;
-  line-height: 1;
+  font-weight: var(--speak-weight);
+  font-stretch: var(--speak-width);
+  letter-spacing: var(--speak-tracking);
+  line-height: 1.06;
 }
 
 .learning__head p {
@@ -140,7 +140,7 @@ onBeforeUnmount(() => media?.revert())
   background:
     linear-gradient(#2a6a7022 1px, transparent 1px) 0 0 / 16px 16px,
     linear-gradient(90deg, #2a6a7022 1px, transparent 1px) 0 0 / 16px 16px,
-    linear-gradient(160deg, #f7f1e0, #e6dcc2);
+    linear-gradient(160deg, #dcd6c5, #c9c1aa);
   box-shadow: 0 16px 30px -12px rgb(0 0 0 / 0.65);
 }
 
@@ -171,7 +171,7 @@ onBeforeUnmount(() => media?.revert())
 .sheet__name {
   margin-top: var(--space-3);
   font-size: var(--text-xl);
-  font-weight: 760;
+  font-weight: 700;
 }
 
 .sheet__note {

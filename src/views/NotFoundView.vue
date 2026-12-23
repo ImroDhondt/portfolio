@@ -91,7 +91,7 @@ onBeforeUnmount(() => context?.revert())
   font-weight: 850;
   font-stretch: 122%;
   line-height: 0.95;
-  letter-spacing: -0.042em;
+  letter-spacing: -0.03em;
   color: var(--text);
 }
 
@@ -131,7 +131,7 @@ onBeforeUnmount(() => context?.revert())
   font-size: calc(var(--size) * 0.33);
   font-weight: 900;
   font-stretch: 122%;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
   color: var(--cyan);
   transform: translateY(-9%);
 }

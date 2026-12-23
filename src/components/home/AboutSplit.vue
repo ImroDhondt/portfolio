@@ -117,6 +117,10 @@ const timeline = computed(() => [
 }
 
 .about__more {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
   font-weight: 550;
   font-size: var(--text-sm);
   text-decoration: none;

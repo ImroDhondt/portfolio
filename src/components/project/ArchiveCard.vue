@@ -7,7 +7,6 @@ import type { Project } from '@/types/content'
 import StatusBadge from '@/components/common/StatusBadge.vue'
 import { vReveal } from '@/directives/reveal'
 import { vSpotlight } from '@/directives/spotlight'
-import BorderBeam from '@/components/magic/BorderBeam.vue'
 import ArtScene from '@/components/art/ArtScene.vue'
 
 const props = defineProps<{ project: Project; index: number; variant: ArchiveVariant }>()
@@ -55,8 +54,6 @@ const tech = computed(() => props.project.primaryTech.slice(0, props.variant ===
       <p v-if="entry.roleLabel" class="entry__role">{{ text(entry.roleLabel) }}</p>
       <p class="entry__tech">{{ tech.join(', ') }}</p>
     </div>
-
-    <BorderBeam v-if="variant === 'feature'" />
   </article>
 </template>
 

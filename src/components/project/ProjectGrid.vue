@@ -81,7 +81,7 @@ onMounted(() => {
   context = gsap.context(() => {
     gsap.from('.gallery__item', {
       y: () => window.innerHeight * 0.75,
-      rotation: 9,
+      rotation: 4,
       duration: 0.95,
       ease: 'expo.out',
       stagger: 0.065,
@@ -156,7 +156,7 @@ onBeforeUnmount(() => {
   --folded: min(23cqw, 47cqw / max(var(--n) - 1, 1));
   --open: calc(var(--hand) - (var(--n) - 1) * var(--folded));
   --art-w: max(100cqh * 1.8, var(--open) * 0.86);
-  --title-size: clamp(2.2rem, min(4.7cqw, 10.6cqh), 4.6rem);
+  --title-size: clamp(2rem, min(3.6cqw, 9cqh), 3.6rem);
   display: flex;
   width: var(--hand);
   height: 100%;
@@ -194,7 +194,7 @@ onBeforeUnmount(() => {
 .gallery--fan .deal-leave-to {
   width: 0;
   opacity: 0;
-  transform: translateY(70%) rotate(8deg);
+  transform: translateY(40%) rotate(3deg);
 }
 
 /* The pile ---------------------------------------------------------- */
