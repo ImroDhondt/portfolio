@@ -1,0 +1,149 @@
+{
+  "story": {
+    "more": "All details",
+    "moreHint": "The full write-up: decisions, testing, limitations and the technology list.",
+    "open": "Open all details",
+    "close": "Close details",
+    "toDetails": "Read all details",
+    "team": "Who did what",
+    "me": "Me",
+    "together": "Together",
+    "next": "Next card",
+    "shots": "The real screens",
+    "shotsNote": "Captured from the real game. Select one to enlarge it.",
+    "enlarge": "Enlarge: {name}",
+    "shotClose": "Close",
+    "shotPrev": "Previous",
+    "shotNext": "Next",
+    "contact": "Contact me",
+    "tiers": {
+      "points": "{n} points"
+    },
+    "curve": {
+      "time": "time",
+      "label": "Depth of the bug over time. The line flattens on each of the six floors."
+    },
+    "events": {
+      "success": "Payment succeeds",
+      "fail": "Payment fails",
+      "movies": "Movies service",
+      "ticketing": "Ticketing service",
+      "exchange": "AMQP topic exchange",
+      "screen": "screen",
+      "order": "Order",
+      "payment": "Payment",
+      "tickets": "Tickets",
+      "steps": {
+        "reserve": "A patron reserves seats and Movies creates a booking.",
+        "opened": "BookingOpened travels to Ticketing.",
+        "order": "Ticketing creates an order and executes the payment.",
+        "paid": "The payment succeeds and produces tickets.",
+        "failed": "PaymentFailed travels back to Movies.",
+        "released": "The reserved seats are released."
+      }
+    },
+    "runtimes": {
+      "left": "Movies",
+      "right": "Ticketing",
+      "contract": "AsyncAPI"
+    },
+    "coverage": {
+      "gate": "required",
+      "label": "A bar of one hundred lines with the gate at ninety-five."
+    },
+    "contagion": {
+      "all": "Everyone with everyone",
+      "near": "Only the neighbours",
+      "checks": "{n} checks",
+      "label": "Moving dots on a grid. An infection spreads between dots that are close together."
+    },
+    "patients": {
+      "label": "Patients from the game standing in line: one sneezes, one holds a hand to the head."
+    },
+    "gates": {
+      "finding": "Audit finding",
+      "action": "Corrective action",
+      "verified": "Verified",
+      "gate": "Verification",
+      "follow": "Follow the steps",
+      "skip": "Try to skip verification",
+      "ready": "The action waits at the gate.",
+      "moving": "The action is on its way.",
+      "done": "Verified. The action may pass.",
+      "refused": "Refused. This action has to be verified first."
+    },
+    "actions": {
+      "audits": "Audits",
+      "inspections": "Inspections",
+      "incidents": "Incidents",
+      "action": "Corrective action"
+    },
+    "trace": {
+      "change": "The change",
+      "trace": "Its trace",
+      "one": "one transaction"
+    },
+    "week": {
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "length": "Length",
+      "slots": "{n} slot | {n} slots",
+      "taken": "taken",
+      "yours": "yours",
+      "free": "free",
+      "start": "Choose a free slot.",
+      "placed": "Placed on {day}. No conflict.",
+      "clash": "That overlaps on {day}. Nothing was sent.",
+      "clear": "Clear",
+      "grid": "Week with time slots"
+    },
+    "device": {
+      "light": "Light",
+      "curtains": "Curtains",
+      "unplug": "Unplug the ESP32",
+      "plug": "Plug the ESP32 back in",
+      "app": "App",
+      "backend": "Backend",
+      "memory": "Devices in memory",
+      "viaDevice": "Answered by the ESP32.",
+      "viaMemory": "No ESP32 found. Answered from memory.",
+      "room": "A drawing of a hotel room"
+    },
+    "clocks": {
+      "browser": "Browser",
+      "server": "Server",
+      "label": "Two clock faces that slide together until their hands match."
+    },
+    "cards": {
+      "me": "Imro",
+      "role": "Developer",
+      "label": "Four cards on the table, one for each student."
+    },
+    "library": {
+      "client": "Unity client",
+      "shared": "Shared library"
+    },
+    "pacing": {
+      "label": "Wait between rewards",
+      "short": "Short",
+      "long": "Long",
+      "count": "{n} reward on this stretch | {n} rewards on this stretch"
+    },
+    "loop": {
+      "progress": "Progression",
+      "feedback": "Feedback",
+      "motive": "Motivation",
+      "label": "A circle with an open gap."
+    },
+    "town": {
+      "label": "The map of Enamel Town from the game, with a pool, a night bus, a hospital and a market."
+    }
+  }
+}

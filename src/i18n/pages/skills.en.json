@@ -1,0 +1,35 @@
+{
+  "skillsPage": {
+    "lede": "One card for each of my {count} skills. The finish tells you how well I know it. Turn a card over to see the projects behind it.",
+    "legendLabel": "Filter by level",
+    "search": "Search the deck",
+    "searchHint": "Kotlin, testing, Adria…",
+    "arrange": "Arrange by",
+    "by": {
+      "suit": "Suit",
+      "level": "Level",
+      "name": "A to Z"
+    },
+    "suitsLabel": "Filter by suit",
+    "suit": {
+      "languages": "Languages",
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "mobile": "Mobile",
+      "games": "Games",
+      "databases": "Databases",
+      "architecture": "Architecture",
+      "messaging": "Messaging",
+      "devops": "DevOps",
+      "testing": "Testing"
+    },
+    "projectsLabel": "Filter by project",
+    "projects": "No projects | 1 project | {count} projects",
+    "playedIn": "Played in",
+    "onTable": "No cards on the table | 1 card on the table | {count} cards on the table",
+    "dealAll": "Collect and deal all",
+    "empty": "No card in the deck matches that.",
+    "caveatNote": "Cards with a * have an extra note on the back.",
+    "learningIntro": "Four cards that are still on the drawing board."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "contactPage": {
+    "statement": "Available for an internship {when}",
+    "when": "from the start of 2027",
+    "channelsLabel": "Ways to reach me",
+    "emailAction": "Write me an email",
+    "githubAction": "See my code",
+    "linkedinAction": "Connect with me",
+    "copy": "Copy address",
+    "copied": "Copied",
+    "copyFailed": "Copying is blocked",
+    "newTab": "opens in a new tab",
+    "cardKind": "Software Engineering, third year",
+    "footer": {
+      "pages": "Pages",
+      "contact": "Contact",
+      "projects": "Projects"
+    },
+    "missing": {
+      "title": "This card is not in the deck",
+      "body": "The page you were looking for does not exist, or it has moved.",
+      "projects": "See all projects",
+      "home": "Go to home"
+    }
+  }
+}

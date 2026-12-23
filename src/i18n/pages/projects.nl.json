@@ -1,0 +1,11 @@
+{
+  "projectsPage": {
+    "intro": "Bedrijfssoftware, gedistribueerde systemen en games, alleen of in team gebouwd. Open er een voor het hele verhaal.",
+    "galleryLabel": "Projecten",
+    "filterLabel": "Projecten filteren",
+    "open": "Project openen",
+    "how": "Gemaakt",
+    "emptyTitle": "Geen kaart voor die combinatie",
+    "emptyBody": "Geen enkel project voldoet aan al deze filters."
+  }
+}

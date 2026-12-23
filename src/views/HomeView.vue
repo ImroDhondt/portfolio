@@ -10,7 +10,6 @@ import TechMarquee from '@/components/home/TechMarquee.vue'
 import StatusBoard from '@/components/home/StatusBoard.vue'
 import EdgeCaseDrop from '@/components/project/EdgeCaseDrop.vue'
 import CapabilityMatrix from '@/components/home/CapabilityMatrix.vue'
-import LearningQueue from '@/components/home/LearningQueue.vue'
 import AboutSplit from '@/components/home/AboutSplit.vue'
 import ContactEndpoint from '@/components/home/ContactEndpoint.vue'
 
@@ -53,12 +52,6 @@ useSeo({
     <section class="container section" aria-labelledby="capabilities-title">
       <SectionHeading id="capabilities-title" :title="t('home.capabilitiesTitle')" />
       <CapabilityMatrix />
-      <p class="swipe-hint" aria-hidden="true">{{ t('home.swipeHint') }} →</p>
-    </section>
-
-    <section class="container section section--split" aria-labelledby="learning-title">
-      <SectionHeading id="learning-title" :title="t('home.learningTitle')" />
-      <LearningQueue />
     </section>
 
     <section class="container section" aria-labelledby="about-title">
@@ -109,20 +102,5 @@ useSeo({
   font-weight: 550;
   font-size: var(--text-sm);
   text-decoration: none;
-}
-
-/* Heading column on the left, content on the right. */
-@media (min-width: 900px) {
-  .section--split {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: var(--space-8);
-    align-items: start;
-  }
-
-  .section--split > :first-child {
-    position: sticky;
-    top: calc(64px + var(--space-6));
-  }
 }
 </style>

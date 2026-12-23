@@ -1,0 +1,149 @@
+{
+  "story": {
+    "more": "Alle details",
+    "moreHint": "Het volledige verhaal: beslissingen, testen, beperkingen en de technologielijst.",
+    "open": "Open alle details",
+    "close": "Sluit details",
+    "toDetails": "Lees alle details",
+    "team": "Wie deed wat",
+    "me": "Ik",
+    "together": "Samen",
+    "next": "Volgende kaart",
+    "shots": "De echte schermen",
+    "shotsNote": "Vastgelegd in de echte game. Kies er een om te vergroten.",
+    "enlarge": "Vergroot: {name}",
+    "shotClose": "Sluiten",
+    "shotPrev": "Vorige",
+    "shotNext": "Volgende",
+    "contact": "Contacteer me",
+    "tiers": {
+      "points": "{n} punten"
+    },
+    "curve": {
+      "time": "tijd",
+      "label": "Diepte van de bug doorheen de tijd. De lijn vlakt af op elk van de zes verdiepingen."
+    },
+    "events": {
+      "success": "Betaling slaagt",
+      "fail": "Betaling mislukt",
+      "movies": "Movies-service",
+      "ticketing": "Ticketing-service",
+      "exchange": "AMQP topic exchange",
+      "screen": "scherm",
+      "order": "Bestelling",
+      "payment": "Betaling",
+      "tickets": "Tickets",
+      "steps": {
+        "reserve": "Een bezoeker reserveert stoelen en Movies maakt een boeking aan.",
+        "opened": "BookingOpened gaat naar Ticketing.",
+        "order": "Ticketing maakt een bestelling aan en voert de betaling uit.",
+        "paid": "De betaling slaagt en levert tickets op.",
+        "failed": "PaymentFailed gaat terug naar Movies.",
+        "released": "De gereserveerde stoelen komen weer vrij."
+      }
+    },
+    "runtimes": {
+      "left": "Movies",
+      "right": "Ticketing",
+      "contract": "AsyncAPI"
+    },
+    "coverage": {
+      "gate": "vereist",
+      "label": "Een balk van honderd lijnen met de poort op vijfennegentig."
+    },
+    "contagion": {
+      "all": "Iedereen met iedereen",
+      "near": "Enkel de buren",
+      "checks": "{n} controles",
+      "label": "Bewegende stippen op een raster. Een besmetting springt over tussen stippen die dicht bij elkaar staan."
+    },
+    "patients": {
+      "label": "Patiënten uit de game op een rij: één niest, één houdt een hand aan het hoofd."
+    },
+    "gates": {
+      "finding": "Auditbevinding",
+      "action": "Corrigerende actie",
+      "verified": "Geverifieerd",
+      "gate": "Verificatie",
+      "follow": "Volg de stappen",
+      "skip": "Probeer verificatie over te slaan",
+      "ready": "De actie wacht aan de poort.",
+      "moving": "De actie is onderweg.",
+      "done": "Geverifieerd. De actie mag door.",
+      "refused": "Geweigerd. Deze actie moet eerst geverifieerd worden."
+    },
+    "actions": {
+      "audits": "Audits",
+      "inspections": "Inspecties",
+      "incidents": "Incidenten",
+      "action": "Corrigerende actie"
+    },
+    "trace": {
+      "change": "De wijziging",
+      "trace": "Haar spoor",
+      "one": "één transactie"
+    },
+    "week": {
+      "days": [
+        "ma",
+        "di",
+        "wo",
+        "do",
+        "vr",
+        "za",
+        "zo"
+      ],
+      "length": "Duur",
+      "slots": "{n} slot | {n} slots",
+      "taken": "bezet",
+      "yours": "van jou",
+      "free": "vrij",
+      "start": "Kies een vrij slot.",
+      "placed": "Gepland op {day}. Geen conflict.",
+      "clash": "Dat overlapt op {day}. Er is niets verstuurd.",
+      "clear": "Wissen",
+      "grid": "Week met tijdslots"
+    },
+    "device": {
+      "light": "Licht",
+      "curtains": "Gordijnen",
+      "unplug": "Koppel de ESP32 los",
+      "plug": "Sluit de ESP32 weer aan",
+      "app": "App",
+      "backend": "Backend",
+      "memory": "Toestellen in het geheugen",
+      "viaDevice": "Beantwoord door de ESP32.",
+      "viaMemory": "Geen ESP32 gevonden. Beantwoord vanuit het geheugen.",
+      "room": "Een tekening van een hotelkamer"
+    },
+    "clocks": {
+      "browser": "Browser",
+      "server": "Server",
+      "label": "Twee wijzerplaten die naar elkaar schuiven tot hun wijzers gelijk staan."
+    },
+    "cards": {
+      "me": "Imro",
+      "role": "Developer",
+      "label": "Vier kaarten op tafel, één voor elke student."
+    },
+    "library": {
+      "client": "Unity-client",
+      "shared": "Gedeelde library"
+    },
+    "pacing": {
+      "label": "Wachttijd tussen beloningen",
+      "short": "Kort",
+      "long": "Lang",
+      "count": "{n} beloning op dit stuk | {n} beloningen op dit stuk"
+    },
+    "loop": {
+      "progress": "Progressie",
+      "feedback": "Feedback",
+      "motive": "Motivatie",
+      "label": "Een cirkel met een open stuk."
+    },
+    "town": {
+      "label": "De kaart van Enamel Town uit de game, met een zwembad, een nachtbus, een ziekenhuis en een markt."
+    }
+  }
+}

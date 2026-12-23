@@ -1,179 +1,390 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useLocale } from '@/composables/useLocale'
-import { useMediaQuery } from '@/composables/useMediaQuery'
-import { ref } from 'vue'
-import { vSpotlight } from '@/directives/spotlight'
 import { archiveEntry } from '@/data/archive'
+import { artUrl, subjectX } from '@/components/gallery/focus'
 import type { Project } from '@/types/content'
-import StatusBadge from '@/components/common/StatusBadge.vue'
-import OwnershipBadge from '@/components/common/OwnershipBadge.vue'
-import TechTag from '@/components/common/TechTag.vue'
-import ProjectCover from './ProjectCover.vue'
 
-defineProps<{ project: Project }>()
+/**
+ * One card of the gallery. Folded it is a tall slice of its artwork with the
+ * title along the side; open it shows the whole scene, and the subject leans
+ * out over the top of the frame.
+ */
+const props = defineProps<{
+  project: Project
+  open: boolean
+  /** Places to the left (negative) or right of the open card. */
+  distance: number
+  eager?: boolean
+}>()
 
-const hovered = ref(false)
 const { t } = useI18n()
 const { text, routeTo } = useLocale()
-/** Phones show the cover as a narrow side strip, so it needs the tall drawing. */
-const narrow = useMediaQuery('(max-width: 719px)')
+const entry = computed(() => archiveEntry(props.project.slug))
+
+const made = computed(() => {
+  const team = props.project.team
+  return team ? `${t('ownership.team')}, ${team.label}` : t('ownership.solo')
+})
 </script>
 
 <template>
   <article
-    v-spotlight
-    class="card spotlight"
-    :style="{ '--hue': archiveEntry(project.slug).hue }"
-    @pointerenter="hovered = true"
-    @pointerleave="hovered = false"
+    class="card"
+    :class="{ 'card--open': open }"
+    :style="{
+      '--hue': entry.hue,
+      '--focus': subjectX(project.slug),
+      '--tilt': Math.max(-5, Math.min(5, distance * 0.7)),
+      '--drop': Math.abs(distance) ** 1.4,
+    }"
   >
-    <ProjectCover class="card__cover" :project="project" :portrait="narrow" :hovered="hovered" />
+    <div class="card__window">
+      <img
+        class="card__art"
+        :src="artUrl(project.slug, 'wide')"
+        alt=""
+        width="1600"
+        height="900"
+        :loading="eager ? 'eager' : 'lazy'"
+        decoding="async"
+      />
+    </div>
+    <div class="card__frame" aria-hidden="true"></div>
+    <div class="card__pop" aria-hidden="true">
+      <img
+        class="card__art card__art--hero"
+        :src="artUrl(project.slug, 'wide-hero')"
+        alt=""
+        width="1600"
+        height="900"
+        :loading="eager ? 'eager' : 'lazy'"
+        decoding="async"
+      />
+    </div>
+    <div class="card__shade" aria-hidden="true"></div>
+
+    <p class="card__spine" aria-hidden="true">{{ project.title }}</p>
 
     <div class="card__body">
-      <div class="card__badges">
-        <StatusBadge :status="project.status" />
-        <OwnershipBadge
-          :ownership="project.ownership"
-          :team-label="project.team?.label"
-          short
-        />
-      </div>
-
-      <h3 class="card__title">
-        <RouterLink class="card__link" :to="routeTo('project', { slug: project.slug })">
-          {{ project.title }}
-        </RouterLink>
-      </h3>
-
-      <p class="card__summary">{{ text(project.summary) }}</p>
-
-      <dl class="card__meta">
-        <dt class="mono-label">{{ t('projects.role') }}</dt>
-        <dd>{{ text(project.role) }}</dd>
+      <p class="card__kind">{{ text(entry.kind) }}</p>
+      <h2 :id="`card-${project.slug}`" class="card__title">{{ project.title }}</h2>
+      <p class="card__tagline">{{ text(project.tagline) }}</p>
+      <dl class="card__facts">
+        <div>
+          <dt>{{ t('status.label') }}</dt>
+          <dd>{{ t(`status.${project.status}`) }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('projectsPage.how') }}</dt>
+          <dd>{{ made }}</dd>
+        </div>
+        <div class="card__stack">
+          <dt>{{ t('projects.stack') }}</dt>
+          <dd>{{ project.primaryTech.join(', ') }}</dd>
+        </div>
       </dl>
-
-      <ul class="card__tags">
-        <li v-for="tech in project.primaryTech" :key="tech">
-          <TechTag :label="tech" />
-        </li>
-      </ul>
+      <span class="card__cta" aria-hidden="true">
+        {{ t('projectsPage.open') }}
+        <span class="card__arrow">→</span>
+      </span>
     </div>
+
+    <RouterLink
+      class="card__link"
+      :to="routeTo('project', { slug: project.slug })"
+      :aria-labelledby="`card-${project.slug}`"
+    />
   </article>
 </template>
 
 <style scoped>
 .card {
-  display: flex;
-  flex-direction: column;
-  background-color: var(--surface);
-  border: var(--border-width) solid var(--border);
-  border-radius: var(--radius);
+  --edge: 8px;
+  --corner: 22px;
+  --move: 720ms var(--ease-out);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--corner);
+  background: linear-gradient(160deg, #1d535a, #0b2c31 30%, #08262a);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.16) inset,
+    0 26px 50px -18px rgba(1, 10, 12, 0.85);
+}
+
+.card__window {
+  position: absolute;
+  inset: var(--edge);
   overflow: hidden;
-  transition: border-color var(--transition);
+  border-radius: calc(var(--corner) - var(--edge));
+  background-color: color-mix(in srgb, var(--hue) 16%, #041214);
 }
 
-.card:hover,
-.card:focus-within {
-  border-color: color-mix(in srgb, var(--hue) 45%, var(--border));
+/* The accent trim around the window, like on the cards in the hand. */
+.card__frame {
+  position: absolute;
+  inset: calc(var(--edge) - 2px);
+  border: 3px solid var(--hue);
+  border-radius: calc(var(--corner) - var(--edge) + 2px);
+  pointer-events: none;
 }
 
-.card__body {
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-5);
+.card__pop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: inset(var(--edge) calc(var(--edge) + 1px) calc(var(--edge) + 1px) round 13px);
+  transition: clip-path var(--move);
 }
 
-.card__badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+/* --art-* are set by the gallery; the picture itself never rescales. */
+.card__art {
+  position: absolute;
+  bottom: var(--art-bottom, 0px);
+  left: 0;
+  width: var(--art-w);
+  max-width: none;
+  height: auto;
+  transform: translateX(var(--art-x));
+  translate: calc(var(--px, 0) * -9px) calc(var(--py, 0) * -5px);
+  transition: transform var(--move);
 }
 
-.card__title {
-  font-size: var(--text-xl);
+.card__window .card__art {
+  margin: 0 0 calc(-1 * var(--edge)) calc(-1 * var(--edge));
 }
 
-/* The whole card is clickable, but only the title is a real link. */
-.card__link {
-  color: var(--text);
-  text-decoration: none;
+.card__art--hero {
+  transform-origin: calc(var(--focus) * 100%) 100%;
+  translate: calc(var(--px, 0) * 12px) calc(var(--py, 0) * 5px);
 }
 
-.card__link::after {
+.card__shade {
+  position: absolute;
+  inset: var(--edge);
+  border-radius: calc(var(--corner) - var(--edge));
+  pointer-events: none;
+}
+
+.card__shade::before,
+.card__shade::after {
   content: '';
   position: absolute;
   inset: 0;
+  border-radius: inherit;
+  transition: opacity var(--move);
 }
 
-.card {
-  position: relative;
+/* Folded: a dark foot below the title on the spine. */
+.card__shade::before {
+  background: linear-gradient(0deg, rgba(3, 17, 20, 0.94), rgba(3, 17, 20, 0.6) 42%, transparent 88%);
 }
 
-.card__link:hover {
-  color: var(--cyan-bright);
+/* Open: the text side is dark, the subject stays clear. */
+.card__shade::after {
+  opacity: 0;
+  /* Fades out at the top, where the subject crosses the frame. */
+  mask-image: linear-gradient(transparent 4%, #000 42%);
+  background:
+    linear-gradient(0deg, rgba(3, 17, 20, 0.88), rgba(3, 17, 20, 0.4) 34%, transparent 62%),
+    linear-gradient(90deg, rgba(3, 17, 20, 0.9), rgba(3, 17, 20, 0.74) 38%, transparent 74%);
 }
 
-.card__summary {
-  color: var(--muted);
-  font-size: var(--text-sm);
+.card__spine {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  max-width: none;
+  writing-mode: vertical-rl;
+  transform: translateX(-50%) rotate(180deg);
+  white-space: nowrap;
+  font-size: clamp(1.2rem, 4.7cqh, 1.95rem);
+  font-weight: 800;
+  font-stretch: 118%;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: #fff;
+  transition: opacity 260ms ease;
 }
 
-.card__meta {
+.card__body {
+  position: absolute;
+  bottom: calc(var(--edge) + 26px);
+  left: calc(var(--edge) + 28px);
   display: grid;
-  gap: var(--space-1);
-  font-size: var(--text-sm);
+  gap: var(--space-3);
+  pointer-events: none;
 }
 
-.card__meta dd {
-  margin: 0;
-  color: var(--muted);
+.card__kind {
+  font-weight: 650;
+  color: var(--hue);
 }
 
-.card__tags {
+.card__title {
+  font-size: var(--title-size, 3rem);
+  font-weight: 850;
+  font-stretch: 122%;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  color: #fff;
+  text-shadow: 0 2px 22px rgba(3, 17, 20, 0.6);
+  text-wrap: balance;
+}
+
+/* The whole card is one link. */
+.card__link {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--corner);
+}
+
+.card__link:focus-visible {
+  outline: 3px solid var(--cyan-bright);
+  outline-offset: 4px;
+  border-radius: var(--corner);
+}
+
+.card__tagline {
+  max-width: 34ch;
+  font-size: var(--text-lg);
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.card__facts {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-1);
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--text-sm);
+  line-height: 1.4;
 }
 
-/*
- * Phones: a compact row with the motif as a side strip. Role and stack stay
- * on the project page, so the list reads as an index rather than a scroll.
- */
-@media (max-width: 719px) {
-  .card {
-    flex-direction: row;
-  }
+.card__facts dt {
+  color: var(--text-soft);
+}
 
-  .card > .card__cover {
-    flex: none;
-    width: 108px;
-    aspect-ratio: auto;
-    border-bottom: 0;
-    border-right: var(--border-width) solid var(--border);
-  }
+.card__facts dd {
+  margin: 0;
+  font-weight: 650;
+  color: #fff;
+}
 
-  .card__body {
-    gap: var(--space-2);
-    padding: var(--space-4);
-  }
+.card__stack {
+  flex-basis: 100%;
+}
 
-  .card__title {
-    font-size: var(--text-lg);
-  }
+.card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-2);
+  min-height: 46px;
+  margin-top: var(--space-2);
+  padding-inline: var(--space-5);
+  border-radius: var(--radius-pill);
+  background-color: var(--hue);
+  color: #04171a;
+  font-weight: 700;
+}
 
-  .card__summary {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    overflow: hidden;
-  }
+.card__arrow {
+  transition: transform 300ms var(--ease-out);
+}
 
-  .card__meta,
-  .card__tags {
-    display: none;
+.card:hover .card__arrow {
+  transform: translateX(5px);
+}
+
+/* Desktop: a fanned row, one card open ------------------------------- */
+
+.gallery--fan .card {
+  transform: translateY(calc(var(--drop) * 3px)) rotate(calc(var(--tilt) * 1deg));
+  transform-origin: 50% 110%;
+  transition: transform var(--move);
+}
+
+
+/* On a very wide card the picture ends before the card does. */
+.gallery--fan .card__art {
+  mask-image: linear-gradient(90deg, transparent, #000 20%);
+}
+
+.gallery--fan .card__body {
+  width: min(var(--open) - 76px, 620px);
+  opacity: 0;
+  transform: translateY(24px);
+  /* Folded, the spine carries the title; the link itself stays reachable. */
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.gallery--fan .card--open .card__body {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 420ms ease 200ms,
+    transform 620ms var(--ease-out) 160ms;
+}
+
+.gallery--fan .card--open .card__spine {
+  opacity: 0;
+}
+
+.gallery--fan .card:not(.card--open):hover .card__frame {
+  box-shadow: 0 0 26px var(--hue);
+}
+
+.card--open .card__shade::before {
+  opacity: 0;
+}
+
+.card--open .card__shade::after {
+  opacity: 1;
+}
+
+.card--open .card__pop {
+  clip-path: inset(-120px calc(var(--edge) + 1px) calc(var(--edge) + 1px) round 0 0 13px 13px);
+}
+
+.card--open .card__art--hero {
+  transform: translateX(var(--art-x)) scale(1.08);
+}
+
+/* Phones and tablets: a pile of full cards --------------------------- */
+
+.gallery--pile .card__spine {
+  display: none;
+}
+
+
+.gallery--pile .card__body {
+  right: calc(var(--edge) + 16px);
+  bottom: calc(var(--edge) + 16px);
+  left: calc(var(--edge) + 16px);
+  gap: var(--space-2);
+}
+
+.gallery--pile .card__shade::before {
+  opacity: 0;
+}
+
+.gallery--pile .card__shade::after {
+  opacity: 1;
+  background: linear-gradient(0deg, #06191c 34%, rgba(5, 22, 25, 0.88) 48%, transparent 72%);
+}
+
+.gallery--pile .card__tagline {
+  font-size: var(--text-base);
+}
+
+@media (max-width: 519px) {
+  .gallery--pile .card__cta {
+    justify-self: stretch;
+    justify-content: center;
   }
 }
 </style>

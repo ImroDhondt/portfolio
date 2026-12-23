@@ -21,7 +21,7 @@ src/
 ├── assets/styles/     tokens.css (design tokens) and base.css (reset, shared classes)
 ├── components/        layout, navigation, common, project, notes, hand, magic
 ├── composables/       useLocale, useSeo, useProjectFilters, useNoteFilters
-├── three/             the 3D hand of cards and one small world per project (three.js)
+├── three/             the 3D hand of cards and the stage that moves the project art (three.js)
 ├── sketches/          the playable Edge Case drop (p5.js)
 ├── directives/        v-reveal (GSAP ScrollTrigger) and v-spotlight
 ├── data/              profile, capabilities, skills, tech registry, projects/, notes/
@@ -37,14 +37,14 @@ tests/                 content rules and filter behaviour
 
 | Tool | Where |
 |---|---|
-| three.js | `three/hand.ts` draws the hand of cards; `three/worlds.ts` builds a world per project, reused on cards and project pages through `WorldView.vue` |
+| three.js | `three/hand.ts` draws the hand of cards; `three/artStage.ts` gives the project art depth on cards and pages through `ArtScene.vue` |
 | p5.js | `sketches/drop.ts`, a playable round of Edge Case |
 | GSAP | dealing the cards, the name in the hero, scroll entrances |
 | Motion (`motion-v`) | page changes, navigation pill, filter layout, buttons |
 | Magic UI | Marquee, Border Beam, Magic Card and Animated Beam. Magic UI is React only, so these are small Vue versions in `components/magic`, `base.css` and `SystemMap.vue` |
 
 - three.js and p5.js load on demand, and drawing stops when a canvas is off screen.
-- Without WebGL the flat SVG motifs take over. With reduced motion everything is still.
+- Without WebGL the same art is shown as plain pictures. With reduced motion everything is still.
 - The canvases are decoration. The same content is always there as real text and links.
 
 ## How content works
@@ -62,8 +62,8 @@ All visitor-facing content lives in `src/data`, not in components.
 2. Register it in `src/data/projects/index.ts`.
 3. Use only technology labels that exist in `src/data/tech.ts`, or add the label there first.
 4. Fill in `evidence`. `limitations` may not be empty — a test enforces it.
-5. Add an entry in `src/data/archive.ts`, a world and palette in `src/three/worlds.ts`, and the
-   slug in `scripts/postbuild.mjs`. A test checks all three.
+5. Add an entry in `src/data/archive.ts`, a story in `src/data/story.ts`, its art in
+   `public/art/<slug>/` and the slug in `scripts/postbuild.mjs`. A test checks these.
 
 ### Adding a note
 
@@ -95,13 +95,13 @@ If one of those facts changes, update the data **and** the corresponding test.
 
 ## Imagery
 
-No real screenshots are committed. Each project card and detail page renders a small 3D world of the
-idea behind the project (`ProjectCover.vue`). A mocked-up interface would be a
-fabricated screenshot, so the covers are deliberately abstract.
+Each project has one artwork in `public/art/<slug>/`, modelled and rendered in Blender by the scripts
+in `scripts/art/` (no image generators). They use what the projects themselves offer: Dr Sprout is the mascot of Freeze or
+Sneeze, the bug and the depth colours come from Edge Case, and the Ghost Haunter house is built from
+the game's own map file. The other scenes are illustrations of the idea and never imitate a screen.
 
-To use real screenshots later, add files under `src/assets/images/`, set `media.cover` and
-`media.screenshots` on the project, and set `media.clearance` to `approved`. Check the sharing
-permissions first: the QHSE platform is marked confidential.
+Real screenshots live in `public/shots/<slug>/` and are listed under `shots` in `src/data/story.ts`.
+Check the sharing permissions before adding more: the QHSE platform is marked confidential.
 
 ## Deployment
 

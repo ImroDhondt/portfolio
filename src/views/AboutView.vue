@@ -1,11 +1,16 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useLocale } from '@/composables/useLocale'
 import { useSeo } from '@/composables/useSeo'
 import { profile } from '@/data/profile'
-import { achievements, realisations, teamContribution } from '@/data/capabilities'
-import PageHeader from '@/components/layout/PageHeader.vue'
-import SectionHeading from '@/components/common/SectionHeading.vue'
+import CharacterCard from '@/components/about/CharacterCard.vue'
+import JourneyTrail from '@/components/about/JourneyTrail.vue'
+import LessonStack from '@/components/about/LessonStack.vue'
+import LitText from '@/components/about/LitText.vue'
+import ProudScenes from '@/components/about/ProudScenes.vue'
+import StudyYears from '@/components/about/StudyYears.vue'
+import TeamHand from '@/components/about/TeamHand.vue'
 
 const { t } = useI18n()
 const { text, routeTo } = useLocale()
@@ -15,216 +20,138 @@ useSeo({
   description: () => t('meta.aboutDescription'),
 })
 
-const journey = {
-  en: 'I have been interested in computers and applications from a young age. I was always curious about how the software I used was created, which led me to study Informatics Management in secondary school and later pursue Software Engineering at Howest. I enjoy turning ideas into meaningful applications and understanding both the technical and practical side of building software.',
-  nl: 'Ik ben al van jongs af geïnteresseerd in computers en applicaties. Ik was altijd nieuwsgierig naar hoe de software die ik gebruikte gemaakt werd. Dat bracht me naar Informaticabeheer in het secundair en later naar Software Engineering aan Howest. Ik zet graag ideeën om in betekenisvolle applicaties en wil zowel de technische als de praktische kant van software bouwen begrijpen.',
-}
+/** The first sentence of the intro is the headline; the rest follows below it. */
+const intro = computed(() => {
+  const [first = '', ...rest] = text(profile.longIntro)
+  const cut = first.indexOf('. ') + 1
+  return { headline: first.slice(0, cut), lead: first.slice(cut).trim(), rest }
+})
 </script>
 
 <template>
-  <div class="container container--narrow">
-    <PageHeader :title="t('about.title')" />
+  <div class="container about">
+    <header class="hero">
+      <div class="hero__words">
+        <h1>{{ intro.headline }}</h1>
+        <p class="hero__lead">{{ intro.lead }}</p>
+      </div>
+      <CharacterCard />
+    </header>
 
-    <div class="prose">
-      <p v-for="paragraph in text(profile.longIntro)" :key="paragraph">{{ paragraph }}</p>
-      <p>{{ text(profile.availability) }}</p>
+    <div class="focus">
+      <LitText
+        v-for="(paragraph, i) in intro.rest"
+        :key="i"
+        :class="i === 0 ? 'focus__main' : 'focus__side'"
+        :text="paragraph"
+      />
     </div>
 
-    <section class="block">
-      <SectionHeading :title="t('about.journeyTitle')" />
-      <p class="muted">{{ text(journey) }}</p>
-    </section>
+    <JourneyTrail />
+    <LessonStack />
+    <TeamHand />
+    <ProudScenes />
+    <StudyYears />
 
-    <section class="block">
-      <SectionHeading :title="t('about.realisationsTitle')" />
-      <ol class="bullet-list muted lessons swipe-row">
-        <li v-for="item in text(realisations)" :key="item">{{ item }}</li>
-      </ol>
-      <p class="swipe-hint" aria-hidden="true">{{ t('home.swipeHint') }} →</p>
-    </section>
-
-    <section class="block">
-      <SectionHeading :title="t('about.teamTitle')" />
-      <p class="muted">{{ text(teamContribution.statement) }}</p>
-      <ul class="bullet-list muted block__list traits">
-        <li v-for="item in text(teamContribution.items)" :key="item">{{ item }}</li>
-      </ul>
-    </section>
-
-    <section class="block">
-      <SectionHeading :title="t('about.achievementsTitle')" />
-      <ul class="achievements swipe-row">
-        <li v-for="item in achievements" :key="item.project" class="achievement surface">
-          <h3 class="achievement__title">{{ text(item.title) }}</h3>
-          <p class="achievement__body">{{ text(item.body) }}</p>
-          <RouterLink class="achievement__link" :to="routeTo('project', { slug: item.project })">
-            {{ t('about.seeProject') }} →
-          </RouterLink>
-        </li>
-      </ul>
-      <p class="swipe-hint" aria-hidden="true">{{ t('home.swipeHint') }} →</p>
-    </section>
-
-    <section class="block">
-      <SectionHeading :title="t('about.educationTitle')" />
-      <dl class="facts">
-        <div>
-          <dt>{{ t('about.school') }}</dt>
-          <dd>{{ profile.school }}</dd>
-        </div>
-        <div>
-          <dt>{{ t('about.programme') }}</dt>
-          <dd>{{ text(profile.programme) }}</dd>
-        </div>
-        <div>
-          <dt>{{ t('about.started') }}</dt>
-          <dd>{{ profile.studyStart }}</dd>
-        </div>
-        <div>
-          <dt>{{ t('about.graduation') }}</dt>
-          <dd>{{ text(profile.expectedGraduation) }}</dd>
-        </div>
-        <div>
-          <dt>{{ t('about.location') }}</dt>
-          <dd>{{ text(profile.location) }}</dd>
-        </div>
-      </dl>
-    </section>
+    <aside class="ending">
+      <p>{{ text(profile.availability) }}</p>
+      <div class="ending__links">
+        <RouterLink class="button button--primary" :to="routeTo('contact')">{{ t('nav.contact') }}</RouterLink>
+        <RouterLink class="button" :to="routeTo('projects')">{{ t('actions.viewProjects') }}</RouterLink>
+      </div>
+    </aside>
   </div>
 </template>
 
 <style scoped>
-.block {
-  padding-top: var(--space-7);
-  margin-top: var(--space-7);
-  border-top: var(--border-width) solid var(--border);
-}
-
-.block__list {
-  margin-top: var(--space-4);
-}
-
-.muted {
-  color: var(--muted);
-}
-
-.achievements {
+.about {
   display: grid;
-  gap: var(--space-4);
+  /* `clip` keeps sticky working, `hidden` would not. */
+  overflow-x: clip;
+  gap: clamp(6rem, 12vw, 10rem);
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--space-6) var(--space-9);
 }
 
-@media (min-width: 720px) {
-  .achievements {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.achievement {
+.hero {
   display: grid;
+  gap: var(--space-7);
+}
+
+.hero h1 {
+  font-size: clamp(2.05rem, 1.3rem + 3vw, 4rem);
+  font-weight: 820;
+  font-stretch: 116%;
+  line-height: 1.01;
+  letter-spacing: -0.045em;
+  text-wrap: pretty;
+}
+
+.hero__lead {
+  max-width: 36rem;
+  margin-top: var(--space-5);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.focus {
+  display: grid;
+  gap: var(--space-6) var(--space-8);
+}
+
+.focus p {
+  max-width: none;
+}
+
+.focus__main {
+  font-size: clamp(1.4rem, 1rem + 1.9vw, 2.5rem);
+  font-weight: 700;
+  font-stretch: 108%;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+
+.focus__side {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.5;
+}
+
+.ending {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.ending p {
+  max-width: 24em;
+  font-size: clamp(1.4rem, 1rem + 1.6vw, 2.2rem);
+  font-weight: 700;
+  font-stretch: 108%;
+  line-height: 1.2;
+  letter-spacing: -0.028em;
+}
+
+.ending__links {
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-3);
-  padding: var(--space-5);
 }
 
-.achievement__title {
-  font-size: var(--text-lg);
-}
-
-.achievement__body {
-  font-size: var(--text-sm);
-  color: var(--muted);
-}
-
-.achievement__link {
-  font-weight: 550;
-  font-size: var(--text-sm);
-  text-decoration: none;
-}
-
-.facts {
-  display: grid;
-  gap: var(--space-3);
-  font-size: var(--text-sm);
-}
-
-.facts > div {
-  display: grid;
-  grid-template-columns: 12rem 1fr;
-  gap: var(--space-3);
-  padding-bottom: var(--space-3);
-  border-bottom: var(--border-width) solid var(--border);
-}
-
-.facts dt {
-  font-weight: 550;
-  font-size: var(--text-sm);
-  color: var(--muted);
-}
-
-.facts dd {
-  margin: 0;
-}
-
-/* Phones: denser blocks instead of one long column of bullets. */
-@media (max-width: 719px) {
-  .block {
-    padding-top: var(--space-6);
-    margin-top: var(--space-6);
+@media (min-width: 960px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 25rem;
+    align-items: center;
+    gap: var(--space-8);
+    min-height: min(46rem, calc(100vh - 6rem));
   }
 
-  .lessons {
-    max-width: none;
-    counter-reset: lesson;
+  .focus__main {
+    margin-right: 8%;
   }
 
-  .lessons > li {
-    padding: var(--space-5) var(--space-4) var(--space-4);
-    background-color: var(--surface);
-    border: var(--border-width) solid var(--border);
-    border-radius: var(--radius);
-    color: var(--text-soft);
-    counter-increment: lesson;
-  }
-
-  .lessons > li::before {
-    content: counter(lesson, decimal-leading-zero);
-    position: static;
-    display: block;
-    width: auto;
-    height: auto;
-    margin-bottom: var(--space-2);
-    border: 0;
-    transform: none;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--cyan);
-  }
-
-  .traits {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
-  .traits > li {
-    padding: var(--space-1) var(--space-3);
-    border: var(--border-width) solid var(--border);
-    border-radius: var(--radius-pill);
-    font-size: var(--text-sm);
-    color: var(--text-soft);
-  }
-
-  .traits > li::before {
-    display: none;
-  }
-
-  .facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4) var(--space-3);
-  }
-
-  .facts > div {
-    grid-template-columns: 1fr;
-    gap: var(--space-1);
+  .focus__side {
+    max-width: 40rem !important;
+    margin-left: 42%;
   }
 }
 </style>

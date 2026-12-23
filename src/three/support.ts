@@ -34,3 +34,18 @@ export class Ticker {
     return delta
   }
 }
+
+const ACCENTS: Record<string, string> = {
+  'edge-case': '#ff6f8a',
+  'keepers-of-conflict': '#ffc45c',
+  'qhse-platform': '#51e3d1',
+  howestprime: '#7aa2f7',
+  'freeze-or-sneeze': '#8fd9ff',
+  adria: '#f2cc60',
+  'ghost-haunter-incremental': '#b7a6ff',
+}
+
+/** The `--motif-*` colours of tokens.css, for use inside WebGL. */
+export function accentFor(slug: string): string {
+  return ACCENTS[slug] ?? '#51e3d1'
+}

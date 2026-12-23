@@ -1,0 +1,35 @@
+{
+  "skillsPage": {
+    "lede": "Eén kaart voor elk van mijn {count} skills. De afwerking toont hoe goed ik iets ken. Draai een kaart om en je ziet de projecten erachter.",
+    "legendLabel": "Filter op niveau",
+    "search": "Zoek in het deck",
+    "searchHint": "Kotlin, testen, Adria…",
+    "arrange": "Sorteer op",
+    "by": {
+      "suit": "Soort",
+      "level": "Niveau",
+      "name": "A tot Z"
+    },
+    "suitsLabel": "Filter op soort",
+    "suit": {
+      "languages": "Talen",
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "mobile": "Mobile",
+      "games": "Games",
+      "databases": "Databanken",
+      "architecture": "Architectuur",
+      "messaging": "Messaging",
+      "devops": "DevOps",
+      "testing": "Testen"
+    },
+    "projectsLabel": "Filter op project",
+    "projects": "Geen projecten | 1 project | {count} projecten",
+    "playedIn": "Gespeeld in",
+    "onTable": "Geen kaarten op tafel | 1 kaart op tafel | {count} kaarten op tafel",
+    "dealAll": "Verzamel en deel alles",
+    "empty": "Geen enkele kaart in het deck past daarbij.",
+    "caveatNote": "Kaarten met een * hebben een extra opmerking op de achterkant.",
+    "learningIntro": "Vier kaarten die nog op de tekentafel liggen."
+  }
+}

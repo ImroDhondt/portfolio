@@ -1,0 +1,26 @@
+{
+  "contactPage": {
+    "statement": "Beschikbaar voor een stage {when}",
+    "when": "vanaf begin 2027",
+    "channelsLabel": "Zo bereik je me",
+    "emailAction": "Stuur me een mail",
+    "githubAction": "Bekijk mijn code",
+    "linkedinAction": "Voeg me toe",
+    "copy": "Kopieer adres",
+    "copied": "Gekopieerd",
+    "copyFailed": "Kopiëren lukt niet",
+    "newTab": "opent in een nieuw tabblad",
+    "cardKind": "Software Engineering, derde jaar",
+    "footer": {
+      "pages": "Pagina’s",
+      "contact": "Contact",
+      "projects": "Projecten"
+    },
+    "missing": {
+      "title": "Deze kaart zit niet in het spel",
+      "body": "De pagina die je zoekt bestaat niet, of is verplaatst.",
+      "projects": "Bekijk alle projecten",
+      "home": "Naar de startpagina"
+    }
+  }
+}

@@ -10,7 +10,6 @@ import { archiveEntry } from '@/data/archive'
 import { featuredProjects } from '@/data/projects'
 import { hasWebGL, prefersStill } from '@/three/support'
 import type { Hand } from '@/three/hand'
-import ProjectMotif from '@/components/project/ProjectMotif.vue'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -22,6 +21,7 @@ const router = useRouter()
 const canvas = ref<HTMLCanvasElement | null>(null)
 const root = ref<HTMLElement | null>(null)
 const flat = ref(false)
+const base = import.meta.env.BASE_URL
 const active = ref(Math.floor(featuredProjects.length / 2))
 const project = computed(() => featuredProjects[active.value]!)
 
@@ -102,7 +102,7 @@ onBeforeUnmount(() => {
         :style="{ '--i': i - (featuredProjects.length - 1) / 2, '--hue': archiveEntry(item.slug).hue }"
         @click="i === active ? open(i) : (active = i)"
       >
-        <ProjectMotif :kind="archiveEntry(item.slug).motif" :hue="archiveEntry(item.slug).hue" portrait />
+        <img :src="`${base}art/${item.slug}/card-full.webp`" alt="" width="732" height="900" />
       </div>
     </div>
 
@@ -208,13 +208,19 @@ onBeforeUnmount(() => {
   width: 190px;
   height: 272px;
   margin-inline: -18px;
-  padding: var(--space-4);
+  overflow: hidden;
   border: 2px solid color-mix(in srgb, var(--hue) 60%, var(--border));
   border-radius: var(--radius);
   background-color: var(--surface);
   cursor: pointer;
   transform: translateY(calc(var(--i) * var(--i) * 5px)) rotate(calc(var(--i) * 4deg));
   transition: transform 300ms var(--ease-out);
+}
+
+.flat img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .flat--active {

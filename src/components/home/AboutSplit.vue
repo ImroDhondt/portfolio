@@ -5,7 +5,7 @@ import { vReveal } from '@/directives/reveal'
 import { useLocale } from '@/composables/useLocale'
 import { profile } from '@/data/profile'
 
-/** About on the home page: a pull quote, the rest of the story and a path. */
+/** About on the home page: a pull quote and a path; the full story is on its own page. */
 const { t } = useI18n()
 const { text, routeTo } = useLocale()
 
@@ -27,9 +27,6 @@ const timeline = computed(() => [
     </blockquote>
 
     <div class="about__detail">
-      <div class="prose about__prose">
-        <p v-for="paragraph in paragraphs.slice(1)" :key="paragraph">{{ paragraph }}</p>
-      </div>
 
       <ol class="path" :aria-label="t('home.timeline.label')">
         <li v-for="step in timeline" :key="step.label" class="path__step" :class="{ 'path__step--current': step.current }">
@@ -59,15 +56,13 @@ const timeline = computed(() => [
 .about__quote {
   position: relative;
   align-self: start;
-  padding-left: var(--space-5);
-  border-left: 2px solid var(--cyan);
 }
 
 .about__quote p {
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.7rem);
-  font-weight: 500;
-  line-height: 1.4;
+  font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.25;
   letter-spacing: -0.015em;
   color: var(--text);
 }
@@ -76,10 +71,6 @@ const timeline = computed(() => [
   display: grid;
   gap: var(--space-6);
   align-content: start;
-}
-
-.about__prose {
-  color: var(--text-soft);
 }
 
 .path {
@@ -131,25 +122,13 @@ const timeline = computed(() => [
   text-decoration: none;
 }
 
-/*
- * Phones: the quote and the path tell the story; the longer paragraphs are
- * on the About page, one tap away via the link below.
- */
 @media (max-width: 719px) {
   .about {
     gap: var(--space-6);
   }
 
-  .about__quote {
-    padding-left: var(--space-4);
-  }
-
   .about__quote p {
     font-size: var(--text-lg);
-  }
-
-  .about__prose {
-    display: none;
   }
 
   .path__step {

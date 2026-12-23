@@ -1,0 +1,11 @@
+{
+  "projectsPage": {
+    "intro": "Business software, distributed systems and games, built alone or in a team. Open one for the full story.",
+    "galleryLabel": "Projects",
+    "filterLabel": "Filter projects",
+    "open": "Open project",
+    "how": "Made",
+    "emptyTitle": "No card for that combination",
+    "emptyBody": "None of the projects match all of these filters."
+  }
+}

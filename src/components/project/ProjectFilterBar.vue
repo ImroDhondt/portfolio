@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { usedCategories, usedStatuses, usedTechnologies } from '@/data/projects'
+import { motion } from 'motion-v'
+import { projects, usedCategories, usedStatuses, usedTechnologies } from '@/data/projects'
 import type { ProjectCategory, ProjectStatus } from '@/types/content'
 import type { ProjectFilterState } from '@/composables/useProjectFilters'
 
@@ -11,71 +13,78 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
-const categories = usedCategories()
 const statuses = usedStatuses()
 const technologies = usedTechnologies()
 
+const tabs = computed(() =>
+  (['all', ...usedCategories()] as (ProjectCategory | 'all')[]).map((category) => ({
+    category,
+    label: t(`category.${category}`),
+    count:
+      category === 'all' ? projects.length : projects.filter((p) => p.categories.includes(category)).length,
+  })),
+)
+
 function onStatus(event: Event) {
-  const value = (event.target as HTMLSelectElement).value
-  emit('update', { status: value as ProjectStatus | 'all' })
+  emit('update', { status: (event.target as HTMLSelectElement).value as ProjectStatus | 'all' })
 }
 
 function onTech(event: Event) {
-  const value = (event.target as HTMLSelectElement).value
-  emit('update', { tech: value })
+  emit('update', { tech: (event.target as HTMLSelectElement).value })
 }
 </script>
 
 <template>
-  <div class="filters">
-    <div class="filters__group" role="group" :aria-label="t('projects.filterCategory')">
+  <div class="filters" role="group" :aria-label="t('projectsPage.filterLabel')">
+    <div class="filters__tabs" role="group" :aria-label="t('projects.filterCategory')">
       <button
+        v-for="tab in tabs"
+        :key="tab.category"
         type="button"
-        class="chip"
-        :class="{ 'chip--active': filters.category === 'all' }"
-        :aria-pressed="filters.category === 'all'"
-        @click="emit('update', { category: 'all' })"
+        class="tab"
+        :class="{ 'tab--active': filters.category === tab.category }"
+        :aria-pressed="filters.category === tab.category"
+        @click="emit('update', { category: tab.category })"
       >
-        {{ t('category.all') }}
-      </button>
-      <button
-        v-for="category in categories"
-        :key="category"
-        type="button"
-        class="chip"
-        :class="{ 'chip--active': filters.category === category }"
-        :aria-pressed="filters.category === category"
-        @click="emit('update', { category: category as ProjectCategory })"
-      >
-        {{ t(`category.${category}`) }}
+        <motion.span
+          v-if="filters.category === tab.category"
+          class="tab__pill"
+          layout-id="category-pill"
+          :transition="{ type: 'spring', stiffness: 420, damping: 36 }"
+          aria-hidden="true"
+        />
+        <span class="tab__label">{{ tab.label }}</span>
+        <span class="tab__count" aria-hidden="true">{{ tab.count }}</span>
       </button>
     </div>
 
-    <div class="filters__selects">
-      <label class="field">
-        <span class="mono-label">{{ t('projects.filterStatus') }}</span>
-        <select :value="filters.status" @change="onStatus">
-          <option value="all">{{ t('projects.anyStatus') }}</option>
-          <option v-for="status in statuses" :key="status" :value="status">
-            {{ t(`status.${status}`) }}
-          </option>
-        </select>
-      </label>
-
-      <label class="field">
-        <span class="mono-label">{{ t('projects.filterTech') }}</span>
-        <select :value="filters.tech" @change="onTech">
-          <option value="all">{{ t('projects.anyTech') }}</option>
-          <option v-for="tech in technologies" :key="tech" :value="tech">{{ tech }}</option>
-        </select>
-      </label>
-
+    <div class="filters__more">
+      <select
+        class="pick"
+        :class="{ 'pick--set': filters.status !== 'all' }"
+        :value="filters.status"
+        :aria-label="t('projects.filterStatus')"
+        @change="onStatus"
+      >
+        <option value="all">{{ t('projects.anyStatus') }}</option>
+        <option v-for="status in statuses" :key="status" :value="status">{{ t(`status.${status}`) }}</option>
+      </select>
+      <select
+        class="pick"
+        :class="{ 'pick--set': filters.tech !== 'all' }"
+        :value="filters.tech"
+        :aria-label="t('projects.filterTech')"
+        @change="onTech"
+      >
+        <option value="all">{{ t('projects.anyTech') }}</option>
+        <option v-for="tech in technologies" :key="tech" :value="tech">{{ tech }}</option>
+      </select>
       <button v-if="isFiltered" type="button" class="clear" @click="emit('clear')">
         {{ t('projects.clearFilters') }}
       </button>
     </div>
 
-    <p class="filters__count" role="status" aria-live="polite">
+    <p class="visually-hidden" role="status" aria-live="polite">
       {{ t('projects.resultCount', resultCount) }}
     </p>
   </div>
@@ -83,109 +92,139 @@ function onTech(event: Event) {
 
 <style scoped>
 .filters {
-  display: grid;
-  gap: var(--space-4);
-  margin-bottom: var(--space-6);
-}
-
-.filters__group {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
 }
 
-.chip {
-  padding: var(--space-2) var(--space-4);
-  background-color: transparent;
-  border: var(--border-width) solid var(--border);
+.filters__tabs {
+  display: flex;
+  gap: 2px;
+  margin-left: -13px;
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  gap: 5px;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 13px;
+  border: 0;
   border-radius: var(--radius-pill);
+  background: none;
   cursor: pointer;
-  font-weight: 550;
-  font-size: var(--text-sm);
-  color: var(--muted);
-  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+  font-weight: 650;
+  color: var(--text-soft);
+  transition: color var(--transition);
 }
 
-.chip:hover {
+.tab:hover {
   color: var(--text);
-  border-color: var(--border-strong);
 }
 
-.chip--active {
-  color: var(--bg);
-  background-color: var(--cyan);
-  border-color: var(--cyan);
+.tab--active,
+.tab--active:hover {
+  color: #04171a;
 }
 
-.filters__selects {
+.tab__pill {
+  position: absolute;
+  inset: 2px 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--text);
+}
+
+.tab__label,
+.tab__count {
+  position: relative;
+}
+
+.tab__count {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.filters__more {
   display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: var(--space-4);
-}
-
-.field {
-  display: grid;
   gap: var(--space-2);
 }
 
-select {
-  min-width: 12rem;
-  padding: var(--space-2) var(--space-3);
-  background-color: var(--surface);
-  border: var(--border-width) solid var(--border);
-  border-radius: var(--radius-sm);
-  font-size: var(--text-sm);
+.pick {
+  width: 10.3rem;
+  min-height: 44px;
+  padding: 0 30px 0 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2351e3d1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E")
+    right 13px center / 12px 8px no-repeat;
+  appearance: none;
+  cursor: pointer;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.pick:hover {
+  background-color: var(--surface-soft);
+}
+
+.pick--set {
+  color: var(--cyan-bright);
+  box-shadow: inset 0 0 0 2px var(--cyan);
 }
 
 .clear {
-  padding: var(--space-2) var(--space-4);
-  background: transparent;
-  border: var(--border-width) solid var(--border);
-  border-radius: var(--radius-sm);
+  min-height: 44px;
+  padding-inline: var(--space-2);
+  border: 0;
+  background: none;
   cursor: pointer;
-  font-size: var(--text-sm);
+  font-size: 0.94rem;
+  font-weight: 650;
   color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
-.filters__count {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--muted);
-}
-
-/* Phones: categories in one sideways line, the two selects side by side. */
-@media (max-width: 719px) {
+@media (max-width: 1439px) {
   .filters {
-    gap: var(--space-3);
-    margin-bottom: var(--space-5);
+    display: grid;
+    justify-content: stretch;
   }
 
-  .filters__group {
-    flex-wrap: nowrap;
+  .filters__tabs {
     margin-inline: calc(-1 * var(--space-4));
-    padding: 0 var(--space-4) var(--space-1);
+    padding-inline: var(--space-2);
     overflow-x: auto;
     scrollbar-width: none;
+    /* The last tab fades out, so it is clear that the row goes on. */
+    mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
   }
 
-  .chip {
-    flex: none;
+  .tab:last-child {
+    margin-right: 40px;
+  }
+}
+
+@media (max-width: 519px) {
+  .filters__more {
+    flex-wrap: wrap;
   }
 
-  .filters__selects {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-3);
-  }
-
-  select {
-    width: 100%;
+  .pick {
+    flex: 1 1 0;
+    width: auto;
     min-width: 0;
   }
 
   .clear {
-    grid-column: 1 / -1;
+    flex-basis: 100%;
   }
 }
 </style>

@@ -2,6 +2,16 @@ import { createI18n } from 'vue-i18n'
 import { LOCALES, type Locale } from '@/types/content'
 import en from './en.json'
 import nl from './nl.json'
+import storyEn from './pages/story.en.json'
+import storyNl from './pages/story.nl.json'
+import projectsEn from './pages/projects.en.json'
+import projectsNl from './pages/projects.nl.json'
+import skillsEn from './pages/skills.en.json'
+import skillsNl from './pages/skills.nl.json'
+import aboutEn from './pages/about.en.json'
+import aboutNl from './pages/about.nl.json'
+import contactEn from './pages/contact.en.json'
+import contactNl from './pages/contact.nl.json'
 
 export const STORAGE_KEY = 'portfolio.locale'
 export const DEFAULT_LOCALE: Locale = 'en'
@@ -47,7 +57,10 @@ export const i18n = createI18n({
   legacy: false,
   locale: DEFAULT_LOCALE,
   fallbackLocale: DEFAULT_LOCALE,
-  messages: { en, nl },
+  messages: {
+    en: { ...en, ...storyEn, ...projectsEn, ...skillsEn, ...aboutEn, ...contactEn },
+    nl: { ...nl, ...storyNl, ...projectsNl, ...skillsNl, ...aboutNl, ...contactNl },
+  },
 })
 
 export function setI18nLocale(locale: Locale): void {

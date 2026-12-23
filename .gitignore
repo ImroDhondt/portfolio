@@ -13,3 +13,8 @@ coverage/
 # to be published alongside the site.
 portfolio-context.txt
 *.stackdump
+
+# Artwork renders
+scripts/art/out
+scripts/art/.venv
+__pycache__

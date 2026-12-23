@@ -1,8 +1,7 @@
-import { NeutralToneMapping,  DirectionalLight, HemisphereLight, PerspectiveCamera, PMREMGenerator, Scene, Vector3, WebGLRenderer } from 'three'
+import { NeutralToneMapping, DirectionalLight, HemisphereLight, PerspectiveCamera, PMREMGenerator, Scene, Vector3, WebGLRenderer } from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { gsap } from 'gsap'
-import { Card, CARD_HEIGHT, CARD_WIDTH, LAYER, type CardText } from './card'
-import { disposeTree } from './worlds'
+import { Card, disposeTree, CARD_HEIGHT, CARD_WIDTH, LAYER, type CardText } from './card'
 import { damp, prefersStill, Ticker } from './support'
 
 export interface HandCard extends CardText {
@@ -56,7 +55,6 @@ export class Hand {
   ) {
     this.renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, stencil: true, powerPreference: 'high-performance' })
     this.renderer.autoClear = false
-    this.renderer.localClippingEnabled = true
     this.renderer.toneMapping = NeutralToneMapping
     this.renderer.toneMappingExposure = 1.05
 
@@ -67,7 +65,7 @@ export class Hand {
     this.active = options.active
     this.centre = (options.cards.length - 1) / 2
     this.slots = options.cards.map((data) => {
-      const card = new Card(data.slug, data)
+      const card = new Card(data.slug, data, () => this.start())
       const scene = new Scene()
       scene.environment = environment
       scene.environmentIntensity = 0.5
@@ -305,7 +303,10 @@ export class Hand {
       const hidden = 1 - slot.deal
       if (hidden > 0.999) continue
       if (Math.abs(slot.x) > 1.9 * camera.aspect + CARD_WIDTH) continue
-      card.update(this.time + i * 1.7, slot.pop)
+      card.update(this.time + i * 1.7, slot.pop, {
+        x: card.root.rotation.y * 0.9 + (camera.position.x - slot.x) * 0.05,
+        y: card.root.rotation.x + camera.position.y * 0.1,
+      })
 
       // Cards fly in from below and turn into place while they are dealt.
       const { position, rotation } = card.root
@@ -321,13 +322,11 @@ export class Hand {
       camera.layers.set(LAYER.shadow)
       camera.layers.enable(LAYER.mask)
       renderer.render(scene, camera)
-      card.showInside()
       camera.layers.set(LAYER.world)
       renderer.render(scene, camera)
       camera.layers.set(LAYER.frame)
       renderer.render(scene, camera)
       if (slot.pop > 0.02) {
-        card.showOutside()
         camera.layers.set(LAYER.hero)
         renderer.render(scene, camera)
       }

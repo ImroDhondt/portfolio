@@ -35,13 +35,13 @@ const blocks = computed(() => {
 <template>
   <section class="evidence" aria-labelledby="evidence-title">
     <div class="evidence__head">
-      <h2 id="evidence-title" class="evidence__title">{{ t('evidence.title') }}</h2>
+      <h3 id="evidence-title" class="evidence__title">{{ t('evidence.title') }}</h3>
       <p class="evidence__intro">{{ t('evidence.intro') }}</p>
     </div>
 
     <div class="evidence__grid">
       <section v-for="block in blocks" :key="block.key" class="block" :class="`block--${block.tone}`">
-        <h3 class="block__title">{{ t(`evidence.${block.key}`) }}</h3>
+        <h4 class="block__title">{{ t(`evidence.${block.key}`) }}</h4>
         <ul class="block__list">
           <li v-for="item in block.items" :key="item">{{ item }}</li>
         </ul>
@@ -52,87 +52,93 @@ const blocks = computed(() => {
 
 <style scoped>
 .evidence {
-  margin-top: var(--space-8);
-  padding: var(--space-6);
-  background-color: var(--surface);
-  border: var(--border-width) solid var(--border-strong);
-  border-radius: var(--radius);
+  margin-top: var(--space-6);
+  padding: clamp(1.5rem, 4vw, 4rem);
+  background-color: var(--bg);
+  border-radius: clamp(20px, 2.4vw, 32px);
 }
 
 .evidence__head {
   display: grid;
-  gap: var(--space-2);
-  margin-bottom: var(--space-6);
+  gap: var(--space-3);
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
 }
 
 .evidence__title {
-  font-size: var(--text-xl);
+  font-size: clamp(1.7rem, 1.2rem + 2vw, 3rem);
+  font-weight: 780;
+  letter-spacing: -0.035em;
 }
 
 .evidence__intro {
-  color: var(--muted);
-  font-size: var(--text-sm);
+  color: var(--text-soft);
 }
 
-.evidence__grid {
-  display: grid;
-  gap: var(--space-5);
+.block {
+  --tone: var(--border-strong);
+  break-inside: avoid;
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
 }
 
 @media (min-width: 840px) {
   .evidence__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    columns: 2;
+    column-gap: clamp(2.5rem, 5vw, 5rem);
   }
 }
 
-.block {
-  padding-left: var(--space-4);
-  border-left: 2px solid var(--border-strong);
-}
-
 .block--verified {
-  border-left-color: var(--success);
+  --tone: var(--success);
 }
 
 .block--mine {
-  border-left-color: var(--cyan);
+  --tone: var(--cyan);
 }
 
 .block--team {
-  border-left-color: var(--blue);
+  --tone: var(--blue);
 }
 
 .block--warn {
-  border-left-color: var(--warning);
+  --tone: var(--warning);
 }
 
 .block--plan {
-  border-left-color: var(--muted);
+  --tone: var(--muted);
 }
 
 .block__title {
-  margin-bottom: var(--space-3);
-  font-weight: 550;
-  font-size: var(--text-sm);
-  color: var(--text);
+  margin-bottom: var(--space-4);
+  color: var(--tone);
+  font-size: var(--text-xl);
 }
 
 .block__list {
   display: grid;
-  gap: var(--space-2);
-  font-size: var(--text-sm);
-  color: var(--muted);
+  gap: var(--space-3);
+  color: var(--text-soft);
 }
 
 .block__list > li {
   position: relative;
-  padding-left: var(--space-4);
+  padding-left: var(--space-5);
 }
 
+/* Colour repeats what the heading says; it never stands alone. */
 .block__list > li::before {
-  content: '—';
+  content: '';
   position: absolute;
   left: 0;
-  color: var(--border-strong);
+  top: 0.55em;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background-color: var(--tone);
+}
+
+.block--warn .block__list > li::before,
+.block--plan .block__list > li::before {
+  background: none;
+  border: 2px solid var(--tone);
 }
 </style>
