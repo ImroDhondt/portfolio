@@ -14,3 +14,5 @@ mkdir -p out
 
 `desk.py` is the scene on the about page. It takes the figures out of the other scripts and puts them
 around one laptop; `export_desk.py` writes it to `public/about`.
+
+`journey.py` renders the three stops of the journey on the same page (`screen`, `school`, `howest`).

@@ -6,8 +6,6 @@ import { featuredProjects } from '@/data/projects'
 import SectionHeading from '@/components/common/SectionHeading.vue'
 import HomeHero from '@/components/home/HomeHero.vue'
 import ProjectArchive from '@/components/project/ProjectArchive.vue'
-import TechLine from '@/components/home/TechLine.vue'
-import StatusBoard from '@/components/home/StatusBoard.vue'
 import EdgeCaseDrop from '@/components/project/EdgeCaseDrop.vue'
 import CapabilityMatrix from '@/components/home/CapabilityMatrix.vue'
 import AboutSplit from '@/components/home/AboutSplit.vue'
@@ -35,16 +33,10 @@ useSeo({
         </RouterLink>
       </div>
       <ProjectArchive :projects="featuredProjects" />
-      <TechLine class="section__techs" />
     </section>
 
     <section class="container section" aria-labelledby="demo-title">
       <EdgeCaseDrop title-id="demo-title" link />
-    </section>
-
-    <section class="container section" aria-labelledby="status-title">
-      <SectionHeading id="status-title" :title="t('home.statusTitle')" />
-      <StatusBoard />
     </section>
 
     <section class="container section" aria-labelledby="capabilities-title">
@@ -94,10 +86,6 @@ useSeo({
 .section__intro {
   max-width: 60ch;
   color: var(--text-soft);
-}
-
-.section__techs {
-  margin-top: var(--space-6);
 }
 
 .section__more {

@@ -24,12 +24,10 @@
       "testing": "Testing"
     },
     "projectsLabel": "Filter by project",
-    "projects": "No projects | 1 project | {count} projects",
     "playedIn": "Played in",
     "onTable": "No cards on the table | 1 card on the table | {count} cards on the table",
     "moreFilters": "More filters",
     "empty": "No card in the deck matches that.",
-    "caveatNote": "Cards with a * have an extra note on the back.",
-    "learningIntro": "Four cards that are still on the drawing board."
+    "caveatNote": "Cards with a * have an extra note on the back."
   }
 }

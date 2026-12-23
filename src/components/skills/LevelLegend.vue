@@ -21,7 +21,6 @@ const count = (level: SkillLevel) => skills.filter((skill) => skill.level === le
       class="sample finish"
       :class="`finish--${level}`"
       :style="{ '--tilt': `${(i - 1.5) * 2}deg`, '--drop': `${Math.abs(i - 1.5) ** 2 * 4}px` }"
-      :data-foil="level === 'primary' ? '' : undefined"
       :aria-pressed="selected === level"
       @click="$emit('select', selected === level ? null : level)"
     >

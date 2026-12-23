@@ -6,36 +6,24 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLocale } from '@/composables/useLocale'
 import { journey } from '@/data/about'
 import { prefersStill } from '@/three/support'
-import SceneHowest from './SceneHowest.vue'
-import SceneSchool from './SceneSchool.vue'
-import SceneScreen from './SceneScreen.vue'
 
 gsap.registerPlugin(ScrollTrigger)
 
 /** Why software engineering: the story, and the three stops along the way. */
 const { t } = useI18n()
 const { text } = useLocale()
+const base = import.meta.env.BASE_URL
 const root = ref<HTMLElement | null>(null)
 let media: gsap.Context | undefined
 
-const stops = [
-  { key: 'interest', scene: SceneScreen, hue: 'oklch(0.77 0.13 300)' },
-  { key: 'secondary', scene: SceneSchool, hue: 'oklch(0.86 0.13 88)' },
-  { key: 'howest', scene: SceneHowest, hue: 'var(--cyan)' },
-] as const
+const stops = ['interest', 'secondary', 'howest'] as const
 
 onMounted(() => {
   if (prefersStill()) return
   media = gsap.context(() => {
-    gsap.from('.trail__mask', {
-      strokeDashoffset: 1,
-      ease: 'none',
-      scrollTrigger: { trigger: '.trail', start: 'top 75%', end: 'bottom 70%', scrub: 0.6 },
-    })
     gsap.utils.toArray<HTMLElement>('.stop__card').forEach((card, i) => {
       gsap.from(card, {
-        y: 40,
-        rotation: -3,
+        y: 28,
         opacity: 0,
         duration: 1,
         delay: i * 0.14,
@@ -57,31 +45,14 @@ onBeforeUnmount(() => media?.revert())
       <p>{{ text(journey) }}</p>
     </div>
 
-    <div class="trail">
-      <svg class="trail__line" viewBox="0 0 1200 460" preserveAspectRatio="none" aria-hidden="true">
-        <mask id="trail-mask" maskUnits="userSpaceOnUse" x="-50" y="-50" width="1300" height="560">
-          <path
-            class="trail__mask"
-            pathLength="1"
-            d="M-40 60C120 20 180 300 330 330S520 60 640 90s150 330 290 310 190-250 300-240"
-          />
-        </mask>
-        <path
-          class="trail__dots"
-          mask="url(#trail-mask)"
-          d="M-40 60C120 20 180 300 330 330S520 60 640 90s150 330 290 310 190-250 300-240"
-        />
-      </svg>
-      <ol class="stops" :aria-label="t('home.timeline.label')">
-        <li v-for="stop in stops" :key="stop.key" class="stop" :style="{ '--hue': stop.hue }">
-          <div class="stop__card">
-            <component :is="stop.scene" class="stop__scene" />
-            <p class="stop__name">{{ t(`home.timeline.${stop.key}`) }}</p>
-            <span v-if="stop.key === 'howest'" class="stop__now">{{ t('home.timeline.nowMark') }}</span>
-          </div>
-        </li>
-      </ol>
-    </div>
+    <ol class="stops" :aria-label="t('home.timeline.label')">
+      <li v-for="stop in stops" :key="stop">
+        <div class="stop__card">
+          <img class="stop__scene" :src="`${base}about/${stop}.webp`" alt="" width="1000" height="700" loading="lazy" decoding="async" />
+          <p class="stop__name">{{ t(`home.timeline.${stop}`) }}</p>
+        </div>
+      </li>
+    </ol>
   </section>
 </template>
 
@@ -110,45 +81,13 @@ onBeforeUnmount(() => media?.revert())
   color: var(--text-soft);
 }
 
-.trail {
-  position: relative;
-}
-
-.trail__line {
-  display: none;
-  overflow: visible;
-}
-
-.trail__dots,
-.trail__mask {
-  fill: none;
-  vector-effect: non-scaling-stroke;
-}
-
-.trail__dots {
-  stroke: var(--cyan);
-  stroke-width: 3;
-  stroke-dasharray: 2 14;
-  stroke-linecap: round;
-  opacity: 0.5;
-}
-
-.trail__mask {
-  stroke: #fff;
-  stroke-width: 40;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  vector-effect: none;
-}
-
 .stops {
-  position: relative;
   display: grid;
   gap: var(--space-5);
 }
 
 .stop__card {
-  position: relative;
+  height: 100%;
   padding: 11px 11px 16px;
   border-radius: 17px;
   background: linear-gradient(168deg, #34707a, #174249 18%, #0d2d33 72%, #1a4a52);
@@ -159,10 +98,11 @@ onBeforeUnmount(() => media?.revert())
 }
 
 .stop__scene {
+  display: block;
   width: 100%;
-  border: 1.5px solid color-mix(in oklab, var(--hue) 65%, transparent);
+  height: auto;
+  border: 1.5px solid rgb(98 216 200 / 0.55);
   border-radius: 11px;
-  filter: saturate(0.8);
 }
 
 .stop__name {
@@ -174,39 +114,10 @@ onBeforeUnmount(() => media?.revert())
   letter-spacing: -0.018em;
 }
 
-.stop__now {
-  position: absolute;
-  right: 20px;
-  top: -13px;
-  padding: 3px 13px 4px;
-  border-radius: 999px;
-  background: var(--cyan);
-  font-size: var(--text-sm);
-  font-weight: 750;
-  color: var(--bg);
-}
-
-@media (min-width: 820px) {
-  .trail {
-    padding-bottom: 90px;
-  }
-
-  .trail__line {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
+@media (min-width: 720px) {
   .stops {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.5rem, 5vw, 4.5rem);
   }
-
-  .stop:nth-child(1) { translate: 0 20px; }
-  .stop:nth-child(2) { translate: 0 90px; }
-  .stop:nth-child(3) { translate: 0 -10px; }
 }
 
 @media (min-width: 1000px) {

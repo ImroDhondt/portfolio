@@ -41,7 +41,6 @@
     "goHome": "Naar de homepagina"
   },
   "home": {
-    "statusTitle": "Huidige status",
     "featuredTitle": "Uitgelichte projecten",
     "featuredIntro": "Zeven projecten, van een intern bedrijfsplatform tot games. Kies een kaart, of lees verder.",
     "capabilitiesTitle": "Kerncapaciteiten",
@@ -59,8 +58,7 @@
       "label": "Traject tot nu",
       "interest": "Vroege interesse in computers en hoe software gemaakt wordt",
       "secondary": "Informaticabeheer in het secundair",
-      "howest": "Software Engineering aan Howest",
-      "nowMark": "Nu"
+      "howest": "Software Engineering aan Howest"
     },
     "handLabel": "Projecten",
     "demoTitle": "Speel een ronde Edge Case",
@@ -70,16 +68,12 @@
     "demoDropping": "Aan het vallen…",
     "demoScored": "{answer} scoort {points} punten: {tier}",
     "demoMore": "Over Edge Case",
-    "stackLabel": "Technologieën gebruikt in deze projecten",
     "handPrevious": "Vorig project",
     "handNext": "Volgend project",
     "statusKey": {
-      "role": "Rol",
-      "focus": "Focus",
       "building": "Bouwt aan",
       "exploring": "Verkent",
-      "learning": "Leert",
-      "location": "Locatie"
+      "learning": "Leert"
     },
     "demoPlay": "Speel de volledige games"
   },

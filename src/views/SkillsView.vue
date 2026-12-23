@@ -8,14 +8,13 @@ import { useMediaQuery } from '@/composables/useMediaQuery'
 import { skills } from '@/data/skills'
 import { prefersStill } from '@/three/support'
 import DeckControls from '@/components/skills/DeckControls.vue'
-import LearningSketches from '@/components/skills/LearningSketches.vue'
+import LearningList from '@/components/skills/LearningList.vue'
 import LevelGem from '@/components/skills/LevelGem.vue'
 import LevelLegend from '@/components/skills/LevelLegend.vue'
 import SkillCard from '@/components/skills/SkillCard.vue'
 import SuitMark from '@/components/skills/SuitMark.vue'
 import { layTable, pickSkills, type DeckState } from '@/components/skills/deck'
 import { suits } from '@/components/skills/suits'
-import { useFoil } from '@/components/skills/useFoil'
 
 gsap.registerPlugin(Flip)
 
@@ -41,8 +40,6 @@ const columns = computed(() => (huge.value ? 5 : wide.value ? 4 : medium.value ?
 
 const picked = computed(() => pickSkills(skills, state, t))
 const sections = computed(() => layTable(picked.value, state.by, columns.value))
-
-useFoil(root)
 
 let moving: gsap.core.Timeline | undefined
 let turning: gsap.core.Timeline | undefined
@@ -279,7 +276,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <LearningSketches />
+    <LearningList />
   </div>
 </template>
 

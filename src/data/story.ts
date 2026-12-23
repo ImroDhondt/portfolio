@@ -25,7 +25,6 @@ export type StoryVisual =
   | 'clocks'
   | 'cards'
   | 'library'
-  | 'blank'
   | 'pacing'
   | 'loop'
 
@@ -449,28 +448,7 @@ const stories: Record<string, Story> = {
         title: { en: 'A Unity client with a shared library next to it', nl: 'Een Unity-client met een gedeelde library ernaast' },
         text: { en: 'Both are written in C#.', nl: 'Allebei geschreven in C#.' },
       },
-      {
-        id: 'blank',
-        staging: 'left',
-        visual: 'blank',
-        title: { en: 'This part is not written yet', nl: 'Dit deel is nog niet geschreven' },
-        text: {
-          en: 'The game is still in development. This page grows along with it.',
-          nl: 'De game is nog in ontwikkeling. Deze pagina groeit mee.',
-        },
-      },
     ],
-    credits: {
-      others: { en: 'The team', nl: 'Het team' },
-      mine: {
-        en: 'Part of the team’s work. My own contributions will be listed here as the project takes shape.',
-        nl: 'Een deel van het teamwerk. Mijn eigen bijdragen komen hier naarmate het project vorm krijgt.',
-      },
-      theirs: {
-        en: 'The game as a whole is built by all four of us.',
-        nl: 'De game als geheel wordt door ons vier gebouwd.',
-      },
-    },
   },
 
   adria: {

@@ -41,7 +41,6 @@
     "goHome": "Go to home"
   },
   "home": {
-    "statusTitle": "Current status",
     "featuredTitle": "Featured projects",
     "featuredIntro": "Seven projects, from an internal business platform to games. Pick a card, or read on.",
     "capabilitiesTitle": "Core capabilities",
@@ -59,8 +58,7 @@
       "label": "Path so far",
       "interest": "Early interest in computers and how software is made",
       "secondary": "Informatics Management in secondary school",
-      "howest": "Software Engineering at Howest",
-      "nowMark": "Now"
+      "howest": "Software Engineering at Howest"
     },
     "handLabel": "Projects",
     "demoTitle": "Play a round of Edge Case",
@@ -70,16 +68,12 @@
     "demoDropping": "Dropping…",
     "demoScored": "{answer} scores {points} points: {tier}",
     "demoMore": "About Edge Case",
-    "stackLabel": "Technologies used in these projects",
     "handPrevious": "Previous project",
     "handNext": "Next project",
     "statusKey": {
-      "role": "Role",
-      "focus": "Focus",
       "building": "Building",
       "exploring": "Exploring",
-      "learning": "Learning",
-      "location": "Location"
+      "learning": "Learning"
     },
     "demoPlay": "Play the full games"
   },

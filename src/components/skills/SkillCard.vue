@@ -25,7 +25,6 @@ const base = import.meta.env.BASE_URL
     :class="[`finish--${skill.level}`, { 'card--turned': turned }]"
     :style="{ '--hue': suits[skill.group].hue }"
     :data-flip-id="skill.name"
-    :data-foil="skill.level === 'primary' ? '' : undefined"
   >
     <button type="button" class="card__face" :aria-expanded="turned" @click="$emit('turn')">
       <span class="card__edge">
@@ -39,24 +38,6 @@ const base = import.meta.env.BASE_URL
         </span>
       </span>
     </button>
-
-    <!-- The button is only the top edge: the rest may lie under other cards. -->
-    <div v-if="!turned" class="card__front" aria-hidden="true" @click="$emit('turn')">
-      <span class="card__window">
-        <SuitMark :suit="skill.group" class="card__echo card__echo--left" />
-        <SuitMark :suit="skill.group" class="card__echo card__echo--right" />
-        <SuitMark
-          :suit="skill.group"
-          :cut="skill.level !== 'learning'"
-          :sketch="skill.level === 'learning'"
-          class="card__emblem"
-        />
-      </span>
-      <span class="card__plate">
-        <span>{{ t(`skills.level.${skill.level}`) }}</span>
-        <span class="card__count">{{ t('skillsPage.projects', skill.evidence.length) }}</span>
-      </span>
-    </div>
 
     <div v-if="turned" class="card__back">
       <p class="card__level">{{ t(`skills.level.${skill.level}`) }}</p>
@@ -83,14 +64,10 @@ const base = import.meta.env.BASE_URL
   display: flex;
   flex-direction: column;
   width: 100%;
-  aspect-ratio: 5 / 7;
+  /* A little taller than the slot, so the next card lies on top of it. */
+  min-height: calc(var(--edge) + 12px);
   /* `translate` is free for hovering; GSAP moves the card with `transform`. */
   transition: translate 260ms var(--ease-out);
-}
-
-.card--turned {
-  aspect-ratio: auto;
-  min-height: 140cqw;
 }
 
 .card__face {
@@ -158,91 +135,6 @@ const base = import.meta.env.BASE_URL
 .finish--familiar .card__pip,
 .finish--learning .card__pip {
   color: color-mix(in oklab, var(--hue) 65%, #0a2226);
-}
-
-.card__front {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 0;
-  padding: 0 9px;
-  cursor: pointer;
-}
-
-.card__window {
-  position: relative;
-  display: grid;
-  flex: 1;
-  place-items: center;
-  overflow: hidden;
-  border: 1.5px solid color-mix(in oklab, var(--hue) 60%, transparent);
-  border-radius: 9px;
-  color: var(--hue);
-  background:
-    radial-gradient(circle at 50% 46%, color-mix(in oklab, var(--hue) 28%, transparent), transparent 66%),
-    linear-gradient(color-mix(in oklab, var(--hue) 34%, #06181b), color-mix(in oklab, var(--hue) 10%, #06181b));
-}
-
-.finish--primary .card__window {
-  border-color: #05191c;
-}
-
-.card__emblem {
-  font-size: 47cqw;
-}
-
-.card__echo {
-  position: absolute;
-  font-size: 62cqw;
-  opacity: 0.05;
-}
-
-.card__echo--left {
-  left: -28%;
-  bottom: -18%;
-  rotate: 14deg;
-}
-
-.card__echo--right {
-  right: -30%;
-  top: -16%;
-  rotate: 14deg;
-}
-
-.finish--familiar .card__window {
-  border-color: #29545b;
-  background: color-mix(in oklab, var(--hue) 9%, #081c20);
-}
-
-.finish--familiar .card__emblem {
-  opacity: 0.75;
-}
-
-.finish--learning .card__window {
-  border: 1.5px dashed #8f8a72;
-  color: #f3e7c4;
-  background:
-    linear-gradient(90deg, transparent calc(50% - 0.5px), #cbbf9d40 0 calc(50% + 0.5px), transparent 0),
-    linear-gradient(transparent calc(50% - 0.5px), #cbbf9d40 0 calc(50% + 0.5px), transparent 0);
-}
-
-.finish--learning .card__echo {
-  display: none;
-}
-
-.card__plate {
-  display: grid;
-  gap: 1px;
-  padding: 8px 4px 11px;
-  font-size: 0.8125rem;
-  font-weight: 650;
-  line-height: 1.25;
-}
-
-.card__count {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--ink-soft);
 }
 
 .card__back {

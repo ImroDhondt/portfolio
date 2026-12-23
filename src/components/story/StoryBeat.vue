@@ -20,7 +20,6 @@ import DeviceFallback from './visuals/DeviceFallback.vue'
 import TwoClocks from './visuals/TwoClocks.vue'
 import FourCards from './visuals/FourCards.vue'
 import SharedLibrary from './visuals/SharedLibrary.vue'
-import BlankCard from './visuals/BlankCard.vue'
 import RewardPacing from './visuals/RewardPacing.vue'
 import OpenLoop from './visuals/OpenLoop.vue'
 
@@ -47,7 +46,6 @@ const visuals: Partial<Record<StoryVisual, Component>> = {
   clocks: TwoClocks,
   cards: FourCards,
   library: SharedLibrary,
-  blank: BlankCard,
   pacing: RewardPacing,
   loop: OpenLoop,
 }

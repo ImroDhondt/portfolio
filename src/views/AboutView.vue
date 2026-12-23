@@ -6,10 +6,10 @@ import { useSeo } from '@/composables/useSeo'
 import { profile } from '@/data/profile'
 import CharacterCard from '@/components/about/CharacterCard.vue'
 import JourneyTrail from '@/components/about/JourneyTrail.vue'
-import LessonStack from '@/components/about/LessonStack.vue'
+import LessonList from '@/components/about/LessonList.vue'
 import LitText from '@/components/about/LitText.vue'
 import ProudScenes from '@/components/about/ProudScenes.vue'
-import StudyYears from '@/components/about/StudyYears.vue'
+import StudyFacts from '@/components/about/StudyFacts.vue'
 import TeamList from '@/components/about/TeamList.vue'
 
 const { t } = useI18n()
@@ -44,10 +44,10 @@ const intro = computed(() => {
     </div>
 
     <JourneyTrail />
-    <LessonStack />
+    <LessonList />
     <TeamList />
     <ProudScenes />
-    <StudyYears />
+    <StudyFacts />
 
     <aside class="ending">
       <p>{{ text(profile.availability) }}</p>

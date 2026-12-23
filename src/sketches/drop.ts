@@ -49,7 +49,7 @@ export function mountDrop(host: HTMLElement, still: boolean, onLand: () => void)
   let bits: Bit[] = []
 
   const sketch = new p5((p: p5) => {
-    const layerHeight = () => p.height * 0.94
+    const layerHeight = () => p.height * 0.62
     const tint = (hex: string, alpha: number) => {
       const value = p.color(hex)
       value.setAlpha(alpha * 255)
@@ -282,7 +282,8 @@ export function mountDrop(host: HTMLElement, still: boolean, onLand: () => void)
       }
 
       const h = layerHeight()
-      const centre = p.height * 0.45
+      // The bug waits higher up, so the first floor is in view before the drop.
+      const centre = p.height * p.lerp(0.27, 0.45, Math.min(position, 1))
       const topOf = (i: number) => centre + (i + 0.5 - position) * h
       p.background(INK)
       for (let i = 0; i < DEMO_TIERS.length; i++) {

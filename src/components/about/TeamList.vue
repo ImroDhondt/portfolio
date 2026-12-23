@@ -3,24 +3,10 @@ import { useI18n } from 'vue-i18n'
 import { useLocale } from '@/composables/useLocale'
 import { teamContribution } from '@/data/capabilities'
 import { vReveal } from '@/directives/reveal'
-import type { SkillGroup } from '@/types/content'
-import SuitMark from '@/components/skills/SuitMark.vue'
-import { suits } from '@/components/skills/suits'
 
-/** What Imro brings to a team: eight plain statements, each with its suit. */
+/** What Imro brings to a team: eight plain statements. */
 const { t } = useI18n()
 const { text } = useLocale()
-
-const marks: SkillGroup[] = [
-  'frontend',
-  'backend',
-  'games',
-  'testing',
-  'messaging',
-  'devops',
-  'mobile',
-  'architecture',
-]
 </script>
 
 <template>
@@ -30,10 +16,7 @@ const marks: SkillGroup[] = [
       <p>{{ text(teamContribution.statement) }}</p>
     </div>
     <ul v-reveal class="traits">
-      <li v-for="(item, i) in text(teamContribution.items)" :key="i" class="trait" :style="{ '--hue': suits[marks[i % 8]!].hue }">
-        <SuitMark :suit="marks[i % 8]!" class="trait__pip" />
-        <p>{{ item }}</p>
-      </li>
+      <li v-for="(item, i) in text(teamContribution.items)" :key="i" class="trait">{{ item }}</li>
     </ul>
   </section>
 </template>
@@ -66,19 +49,9 @@ const marks: SkillGroup[] = [
 }
 
 .trait {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: var(--space-4);
   padding-block: var(--space-4);
   border-top: var(--border-width) solid var(--border);
   font-weight: 550;
-}
-
-.trait__pip {
-  margin-top: 0.15em;
-  font-size: 1.2rem;
-  color: var(--hue);
 }
 
 @media (min-width: 720px) {

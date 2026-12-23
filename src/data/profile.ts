@@ -44,8 +44,6 @@ export const profile: Profile = {
     ],
   },
   statusRows: [
-    { key: 'role', value: { en: 'software engineering student', nl: 'student software engineering' } },
-    { key: 'focus', value: { en: 'web applications + Android', nl: 'webapplicaties + Android' } },
     { key: 'building', value: { en: 'Keepers of Conflict + QHSE platform', nl: 'Keepers of Conflict + QHSE-platform' } },
     {
       key: 'exploring',
@@ -55,7 +53,6 @@ export const profile: Profile = {
       },
     },
     { key: 'learning', value: { en: 'React + Lua', nl: 'React + Lua' } },
-    { key: 'location', value: { en: 'Belgium', nl: 'België' } },
   ],
   availability: {
     en: 'I am available for an internship from the start of 2027, where I can contribute to a development team, learn from experienced engineers, and continue building practical software.',

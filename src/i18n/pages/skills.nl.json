@@ -24,12 +24,10 @@
       "testing": "Testen"
     },
     "projectsLabel": "Filter op project",
-    "projects": "Geen projecten | 1 project | {count} projecten",
     "playedIn": "Gespeeld in",
     "onTable": "Geen kaarten op tafel | 1 kaart op tafel | {count} kaarten op tafel",
     "moreFilters": "Meer filters",
     "empty": "Geen enkele kaart in het deck past daarbij.",
-    "caveatNote": "Kaarten met een * hebben een extra opmerking op de achterkant.",
-    "learningIntro": "Vier kaarten die nog op de tekentafel liggen."
+    "caveatNote": "Kaarten met een * hebben een extra opmerking op de achterkant."
   }
 }
