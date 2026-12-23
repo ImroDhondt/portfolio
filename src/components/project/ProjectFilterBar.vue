@@ -100,10 +100,8 @@ function onTech(event: Event) {
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius-pill);
   cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 550;
+  font-size: var(--text-sm);
   color: var(--muted);
   transition: color var(--transition), border-color var(--transition), background-color var(--transition);
 }

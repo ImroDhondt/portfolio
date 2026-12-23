@@ -1,3 +1,5 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
 @import './tokens.css';
 
 /* Reset ------------------------------------------------------------- */
@@ -57,7 +59,8 @@ h3,
 h4 {
   font-family: var(--font-display);
   line-height: var(--leading-tight);
-  font-weight: 600;
+  font-weight: 700;
+  font-stretch: 112%;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -145,12 +148,10 @@ samp {
   border: 0;
 }
 
-/* The terminal-flavoured mono label used above headings and on metadata. */
+/* Small label for metadata. */
 .mono-label {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  font-weight: 550;
   color: var(--muted);
 }
 
@@ -199,18 +200,24 @@ samp {
   padding: var(--space-3) var(--space-5);
   border: var(--border-width) solid var(--border-strong);
   border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: var(--text-base);
+  font-weight: 600;
   text-decoration: none;
   color: var(--text);
-  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+  transition:
+    border-color var(--transition),
+    color var(--transition),
+    background-color var(--transition),
+    transform 420ms var(--ease-spring);
 }
 
 .button:hover {
   border-color: var(--cyan);
   color: var(--cyan-bright);
+}
+
+.button:active {
+  transform: scale(0.96);
 }
 
 .button--primary {
@@ -230,10 +237,8 @@ samp {
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  font-weight: 550;
   color: var(--text-soft);
 }
 
@@ -259,23 +264,32 @@ samp {
 }
 
 /*
- * Scroll-linked entrance. Only where the browser supports view timelines and
- * the visitor has not asked for reduced motion; otherwise content is static.
+ * Spotlight card, after Magic UI's MagicCard. `v-spotlight` keeps --mx and
+ * --my on the pointer; the glow and the lit border are drawn here.
  */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-  }
+.spotlight {
+  --spot: var(--hue, var(--cyan));
 }
 
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 100%);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 260ms ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .spotlight:hover::before {
+    opacity: 1;
   }
 }
 
@@ -303,19 +317,11 @@ samp {
     scroll-snap-align: start;
   }
 
-  /* View timelines do not follow a sideways scroller, so skip the entrance. */
-  .swipe-row .reveal,
-  .swipe-row > .reveal {
-    animation: none;
-  }
 }
 
 .swipe-hint {
   margin-top: var(--space-1);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 

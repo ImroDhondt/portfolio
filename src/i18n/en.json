@@ -41,14 +41,12 @@
     "goHome": "Go to home"
   },
   "home": {
-    "command": "whoami",
     "statusTitle": "Current status",
     "featuredTitle": "Featured projects",
-    "featuredIntro": "Five projects that show solo ownership, distributed systems, Android development, team collaboration, and active learning.",
+    "featuredIntro": "Seven projects, from an internal business platform to games. Pick a card, or read on.",
     "capabilitiesTitle": "Core capabilities",
     "learningTitle": "Currently learning",
     "aboutTitle": "About",
-    "notesTitle": "Recent notes",
     "contactTitle": "Get in touch",
     "contactPrompt": "Have an interesting idea, project, question, or opportunity? Feel free to get in touch.",
     "readMoreAbout": "Read more about me",
@@ -59,11 +57,11 @@
     "contactHeadline": "Open a conversation.",
     "map": {
       "label": "Map of the areas I work in: web, Android, distributed systems, game development and deployment.",
-      "web": "WEB",
-      "android": "ANDROID",
-      "distributed": "DISTRIBUTED",
-      "gamedev": "GAMEDEV",
-      "deployment": "DEPLOYMENT"
+      "web": "Web",
+      "android": "Android",
+      "distributed": "Distributed",
+      "gamedev": "Games",
+      "deployment": "Deployment"
     },
     "timeline": {
       "label": "Path so far",
@@ -71,7 +69,27 @@
       "secondary": "Informatics Management in secondary school",
       "howest": "Software Engineering at Howest",
       "nowMark": "Now"
-    }
+    },
+    "handLabel": "Projects",
+    "demoTitle": "Play a round of Edge Case",
+    "demoIntro": "I built this drop for Edge Case, one of the software engineering and cybersecurity puzzle games I make with a fellow student. The obvious answer barely scores. The rarer yours is, the deeper you fall.",
+    "demoPrompt": "Name a key on a keyboard",
+    "demoPick": "Pick your answer",
+    "demoDropping": "Dropping…",
+    "demoScored": "{answer} scores {points} points: {tier}",
+    "demoMore": "About Edge Case",
+    "stackLabel": "Technologies used in these projects",
+    "handPrevious": "Previous project",
+    "handNext": "Next project",
+    "statusKey": {
+      "role": "Role",
+      "focus": "Focus",
+      "building": "Building",
+      "exploring": "Exploring",
+      "learning": "Learning",
+      "location": "Location"
+    },
+    "demoPlay": "Play the full games"
   },
   "status": {
     "label": "Status",
@@ -120,7 +138,8 @@
     "technologies": "Technologies",
     "links": "Links",
     "noPublicLinks": "No public links for this project.",
-    "confidential": "Repository and screenshots are not published for this project."
+    "confidential": "Repository and screenshots are not published for this project.",
+    "openLive": "Play it live"
   },
   "section": {
     "overview": "Overview",
@@ -170,7 +189,8 @@
       "architecture": "Architecture",
       "messaging": "Messaging",
       "devops": "DevOps and infrastructure",
-      "testing": "Testing and quality"
+      "testing": "Testing and quality",
+      "games": "Games and animation"
     },
     "evidenceLabel": "Evidence",
     "noEvidence": "No project evidence yet",
@@ -229,7 +249,7 @@
   },
   "meta": {
     "projects": "Projects — Imro Dhondt",
-    "projectsDescription": "Projects by Imro Dhondt: a QHSE platform, a distributed cinema system, an Android game, a team hotel portal, and a Roblox learning project.",
+    "projectsDescription": "Projects by Imro Dhondt: a QHSE platform, a distributed cinema system, an Android game, a daily trivia game for developers, a Unity card game, a team hotel portal, and a Roblox learning project.",
     "about": "About — Imro Dhondt",
     "aboutDescription": "Who Imro Dhondt is, why he studies software engineering, and what building software has taught him.",
     "skills": "Skills — Imro Dhondt",

@@ -35,7 +35,6 @@ const blocks = computed(() => {
 <template>
   <section class="evidence" aria-labelledby="evidence-title">
     <div class="evidence__head">
-      <p class="mono-label evidence__eyebrow" aria-hidden="true">15 //</p>
       <h2 id="evidence-title" class="evidence__title">{{ t('evidence.title') }}</h2>
       <p class="evidence__intro">{{ t('evidence.intro') }}</p>
     </div>
@@ -64,10 +63,6 @@ const blocks = computed(() => {
   display: grid;
   gap: var(--space-2);
   margin-bottom: var(--space-6);
-}
-
-.evidence__eyebrow {
-  color: var(--cyan);
 }
 
 .evidence__title {
@@ -117,10 +112,8 @@ const blocks = computed(() => {
 
 .block__title {
   margin-bottom: var(--space-3);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 550;
+  font-size: var(--text-sm);
   color: var(--text);
 }
 

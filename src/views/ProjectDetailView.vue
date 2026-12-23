@@ -8,6 +8,8 @@ import StatusBadge from '@/components/common/StatusBadge.vue'
 import OwnershipBadge from '@/components/common/OwnershipBadge.vue'
 import TechTag from '@/components/common/TechTag.vue'
 import CodeBlock from '@/components/common/CodeBlock.vue'
+import ProjectCover from '@/components/project/ProjectCover.vue'
+import EdgeCaseDrop from '@/components/project/EdgeCaseDrop.vue'
 import EvidencePanel from '@/components/project/EvidencePanel.vue'
 import NotFoundView from './NotFoundView.vue'
 
@@ -22,11 +24,6 @@ useSeo({
   title: () => (project.value ? `${project.value.title} — Imro Dhondt` : t('meta.notFound')),
   description: () => (project.value ? text(project.value.summary) : t('site.description')),
 })
-
-/** Sections are numbered in the order they are written in the data file. */
-function sectionIndex(index: number): string {
-  return String(index + 1).padStart(2, '0')
-}
 
 const links = computed(() => {
   if (!project.value) return []
@@ -47,6 +44,7 @@ const links = computed(() => {
     <RouterLink class="back" :to="routeTo('projects')">← {{ t('actions.backToProjects') }}</RouterLink>
 
     <header class="head">
+      <ProjectCover class="head__cover" :project="project" />
       <div class="head__badges">
         <StatusBadge :status="project.status" />
         <OwnershipBadge :ownership="project.ownership" :team-label="project.team?.label" />
@@ -98,21 +96,23 @@ const links = computed(() => {
       </div>
     </section>
 
+    <section v-if="project.slug === 'edge-case'" class="play" aria-labelledby="play-title">
+      <EdgeCaseDrop title-id="play-title" />
+    </section>
+
     <div class="sections">
-      <section v-for="(section, index) in project.sections" :key="section.id" class="section">
-        <p class="mono-label section__index" aria-hidden="true">{{ sectionIndex(index) }} //</p>
+      <section v-for="section in project.sections" :key="section.id" class="section">
         <h2 class="section__title">{{ t(`section.${section.id}`) }}</h2>
+        <div class="section__content">
         <p v-if="section.body" class="section__body">{{ text(section.body) }}</p>
         <ul v-if="section.bullets" class="bullet-list section__bullets">
           <li v-for="item in text(section.bullets)" :key="item">{{ item }}</li>
         </ul>
         <CodeBlock v-if="section.code" :code="section.code" class="section__code" />
+        </div>
       </section>
 
       <section class="section">
-        <p class="mono-label section__index" aria-hidden="true">
-          {{ sectionIndex(project.sections.length) }} //
-        </p>
         <h2 class="section__title">{{ t('projects.technologies') }}</h2>
         <ul class="techs">
           <li v-for="tech in project.technologies" :key="tech">
@@ -130,10 +130,8 @@ const links = computed(() => {
 .back {
   display: inline-block;
   margin-top: var(--space-6);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 550;
+  font-size: var(--text-sm);
   text-decoration: none;
 }
 
@@ -206,10 +204,8 @@ const links = computed(() => {
 }
 
 .team__title {
-  font-family: var(--font-mono);
+  font-weight: 550;
   font-size: var(--text-sm);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--blue);
 }
 
@@ -236,16 +232,12 @@ const links = computed(() => {
   border-top: var(--border-width) solid var(--border);
 }
 
-.section__index {
-  color: var(--cyan);
-}
-
 .section__title {
   font-size: var(--text-xl);
 }
 
 .section__body {
-  color: var(--muted);
+  color: var(--text-soft);
 }
 
 .section__bullets {
@@ -261,5 +253,53 @@ const links = computed(() => {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+}
+
+.head__cover {
+  height: 300px;
+  aspect-ratio: auto;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+}
+
+.head h1 {
+  font-size: var(--text-4xl);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.play {
+  margin-top: var(--space-8);
+}
+
+.section__content {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  /* The world stands beside the summary and spans all of its rows. */
+  .head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    column-gap: var(--space-7);
+    align-content: start;
+  }
+
+  .head > * {
+    grid-column: 1;
+  }
+
+  .head > .head__cover {
+    grid-column: 2;
+    grid-row: 1 / span 7;
+    height: 100%;
+    min-height: 460px;
+  }
+
+  .section {
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+    column-gap: var(--space-7);
+  }
 }
 </style>

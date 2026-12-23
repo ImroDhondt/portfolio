@@ -20,6 +20,7 @@ export const TECHNOLOGIES = [
   // Frontend
   'Vue 3',
   'React 19',
+  'Vite',
   'Next.js 15',
   'Blazor Server',
   'Jetpack Compose',
@@ -89,6 +90,7 @@ export const TECHNOLOGIES = [
   'ESP32',
   'Web Push API',
   'Roblox',
+  'Unity',
 ] as const
 
 export type Technology = (typeof TECHNOLOGIES)[number]

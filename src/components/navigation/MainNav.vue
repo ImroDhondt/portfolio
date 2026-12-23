@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { motion } from 'motion-v'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { useLocale } from '@/composables/useLocale'
@@ -50,7 +51,14 @@ function onKeydown(event: KeyboardEvent) {
           :to="routeTo(link.name)"
           :aria-current="isCurrent(link.name) ? 'page' : undefined"
         >
-          {{ link.label }}
+          <motion.span
+            v-if="isCurrent(link.name)"
+            class="nav__pill"
+            layout-id="nav-pill"
+            :transition="{ type: 'spring', stiffness: 420, damping: 34 }"
+            aria-hidden="true"
+          />
+          <span class="nav__text">{{ link.label }}</span>
         </RouterLink>
       </li>
     </ul>
@@ -108,10 +116,8 @@ function onKeydown(event: KeyboardEvent) {
   display: inline-block;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 550;
+  font-size: var(--text-sm);
   text-decoration: none;
   color: var(--muted);
   transition: color var(--transition), background-color var(--transition);
@@ -119,12 +125,30 @@ function onKeydown(event: KeyboardEvent) {
 
 .nav__link:hover {
   color: var(--text);
-  background-color: var(--surface-elevated);
 }
 
 .nav__link--current {
+  color: var(--text);
+}
+
+.nav__link:not(.nav__link--mobile) {
+  position: relative;
+}
+
+.nav__pill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-soft);
+  border: var(--border-width) solid var(--border-strong);
+}
+
+.nav__text {
+  position: relative;
+}
+
+.nav__link--mobile.nav__link--current {
   color: var(--cyan);
-  box-shadow: inset 0 -2px 0 var(--cyan);
 }
 
 .nav__toggle {

@@ -1,21 +1,22 @@
 /*
  * Design tokens.
  *
- * The site commits to one dark, terminal-inspired theme. Colours come from a
+ * The site commits to one dark theme: a card table in deep petrol, so the
+ * colour on the page comes from the project cards. Colours come from a
  * fixed palette; cyan is an accent only and is never used for body text.
  */
 :root {
   /* Surfaces and text */
-  --bg: #080c12;
-  --bg-elevated: #0d141d;
-  --surface: #101922;
-  --surface-elevated: #151f2c;
-  --surface-soft: #192635;
-  --border: #263747;
-  --border-strong: #385064;
-  --text: #e6edf3;
-  --text-soft: #b2c0ce;
-  --muted: #8b9aaa;
+  --bg: #06181b;
+  --bg-elevated: #0a2125;
+  --surface: #0c272b;
+  --surface-elevated: #123439;
+  --surface-soft: #174046;
+  --border: #1f464c;
+  --border-strong: #39707a;
+  --text: #eef7f4;
+  --text-soft: #bdd2cf;
+  --muted: #93afad;
 
   /* Accents */
   --cyan: #51e3d1;
@@ -29,6 +30,8 @@
    * Per-project motif hues. Each archive entry gets one quiet secondary
    * colour for its drawing; cyan stays the brand accent for interaction.
    */
+  --motif-edge: #ff6f8a;
+  --motif-keepers: #ffc45c;
   --motif-qhse: var(--cyan);
   --motif-howestprime: var(--blue);
   --motif-freeze: #8fd9ff;
@@ -38,12 +41,12 @@
   /* Translucent accents for backgrounds and glows */
   --cyan-dim: rgba(81, 227, 209, 0.12);
   --cyan-faint: rgba(81, 227, 209, 0.06);
-  --shadow: rgba(3, 6, 10, 0.65);
+  --shadow: rgba(1, 10, 12, 0.6);
 
   /* Typography */
-  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas,
+  --font-display: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas,
     'Liberation Mono', monospace;
 
   --text-xs: 0.75rem;
@@ -51,7 +54,7 @@
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
-  --text-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --text-2xl: clamp(1.75rem, 1.35rem + 1.6vw, 2.6rem);
   --text-3xl: clamp(1.9rem, 1.4rem + 2.2vw, 2.9rem);
   --text-4xl: clamp(2.4rem, 1.6rem + 3.6vw, 4.25rem);
   --tracking-label: 0.12em;
@@ -72,13 +75,14 @@
   --space-9: 6rem;
 
   /* Shape and motion */
-  --radius: 6px;
-  --radius-sm: 4px;
+  --radius: 16px;
+  --radius-sm: 10px;
   --radius-pill: 999px;
   --border-width: 1px;
   --transition: 160ms ease;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --container: 1200px;
+  --ease-spring: linear(0, 0.36 8%, 0.88 18%, 1.08 26%, 1.12 32%, 1.06 44%, 0.99 58%, 0.99 72%, 1);
+  --container: 1240px;
   --container-narrow: 820px;
 }
 

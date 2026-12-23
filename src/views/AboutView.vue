@@ -23,7 +23,7 @@ const journey = {
 
 <template>
   <div class="container container--narrow">
-    <PageHeader eyebrow="02 //" :title="t('about.title')" />
+    <PageHeader :title="t('about.title')" />
 
     <div class="prose">
       <p v-for="paragraph in text(profile.longIntro)" :key="paragraph">{{ paragraph }}</p>
@@ -31,12 +31,12 @@ const journey = {
     </div>
 
     <section class="block">
-      <SectionHeading index="01" :title="t('about.journeyTitle')" />
+      <SectionHeading :title="t('about.journeyTitle')" />
       <p class="muted">{{ text(journey) }}</p>
     </section>
 
     <section class="block">
-      <SectionHeading index="02" :title="t('about.realisationsTitle')" />
+      <SectionHeading :title="t('about.realisationsTitle')" />
       <ol class="bullet-list muted lessons swipe-row">
         <li v-for="item in text(realisations)" :key="item">{{ item }}</li>
       </ol>
@@ -44,7 +44,7 @@ const journey = {
     </section>
 
     <section class="block">
-      <SectionHeading index="03" :title="t('about.teamTitle')" />
+      <SectionHeading :title="t('about.teamTitle')" />
       <p class="muted">{{ text(teamContribution.statement) }}</p>
       <ul class="bullet-list muted block__list traits">
         <li v-for="item in text(teamContribution.items)" :key="item">{{ item }}</li>
@@ -52,7 +52,7 @@ const journey = {
     </section>
 
     <section class="block">
-      <SectionHeading index="04" :title="t('about.achievementsTitle')" />
+      <SectionHeading :title="t('about.achievementsTitle')" />
       <ul class="achievements swipe-row">
         <li v-for="item in achievements" :key="item.project" class="achievement surface">
           <h3 class="achievement__title">{{ text(item.title) }}</h3>
@@ -66,7 +66,7 @@ const journey = {
     </section>
 
     <section class="block">
-      <SectionHeading index="05" :title="t('about.educationTitle')" />
+      <SectionHeading :title="t('about.educationTitle')" />
       <dl class="facts">
         <div>
           <dt>{{ t('about.school') }}</dt>
@@ -135,10 +135,8 @@ const journey = {
 }
 
 .achievement__link {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 550;
+  font-size: var(--text-sm);
   text-decoration: none;
 }
 
@@ -157,10 +155,8 @@ const journey = {
 }
 
 .facts dt {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 550;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 

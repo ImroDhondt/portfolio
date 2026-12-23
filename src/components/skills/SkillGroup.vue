@@ -69,11 +69,9 @@ const listId = computed(() => `skills-${props.group}`)
   gap: var(--space-3);
   width: 100%;
   margin-bottom: var(--space-3);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-weight: 550;
+  font-size: var(--text-sm);
   font-weight: 500;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--cyan);
 }
 

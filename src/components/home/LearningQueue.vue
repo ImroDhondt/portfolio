@@ -1,20 +1,16 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
+import { vReveal } from '@/directives/reveal'
 import { useLocale } from '@/composables/useLocale'
 import { currentlyLearning } from '@/data/skills'
 
 /** The current learning topics, drawn as a vertical work queue. */
-const { t } = useI18n()
 const { text } = useLocale()
 </script>
 
 <template>
   <div class="queue">
-    <p class="queue__caption" aria-hidden="true">
-      {{ t('home.learningQueue', { count: currentlyLearning.length }) }}
-    </p>
     <ol class="queue__list">
-      <li v-for="(item, index) in currentlyLearning" :key="item.name" class="queue__item reveal">
+      <li v-for="(item, index) in currentlyLearning" :key="item.name" v-reveal="index" class="queue__item">
         <span class="queue__index" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
         <div>
           <p class="queue__name">{{ item.name }}</p>
@@ -29,14 +25,6 @@ const { text } = useLocale()
 .queue {
   display: grid;
   gap: var(--space-4);
-}
-
-.queue__caption {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--muted);
 }
 
 .queue__list {

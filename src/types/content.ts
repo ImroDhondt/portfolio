@@ -197,6 +197,7 @@ export const SKILL_GROUPS = [
   'frontend',
   'backend',
   'mobile',
+  'games',
   'databases',
   'architecture',
   'messaging',

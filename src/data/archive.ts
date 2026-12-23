@@ -4,12 +4,12 @@ import type { Localized } from '@/types/content'
  * Presentation metadata for the project archive.
  *
  * Project facts live in `data/projects`. This file only decides how each
- * project is filed and drawn: a kind label and the
- * abstract motif used in place of screenshots.
+ * project is filed and drawn: a kind label, a colour and the flat motif behind
+ * its 3D world (see `three/worlds.ts`).
  */
 export type ArchiveVariant = 'feature' | 'wide' | 'tall' | 'compact'
 
-export type MotifKind = 'workflow' | 'stream' | 'handset' | 'rooms' | 'trail'
+export type MotifKind = 'workflow' | 'stream' | 'handset' | 'rooms' | 'trail' | 'drop' | 'duel'
 
 export interface ArchiveEntry {
   kind: Localized
@@ -35,6 +35,18 @@ const entries: Record<string, ArchiveEntry> = {
     kind: { en: 'Android game', nl: 'Android-game' },
     motif: 'handset',
     hue: 'var(--motif-freeze)',
+  },
+  'edge-case': {
+    kind: { en: 'Developer trivia game', nl: 'Trivia-game voor developers' },
+    motif: 'drop',
+    hue: 'var(--motif-edge)',
+    roleLabel: { en: 'Interface and animation', nl: 'Interface en animatie' },
+  },
+  'keepers-of-conflict': {
+    kind: { en: 'Unity card game', nl: 'Unity-kaartgame' },
+    motif: 'duel',
+    hue: 'var(--motif-keepers)',
+    roleLabel: { en: 'Final school project', nl: 'Eindproject op school' },
   },
   adria: {
     kind: { en: 'Team platform', nl: 'Teamplatform' },

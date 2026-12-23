@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useLocale } from '@/composables/useLocale'
+import BorderBeam from '@/components/magic/BorderBeam.vue'
 import { profile } from '@/data/profile'
 
 /** Closing section: one clear endpoint (email) and two secondary channels. */
@@ -10,6 +11,7 @@ const { text, routeTo } = useLocale()
 
 <template>
   <div class="endpoint">
+    <BorderBeam :duration="12" />
     <div class="endpoint__lead">
       <p class="endpoint__prompt">{{ t('home.contactPrompt') }}</p>
       <p class="endpoint__headline">{{ t('home.contactHeadline') }}</p>
@@ -46,6 +48,8 @@ const { text, routeTo } = useLocale()
 
 <style scoped>
 .endpoint {
+  position: relative;
+  overflow: hidden;
   display: grid;
   gap: var(--space-7);
   padding: var(--space-6);
@@ -120,10 +124,8 @@ const { text, routeTo } = useLocale()
 
 .endpoint__action {
   margin-top: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 550;
+  font-size: var(--text-sm);
   color: var(--cyan);
 }
 

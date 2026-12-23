@@ -33,7 +33,7 @@ const groups = computed(() =>
 
 <template>
   <div class="container">
-    <PageHeader eyebrow="03 //" :title="t('skills.title')" />
+    <PageHeader :title="t('skills.title')" />
 
     <LevelFilter v-model="level" class="filter" />
 

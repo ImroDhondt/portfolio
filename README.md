@@ -1,7 +1,7 @@
 # Portfolio — Imro Dhondt
 
-Personal portfolio built with Vue 3, TypeScript and Vite. Dark, terminal-inspired, bilingual
-(English and Dutch), and deployed as a static site to GitHub Pages.
+Personal portfolio built with Vue 3, TypeScript and Vite. The home page deals the
+projects as a hand of 3D cards. Bilingual (English and Dutch), and deployed as a static site to GitHub Pages.
 
 ## Commands
 
@@ -19,8 +19,11 @@ npm run typecheck
 ```
 src/
 ├── assets/styles/     tokens.css (design tokens) and base.css (reset, shared classes)
-├── components/        layout, navigation, common, project, notes
+├── components/        layout, navigation, common, project, notes, hand, magic
 ├── composables/       useLocale, useSeo, useProjectFilters, useNoteFilters
+├── three/             the 3D hand of cards and one small world per project (three.js)
+├── sketches/          the playable Edge Case drop (p5.js)
+├── directives/        v-reveal (GSAP ScrollTrigger) and v-spotlight
 ├── data/              profile, capabilities, skills, tech registry, projects/, notes/
 ├── i18n/              en.json, nl.json and the vue-i18n setup
 ├── router/            locale-prefixed routes
@@ -29,6 +32,20 @@ src/
 scripts/postbuild.mjs  writes dist/404.html and dist/sitemap.xml
 tests/                 content rules and filter behaviour
 ```
+
+## Motion and 3D
+
+| Tool | Where |
+|---|---|
+| three.js | `three/hand.ts` draws the hand of cards; `three/worlds.ts` builds a world per project, reused on cards and project pages through `WorldView.vue` |
+| p5.js | `sketches/drop.ts`, a playable round of Edge Case |
+| GSAP | dealing the cards, the name in the hero, scroll entrances |
+| Motion (`motion-v`) | page changes, navigation pill, filter layout, buttons |
+| Magic UI | Marquee, Border Beam, Magic Card and Animated Beam. Magic UI is React only, so these are small Vue versions in `components/magic`, `base.css` and `SystemMap.vue` |
+
+- three.js and p5.js load on demand, and drawing stops when a canvas is off screen.
+- Without WebGL the flat SVG motifs take over. With reduced motion everything is still.
+- The canvases are decoration. The same content is always there as real text and links.
 
 ## How content works
 
@@ -45,6 +62,8 @@ All visitor-facing content lives in `src/data`, not in components.
 2. Register it in `src/data/projects/index.ts`.
 3. Use only technology labels that exist in `src/data/tech.ts`, or add the label there first.
 4. Fill in `evidence`. `limitations` may not be empty — a test enforces it.
+5. Add an entry in `src/data/archive.ts`, a world and palette in `src/three/worlds.ts`, and the
+   slug in `scripts/postbuild.mjs`. A test checks all three.
 
 ### Adding a note
 
@@ -76,8 +95,8 @@ If one of those facts changes, update the data **and** the corresponding test.
 
 ## Imagery
 
-No real screenshots are committed. Each project card and detail page renders a generated abstract
-cover derived from the project slug (`ProjectCover.vue`). A mocked-up interface would be a
+No real screenshots are committed. Each project card and detail page renders a small 3D world of the
+idea behind the project (`ProjectCover.vue`). A mocked-up interface would be a
 fabricated screenshot, so the covers are deliberately abstract.
 
 To use real screenshots later, add files under `src/assets/images/`, set `media.cover` and
@@ -115,5 +134,5 @@ Semantic landmarks, a skip link, one `h1` per page, visible focus rings, `aria-p
 buttons, a live region announcing result counts, and a full `prefers-reduced-motion` override in
 `base.css`. Status is always carried by text, never by colour alone.
 
-Fonts are loaded from Google Fonts with system fallbacks. Self-host them if you would rather not
-depend on a third party.
+Fonts (Archivo and JetBrains Mono) are self-hosted through Fontsource, so the site makes no
+third-party requests.

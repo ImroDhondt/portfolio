@@ -1,7 +1,5 @@
 <script setup lang="ts">
 defineProps<{
-  /** Mono label shown above the heading, e.g. a section number. */
-  eyebrow?: string
   title: string
   intro?: string
 }>()
@@ -9,7 +7,6 @@ defineProps<{
 
 <template>
   <div class="page-header">
-    <p v-if="eyebrow" class="mono-label">{{ eyebrow }}</p>
     <h1>{{ title }}</h1>
     <p v-if="intro" class="page-header__intro">{{ intro }}</p>
   </div>
@@ -19,13 +16,18 @@ defineProps<{
 .page-header {
   display: grid;
   gap: var(--space-3);
-  padding-block: var(--space-7) var(--space-6);
-  border-bottom: var(--border-width) solid var(--border);
+  padding-block: var(--space-8) var(--space-6);
   margin-bottom: var(--space-7);
 }
 
 .page-header__intro {
-  color: var(--muted);
+  color: var(--text-soft);
   font-size: var(--text-lg);
+}
+.page-header h1 {
+  font-size: var(--text-4xl);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
 }
 </style>

@@ -48,10 +48,8 @@ const { text } = useLocale()
 }
 
 .rail dt {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+  font-weight: 550;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 

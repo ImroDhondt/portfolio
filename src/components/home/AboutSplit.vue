@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { vReveal } from '@/directives/reveal'
 import { useLocale } from '@/composables/useLocale'
 import { profile } from '@/data/profile'
 
@@ -21,7 +22,7 @@ const timeline = computed(() => [
 
 <template>
   <div class="about">
-    <blockquote class="about__quote reveal">
+    <blockquote v-reveal class="about__quote">
       <p>{{ paragraphs[0] }}</p>
     </blockquote>
 
@@ -57,6 +58,7 @@ const timeline = computed(() => [
 
 .about__quote {
   position: relative;
+  align-self: start;
   padding-left: var(--space-5);
   border-left: 2px solid var(--cyan);
 }
@@ -113,10 +115,8 @@ const timeline = computed(() => [
 }
 
 .path__mark {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 550;
+  font-size: var(--text-sm);
   line-height: 1.9;
   color: var(--muted);
 }
@@ -126,10 +126,8 @@ const timeline = computed(() => [
 }
 
 .about__more {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 550;
+  font-size: var(--text-sm);
   text-decoration: none;
 }
 

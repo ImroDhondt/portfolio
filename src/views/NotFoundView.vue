@@ -14,7 +14,6 @@ useSeo({
 
 <template>
   <div class="container container--narrow not-found">
-    <p class="mono-label" aria-hidden="true">404 //</p>
     <h1>{{ t('notFound.title') }}</h1>
     <p class="not-found__body">{{ t('notFound.body') }}</p>
     <RouterLink class="not-found__link" :to="routeTo('home')">{{ t('actions.goHome') }} →</RouterLink>
@@ -34,10 +33,8 @@ useSeo({
 }
 
 .not-found__link {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 550;
+  font-size: var(--text-sm);
   text-decoration: none;
 }
 </style>

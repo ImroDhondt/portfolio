@@ -30,7 +30,7 @@ function onTag(event: Event) {
 
 <template>
   <div class="container">
-    <PageHeader eyebrow="04 //" :title="t('notes.title')" :intro="t('notes.intro')" />
+    <PageHeader :title="t('notes.title')" :intro="t('notes.intro')" />
 
     <div class="filters">
       <label class="field">

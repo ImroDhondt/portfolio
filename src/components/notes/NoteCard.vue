@@ -49,10 +49,8 @@ const { text, routeTo, formatDate } = useLocale()
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 550;
+  font-size: var(--text-sm);
 }
 
 .note__type {

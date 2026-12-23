@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import { vReveal } from '@/directives/reveal'
 import { useLocale } from '@/composables/useLocale'
 import { capabilities } from '@/data/capabilities'
 import { findProject } from '@/data/projects'
@@ -15,10 +16,7 @@ function projectsFor(slugs: string[]) {
 
 <template>
   <ul class="matrix swipe-row">
-    <li v-for="(capability, index) in capabilities" :key="capability.key" class="matrix__row reveal">
-      <p class="matrix__key" aria-hidden="true">
-        {{ String(index + 1).padStart(2, '0') }} · {{ capability.key }}
-      </p>
+    <li v-for="(capability, index) in capabilities" :key="capability.key" v-reveal="index" class="matrix__row">
       <h3 class="matrix__title">{{ text(capability.title) }}</h3>
       <ul class="matrix__items">
         <li v-for="item in text(capability.items)" :key="item">{{ item }}</li>
@@ -68,26 +66,16 @@ function projectsFor(slugs: string[]) {
 
 @media (min-width: 900px) {
   .matrix__row {
-    grid-template-columns: 9rem minmax(0, 15rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
     grid-template-areas:
-      'key title items'
-      'key title evidence';
+      'title items'
+      'title evidence';
     align-items: start;
   }
 
-  .matrix__key { grid-area: key; }
   .matrix__title { grid-area: title; }
   .matrix__items { grid-area: items; }
   .matrix__evidence { grid-area: evidence; }
-}
-
-.matrix__key {
-  padding-top: 0.3em;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--cyan);
 }
 
 .matrix__title {
@@ -115,8 +103,6 @@ function projectsFor(slugs: string[]) {
 
 .matrix__evidence-label {
   margin-right: var(--space-2);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .matrix__evidence a {

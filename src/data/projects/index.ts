@@ -4,12 +4,16 @@ import { howestprime } from './howestprime'
 import { freezeOrSneeze } from './freeze-or-sneeze'
 import { adria } from './adria'
 import { ghostHaunterIncremental } from './ghost-haunter-incremental'
+import { edgeCase } from './edge-case'
+import { keepersOfConflict } from './keepers-of-conflict'
 
 /** All projects, in the intended display order. */
 export const projects: Project[] = [
   qhsePlatform,
   howestprime,
   freezeOrSneeze,
+  edgeCase,
+  keepersOfConflict,
   adria,
   ghostHaunterIncremental,
 ].sort((a, b) => a.order - b.order)

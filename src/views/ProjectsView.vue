@@ -17,7 +17,7 @@ useSeo({
 
 <template>
   <div class="container">
-    <PageHeader eyebrow="01 //" :title="t('projects.title')" :intro="t('projects.intro')" />
+    <PageHeader :title="t('projects.title')" :intro="t('projects.intro')" />
 
     <ProjectFilterBar
       :filters="filters"

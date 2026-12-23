@@ -21,10 +21,8 @@ const { t } = useI18n()
   padding: 2px var(--space-3);
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 550;
+  font-size: var(--text-sm);
   white-space: nowrap;
   color: var(--muted);
 }

@@ -18,7 +18,7 @@ export const adria: Project = {
   categories: ['web', 'team'],
   status: 'prototype',
   featured: true,
-  order: 4,
+  order: 6,
   ownership: 'team',
   team: {
     label: 'Group 05',

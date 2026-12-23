@@ -9,7 +9,6 @@ const { routeTo } = useLocale()
   <header class="header">
     <div class="container header__inner">
       <RouterLink class="header__brand" :to="routeTo('home')">
-        <span class="header__prompt" aria-hidden="true">imro@portfolio:~$</span>
         <span class="header__name">Imro Dhondt</span>
       </RouterLink>
       <MainNav />
@@ -22,9 +21,8 @@ const { routeTo } = useLocale()
   position: sticky;
   top: 0;
   z-index: 20;
-  background-color: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: var(--border-width) solid var(--border);
+  background-color: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(14px);
 }
 
 .header__inner {
@@ -44,20 +42,10 @@ const { routeTo } = useLocale()
   color: var(--text);
 }
 
-.header__prompt {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--cyan);
-}
-
 .header__name {
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-@media (max-width: 599px) {
-  .header__prompt {
-    display: none;
-  }
+  font-size: var(--text-lg);
+  font-weight: 750;
+  font-stretch: 115%;
+  letter-spacing: -0.02em;
 }
 </style>

@@ -134,8 +134,6 @@ function projectTitle(slug: string): string {
 }
 
 .skill__label {
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 

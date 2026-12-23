@@ -30,7 +30,7 @@ async function copyEmail() {
 
 <template>
   <div class="container container--narrow">
-    <PageHeader eyebrow="05 //" :title="t('contact.title')" :intro="t('contact.intro')" />
+    <PageHeader :title="t('contact.title')" :intro="t('contact.intro')" />
 
     <ul class="channels">
       <li class="channel surface">

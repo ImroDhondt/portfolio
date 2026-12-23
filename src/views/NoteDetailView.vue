@@ -73,10 +73,8 @@ const related = computed(() =>
 .back {
   display: inline-block;
   margin-top: var(--space-6);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 550;
+  font-size: var(--text-sm);
   text-decoration: none;
 }
 
@@ -91,10 +89,8 @@ const related = computed(() =>
 .head__meta {
   display: flex;
   gap: var(--space-4);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 550;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -129,10 +125,8 @@ const related = computed(() =>
 
 .extra__title {
   margin-bottom: var(--space-3);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 550;
+  font-size: var(--text-sm);
   color: var(--text);
 }
 

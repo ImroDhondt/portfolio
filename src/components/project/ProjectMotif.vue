@@ -7,6 +7,8 @@ import HandsetMotif from './motifs/HandsetMotif.vue'
 import HandsetWide from './motifs/HandsetWide.vue'
 import RoomsMotif from './motifs/RoomsMotif.vue'
 import TrailMotif from './motifs/TrailMotif.vue'
+import DropMotif from './motifs/DropMotif.vue'
+import DuelMotif from './motifs/DuelMotif.vue'
 import WorkflowPortrait from './motifs/WorkflowPortrait.vue'
 import StreamPortrait from './motifs/StreamPortrait.vue'
 import RoomsPortrait from './motifs/RoomsPortrait.vue'
@@ -24,6 +26,8 @@ const landscape = {
   handset: HandsetWide,
   rooms: RoomsMotif,
   trail: TrailMotif,
+  drop: DropMotif,
+  duel: DuelMotif,
 }
 
 /** Tall versions for narrow or portrait slots. */
@@ -33,6 +37,8 @@ const portrait = {
   stream: StreamPortrait,
   rooms: RoomsPortrait,
   trail: TrailPortrait,
+  drop: DropMotif,
+  duel: DuelMotif,
 }
 
 const motif = computed(() => (props.portrait ? portrait : landscape)[props.kind])

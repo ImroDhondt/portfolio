@@ -5,17 +5,18 @@ import type { Skill } from '@/types/content'
  * skill above "familiar" must point at the projects that demonstrate it.
  *
  * Project slugs used as evidence:
- *   qhse-platform | howestprime | freeze-or-sneeze | adria | ghost-haunter-incremental
+ *   qhse-platform | howestprime | freeze-or-sneeze | edge-case | keepers-of-conflict |
+ *   adria | ghost-haunter-incremental
  */
 export const skills: Skill[] = [
   /* Languages ------------------------------------------------------- */
-  { name: 'TypeScript', group: 'languages', level: 'primary', evidence: ['qhse-platform', 'howestprime'] },
+  { name: 'TypeScript', group: 'languages', level: 'primary', evidence: ['qhse-platform', 'howestprime', 'edge-case'] },
   { name: 'Kotlin', group: 'languages', level: 'primary', evidence: ['freeze-or-sneeze'] },
-  { name: 'C#', group: 'languages', level: 'primary', evidence: ['howestprime', 'adria'] },
+  { name: 'C#', group: 'languages', level: 'primary', evidence: ['howestprime', 'adria', 'keepers-of-conflict'] },
   { name: 'JavaScript', group: 'languages', level: 'used-in-projects', evidence: ['qhse-platform', 'adria'] },
   { name: 'SQL', group: 'languages', level: 'used-in-projects', evidence: ['qhse-platform', 'howestprime', 'adria'] },
   { name: 'HTML', group: 'languages', level: 'used-in-projects', evidence: ['qhse-platform', 'adria', 'freeze-or-sneeze'] },
-  { name: 'CSS', group: 'languages', level: 'used-in-projects', evidence: ['adria', 'howestprime', 'qhse-platform'] },
+  { name: 'CSS', group: 'languages', level: 'used-in-projects', evidence: ['edge-case', 'adria', 'howestprime', 'qhse-platform'] },
   { name: 'Shell scripting', group: 'languages', level: 'familiar', evidence: ['qhse-platform'] },
   { name: 'HCL / Terraform', group: 'languages', level: 'familiar', evidence: ['howestprime'] },
   { name: 'Lua / Luau', group: 'languages', level: 'learning', evidence: ['ghost-haunter-incremental'] },
@@ -23,7 +24,7 @@ export const skills: Skill[] = [
   /* Frontend -------------------------------------------------------- */
   { name: 'Vue 3', group: 'frontend', level: 'primary', evidence: ['adria'] },
   { name: 'Next.js', group: 'frontend', level: 'used-in-projects', evidence: ['qhse-platform'] },
-  { name: 'React', group: 'frontend', level: 'learning', evidence: ['qhse-platform'] },
+  { name: 'React', group: 'frontend', level: 'learning', evidence: ['qhse-platform', 'edge-case'] },
   { name: 'Jetpack Compose', group: 'frontend', level: 'primary', evidence: ['freeze-or-sneeze'] },
   { name: 'Blazor Server', group: 'frontend', level: 'used-in-projects', evidence: ['howestprime'] },
   { name: 'Tailwind CSS', group: 'frontend', level: 'used-in-projects', evidence: ['qhse-platform'] },
@@ -74,6 +75,11 @@ export const skills: Skill[] = [
   { name: 'Dagger Hilt', group: 'mobile', level: 'used-in-projects', evidence: ['freeze-or-sneeze'] },
   { name: 'Coroutines', group: 'mobile', level: 'used-in-projects', evidence: ['freeze-or-sneeze'] },
   { name: 'Canvas rendering', group: 'mobile', level: 'used-in-projects', evidence: ['freeze-or-sneeze'] },
+
+  /* Games ----------------------------------------------------------- */
+  { name: 'Unity', group: 'games', level: 'used-in-projects', evidence: ['keepers-of-conflict'] },
+  { name: 'Web animation', group: 'games', level: 'used-in-projects', evidence: ['edge-case'] },
+  { name: 'Roblox', group: 'games', level: 'learning', evidence: ['ghost-haunter-incremental'] },
 
   /* Databases ------------------------------------------------------- */
   { name: 'PostgreSQL', group: 'databases', level: 'primary', evidence: ['qhse-platform', 'howestprime'] },
@@ -161,11 +167,11 @@ export const skills: Skill[] = [
   {
     name: 'Vitest',
     group: 'testing',
-    level: 'familiar',
-    evidence: [],
+    level: 'used-in-projects',
+    evidence: ['edge-case'],
     caveat: {
-      en: 'Configured in the Adria team project, but no frontend test files were written there.',
-      nl: 'Geconfigureerd in het teamproject Adria, maar daar zijn geen frontendtests geschreven.',
+      en: 'Used to test the drop animation in Edge Case. Also configured in the Adria team project, but no frontend test files were written there.',
+      nl: 'Gebruikt om de valanimatie in Edge Case te testen. Ook geconfigureerd in het teamproject Adria, maar daar zijn geen frontendtests geschreven.',
     },
   },
   { name: 'Static analysis', group: 'testing', level: 'used-in-projects', evidence: ['adria'] },
@@ -176,8 +182,8 @@ export const currentlyLearning: { name: string; note: Record<'en' | 'nl', string
   {
     name: 'React',
     note: {
-      en: 'Coming from Vue, used inside the Next.js frontend of the QHSE platform.',
-      nl: 'Vanuit Vue, gebruikt in de Next.js-frontend van het QHSE-platform.',
+      en: 'Coming from Vue, used in the QHSE platform and in Edge Case.',
+      nl: 'Vanuit Vue, gebruikt in het QHSE-platform en in Edge Case.',
     },
   },
   {

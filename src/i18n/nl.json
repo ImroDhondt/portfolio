@@ -41,14 +41,12 @@
     "goHome": "Naar de homepagina"
   },
   "home": {
-    "command": "whoami",
     "statusTitle": "Huidige status",
     "featuredTitle": "Uitgelichte projecten",
-    "featuredIntro": "Vijf projecten die solo-eigenaarschap, gedistribueerde systemen, Android-ontwikkeling, teamwerk en actief leren tonen.",
+    "featuredIntro": "Zeven projecten, van een intern bedrijfsplatform tot games. Kies een kaart, of lees verder.",
     "capabilitiesTitle": "Kerncapaciteiten",
     "learningTitle": "Momenteel aan het leren",
     "aboutTitle": "Over mij",
-    "notesTitle": "Recente notities",
     "contactTitle": "Neem contact op",
     "contactPrompt": "Heb je een interessant idee, project, vraag of opportuniteit? Neem gerust contact op.",
     "readMoreAbout": "Lees meer over mij",
@@ -59,11 +57,11 @@
     "contactHeadline": "Start een gesprek.",
     "map": {
       "label": "Kaart van de domeinen waarin ik werk: web, Android, gedistribueerde systemen, game development en deployment.",
-      "web": "WEB",
-      "android": "ANDROID",
-      "distributed": "GEDISTRIBUEERD",
-      "gamedev": "GAMEDEV",
-      "deployment": "DEPLOYMENT"
+      "web": "Web",
+      "android": "Android",
+      "distributed": "Gedistribueerd",
+      "gamedev": "Games",
+      "deployment": "Deployment"
     },
     "timeline": {
       "label": "Traject tot nu",
@@ -71,7 +69,27 @@
       "secondary": "Informaticabeheer in het secundair",
       "howest": "Software Engineering aan Howest",
       "nowMark": "Nu"
-    }
+    },
+    "handLabel": "Projecten",
+    "demoTitle": "Speel een ronde Edge Case",
+    "demoIntro": "Ik bouwde deze val voor Edge Case, een van de puzzelgames over software engineering en cybersecurity die ik met een medestudent maak. Het voor de hand liggende antwoord scoort amper. Hoe zeldzamer het jouwe, hoe dieper je valt.",
+    "demoPrompt": "Noem een toets op een toetsenbord",
+    "demoPick": "Kies je antwoord",
+    "demoDropping": "Aan het vallen…",
+    "demoScored": "{answer} scoort {points} punten: {tier}",
+    "demoMore": "Over Edge Case",
+    "stackLabel": "Technologieën gebruikt in deze projecten",
+    "handPrevious": "Vorig project",
+    "handNext": "Volgend project",
+    "statusKey": {
+      "role": "Rol",
+      "focus": "Focus",
+      "building": "Bouwt aan",
+      "exploring": "Verkent",
+      "learning": "Leert",
+      "location": "Locatie"
+    },
+    "demoPlay": "Speel de volledige games"
   },
   "status": {
     "label": "Status",
@@ -120,7 +138,8 @@
     "technologies": "Technologieën",
     "links": "Links",
     "noPublicLinks": "Geen publieke links voor dit project.",
-    "confidential": "Repository en schermafbeeldingen worden voor dit project niet gepubliceerd."
+    "confidential": "Repository en schermafbeeldingen worden voor dit project niet gepubliceerd.",
+    "openLive": "Speel het live"
   },
   "section": {
     "overview": "Overzicht",
@@ -170,7 +189,8 @@
       "architecture": "Architectuur",
       "messaging": "Messaging",
       "devops": "DevOps en infrastructuur",
-      "testing": "Testen en kwaliteit"
+      "testing": "Testen en kwaliteit",
+      "games": "Games en animatie"
     },
     "evidenceLabel": "Bewijs",
     "noEvidence": "Nog geen projectbewijs",
@@ -229,7 +249,7 @@
   },
   "meta": {
     "projects": "Projecten — Imro Dhondt",
-    "projectsDescription": "Projecten van Imro Dhondt: een QHSE-platform, een gedistribueerd bioscoopsysteem, een Android-game, een hotelportaal in teamverband en een Roblox-leerproject.",
+    "projectsDescription": "Projecten van Imro Dhondt: een QHSE-platform, een gedistribueerd bioscoopsysteem, een Android-game, een dagelijkse trivia-game voor developers, een Unity-kaartgame, een hotelportaal in teamverband en een Roblox-leerproject.",
     "about": "Over mij — Imro Dhondt",
     "aboutDescription": "Wie Imro Dhondt is, waarom hij software engineering studeert en wat software bouwen hem leerde.",
     "skills": "Skills — Imro Dhondt",

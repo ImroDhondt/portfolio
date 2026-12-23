@@ -2,6 +2,9 @@
 import { useI18n } from 'vue-i18n'
 import { useLocale } from '@/composables/useLocale'
 import { useMediaQuery } from '@/composables/useMediaQuery'
+import { ref } from 'vue'
+import { vSpotlight } from '@/directives/spotlight'
+import { archiveEntry } from '@/data/archive'
 import type { Project } from '@/types/content'
 import StatusBadge from '@/components/common/StatusBadge.vue'
 import OwnershipBadge from '@/components/common/OwnershipBadge.vue'
@@ -10,6 +13,7 @@ import ProjectCover from './ProjectCover.vue'
 
 defineProps<{ project: Project }>()
 
+const hovered = ref(false)
 const { t } = useI18n()
 const { text, routeTo } = useLocale()
 /** Phones show the cover as a narrow side strip, so it needs the tall drawing. */
@@ -17,8 +21,14 @@ const narrow = useMediaQuery('(max-width: 719px)')
 </script>
 
 <template>
-  <article class="card">
-    <ProjectCover class="card__cover" :project="project" :portrait="narrow" />
+  <article
+    v-spotlight
+    class="card spotlight"
+    :style="{ '--hue': archiveEntry(project.slug).hue }"
+    @pointerenter="hovered = true"
+    @pointerleave="hovered = false"
+  >
+    <ProjectCover class="card__cover" :project="project" :portrait="narrow" :hovered="hovered" />
 
     <div class="card__body">
       <div class="card__badges">
@@ -60,13 +70,12 @@ const narrow = useMediaQuery('(max-width: 719px)')
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
-  transition: border-color var(--transition), transform var(--transition);
+  transition: border-color var(--transition);
 }
 
 .card:hover,
 .card:focus-within {
-  border-color: var(--cyan);
-  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--hue) 45%, var(--border));
 }
 
 .card__body {
@@ -139,15 +148,10 @@ const narrow = useMediaQuery('(max-width: 719px)')
 
   .card > .card__cover {
     flex: none;
-    width: 88px;
+    width: 108px;
     aspect-ratio: auto;
-    padding: 0;
     border-bottom: 0;
     border-right: var(--border-width) solid var(--border);
-  }
-
-  .card > .card__cover :deep(.cover__motif) {
-    inset: var(--space-3) var(--space-2);
   }
 
   .card__body {
@@ -170,11 +174,6 @@ const narrow = useMediaQuery('(max-width: 719px)')
   .card__meta,
   .card__tags {
     display: none;
-  }
-
-  .card:hover,
-  .card:focus-within {
-    transform: none;
   }
 }
 </style>

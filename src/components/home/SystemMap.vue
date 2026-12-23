@@ -2,7 +2,8 @@
 import { useI18n } from 'vue-i18n'
 
 /**
- * Static map of the areas Imro works in. A diagram, not live data.
+ * Map of the areas Imro works in. A diagram, not live data. The lights that
+ * travel along the lines follow Magic UI's Animated Beam.
  */
 const { t } = useI18n()
 
@@ -43,6 +44,14 @@ const center = { x: 214, y: 176 }
       pathLength="1"
       :d="`M${center.x} ${center.y}L${domain.x} ${domain.y}`"
     />
+    <path
+      v-for="(domain, i) in domains"
+      :key="`beam-${domain.key}`"
+      class="map__beam"
+      pathLength="1"
+      :style="{ animationDelay: `${i * 0.7}s` }"
+      :d="`M${center.x} ${center.y}L${domain.x} ${domain.y}`"
+    />
     <!-- Android and game development meet in the same project. -->
     <path class="map__bridge" d="M352 70Q420 190 318 298" />
 
@@ -65,7 +74,8 @@ const center = { x: 214, y: 176 }
   width: 100%;
   height: auto;
   overflow: visible;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-weight: 600;
 }
 
 .map__orbit {
@@ -82,6 +92,16 @@ const center = { x: 214, y: 176 }
   fill: none;
   stroke: color-mix(in srgb, var(--cyan) 45%, transparent);
   stroke-width: 1;
+}
+
+.map__beam {
+  fill: none;
+  stroke: var(--cyan-bright);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.12 2;
+  stroke-dashoffset: 0.13;
+  opacity: 0;
 }
 
 .map__bridge {
@@ -108,8 +128,7 @@ const center = { x: 214, y: 176 }
 
 .map__label {
   fill: var(--text);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: 14px;
 }
 
 
@@ -117,7 +136,6 @@ const center = { x: 214, y: 176 }
 @media (max-width: 959px) {
   .map__label {
     font-size: 17px;
-    letter-spacing: 0.08em;
   }
 
   .map__core text {
@@ -126,6 +144,10 @@ const center = { x: 214, y: 176 }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .map__beam {
+    animation: beam 3.5s ease-in-out infinite;
+  }
+
   .map__link {
     stroke-dasharray: 1;
     animation: link-draw 900ms var(--ease-out) both;
@@ -135,6 +157,20 @@ const center = { x: 214, y: 176 }
   .map__link:nth-of-type(3) { animation-delay: 160ms; }
   .map__link:nth-of-type(4) { animation-delay: 240ms; }
   .map__link:nth-of-type(5) { animation-delay: 320ms; }
+}
+
+@keyframes beam {
+  5% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
 }
 
 @keyframes link-draw {

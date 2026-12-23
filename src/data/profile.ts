@@ -46,7 +46,7 @@ export const profile: Profile = {
   statusRows: [
     { key: 'role', value: { en: 'software engineering student', nl: 'student software engineering' } },
     { key: 'focus', value: { en: 'web applications + Android', nl: 'webapplicaties + Android' } },
-    { key: 'building', value: { en: 'QHSE platform + mobile game', nl: 'QHSE-platform + mobiele game' } },
+    { key: 'building', value: { en: 'Keepers of Conflict + QHSE platform', nl: 'Keepers of Conflict + QHSE-platform' } },
     {
       key: 'exploring',
       value: {

@@ -5,11 +5,11 @@ import ArchiveCard from './ArchiveCard.vue'
 
 /**
  * Featured projects as an archive, not a uniform grid: the first entry
- * dominates, the next two follow at medium weight, the rest are compact.
+ * dominates, the next three follow at medium weight, the rest are compact.
  */
 defineProps<{ projects: Project[] }>()
 
-const variants: ArchiveVariant[] = ['feature', 'wide', 'tall', 'compact', 'compact']
+const variants: ArchiveVariant[] = ['feature', 'wide', 'tall', 'wide', 'compact', 'compact', 'compact']
 
 function variantAt(index: number): ArchiveVariant {
   return variants[index] ?? 'compact'
@@ -35,6 +35,8 @@ function variantAt(index: number): ArchiveVariant {
   .slot-2 { grid-area: e2; }
   .slot-3 { grid-area: e3; }
   .slot-4 { grid-area: e4; }
+  .slot-5 { grid-area: e5; }
+  .slot-6 { grid-area: e6; }
 
   .archive {
     display: grid;
@@ -43,8 +45,9 @@ function variantAt(index: number): ArchiveVariant {
     grid-template-areas:
       'e0 e0'
       'e1 e1'
-      'e2 e3'
-      'e2 e4';
+      'e2 e4'
+      'e3 e3'
+      'e5 e6';
   }
 }
 
@@ -54,7 +57,8 @@ function variantAt(index: number): ArchiveVariant {
     grid-template-areas:
       'e0 e0 e0 e0 e0 e0 e0 e0 e0 e0 e0 e0'
       'e1 e1 e1 e1 e1 e1 e1 e1 e2 e2 e2 e2'
-      'e3 e3 e3 e3 e4 e4 e4 e4 e2 e2 e2 e2';
+      'e3 e3 e3 e3 e3 e3 e3 e3 e2 e2 e2 e2'
+      'e4 e4 e4 e4 e5 e5 e5 e5 e6 e6 e6 e6';
   }
 }
 </style>

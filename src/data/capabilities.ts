@@ -34,7 +34,7 @@ export const capabilities: Capability[] = [
   },
   {
     key: 'mobile',
-    evidence: ['freeze-or-sneeze', 'ghost-haunter-incremental'],
+    evidence: ['freeze-or-sneeze', 'edge-case', 'keepers-of-conflict', 'ghost-haunter-incremental'],
     title: { en: 'Android and games', nl: 'Android en games' },
     items: {
       en: [

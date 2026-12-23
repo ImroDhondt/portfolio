@@ -43,9 +43,8 @@ const tone = computed(() => {
   padding: 2px var(--space-3);
   border: var(--border-width) solid var(--border-strong);
   border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
+  font-size: var(--text-sm);
+  font-weight: 550;
   white-space: nowrap;
   color: var(--text);
 }

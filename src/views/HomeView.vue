@@ -6,6 +6,9 @@ import { featuredProjects } from '@/data/projects'
 import SectionHeading from '@/components/common/SectionHeading.vue'
 import HomeHero from '@/components/home/HomeHero.vue'
 import ProjectArchive from '@/components/project/ProjectArchive.vue'
+import TechMarquee from '@/components/home/TechMarquee.vue'
+import StatusBoard from '@/components/home/StatusBoard.vue'
+import EdgeCaseDrop from '@/components/project/EdgeCaseDrop.vue'
 import CapabilityMatrix from '@/components/home/CapabilityMatrix.vue'
 import LearningQueue from '@/components/home/LearningQueue.vue'
 import AboutSplit from '@/components/home/AboutSplit.vue'
@@ -21,11 +24,11 @@ useSeo({
 </script>
 
 <template>
-  <div class="container">
+  <div>
     <HomeHero />
 
-    <section class="section" aria-labelledby="featured-title">
-      <SectionHeading id="featured-title" index="01" :title="t('home.featuredTitle')" />
+    <section class="container section" aria-labelledby="featured-title">
+      <SectionHeading id="featured-title" class="section__title" :title="t('home.featuredTitle')" />
       <div class="section__lede">
         <p class="section__intro">{{ t('home.featuredIntro') }}</p>
         <RouterLink class="section__more" :to="routeTo('projects')">
@@ -36,24 +39,35 @@ useSeo({
       <p class="swipe-hint" aria-hidden="true">{{ t('home.swipeHint') }} →</p>
     </section>
 
-    <section class="section" aria-labelledby="capabilities-title">
-      <SectionHeading id="capabilities-title" index="02" :title="t('home.capabilitiesTitle')" />
+    <TechMarquee />
+
+    <section class="container section" aria-labelledby="demo-title">
+      <EdgeCaseDrop title-id="demo-title" link />
+    </section>
+
+    <section class="container section" aria-labelledby="status-title">
+      <SectionHeading id="status-title" :title="t('home.statusTitle')" />
+      <StatusBoard />
+    </section>
+
+    <section class="container section" aria-labelledby="capabilities-title">
+      <SectionHeading id="capabilities-title" :title="t('home.capabilitiesTitle')" />
       <CapabilityMatrix />
       <p class="swipe-hint" aria-hidden="true">{{ t('home.swipeHint') }} →</p>
     </section>
 
-    <section class="section section--split" aria-labelledby="learning-title">
-      <SectionHeading id="learning-title" index="03" :title="t('home.learningTitle')" />
+    <section class="container section section--split" aria-labelledby="learning-title">
+      <SectionHeading id="learning-title" :title="t('home.learningTitle')" />
       <LearningQueue />
     </section>
 
-    <section class="section" aria-labelledby="about-title">
-      <SectionHeading id="about-title" index="04" :title="t('home.aboutTitle')" />
+    <section class="container section" aria-labelledby="about-title">
+      <SectionHeading id="about-title" :title="t('home.aboutTitle')" />
       <AboutSplit />
     </section>
 
-    <section class="section" aria-labelledby="contact-title">
-      <SectionHeading id="contact-title" index="05" :title="t('home.contactTitle')" />
+    <section class="container section" aria-labelledby="contact-title">
+      <SectionHeading id="contact-title" :title="t('home.contactTitle')" />
       <ContactEndpoint />
     </section>
   </div>
@@ -92,10 +106,8 @@ useSeo({
 }
 
 .section__more {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 550;
+  font-size: var(--text-sm);
   text-decoration: none;
 }
 

@@ -18,7 +18,7 @@ export const ghostHaunterIncremental: Project = {
   categories: ['game'],
   status: 'early-development',
   featured: true,
-  order: 5,
+  order: 7,
   ownership: 'solo',
   role: {
     en: 'Solo developer. A personal learning project.',

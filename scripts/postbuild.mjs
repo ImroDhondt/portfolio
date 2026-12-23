@@ -24,6 +24,8 @@ const projectSlugs = [
   'qhse-platform',
   'howestprime',
   'freeze-or-sneeze',
+  'edge-case',
+  'keepers-of-conflict',
   'adria',
   'ghost-haunter-incremental',
 ]
