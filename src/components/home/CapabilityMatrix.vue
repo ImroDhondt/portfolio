@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { AnimatePresence, motion } from 'motion-v'
 import { useLocale } from '@/composables/useLocale'
 import { capabilities } from '@/data/capabilities'
 import { archiveEntry } from '@/data/archive'
@@ -51,20 +50,16 @@ function show(key: string, slug: string) {
     </ul>
 
     <div class="can__stage" aria-hidden="true">
-      <AnimatePresence :initial="false">
-        <motion.div
+      <Transition name="swap">
+        <div
           :key="shown"
           class="can__card"
           :style="{ '--hue': archiveEntry(shown).hue }"
-          :initial="{ x: 24, opacity: 0 }"
-          :animate="{ x: 0, opacity: 1 }"
-          :exit="{ x: -24, opacity: 0 }"
-          :transition="{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }"
         >
-          <img class="can__art" :src="`${base}art/${shown}/card-full.webp`" alt="" />
+          <img class="can__art" :src="`${base}art/${shown}/card-full.webp`" alt="" loading="lazy" decoding="async" />
           <span class="can__name">{{ project.title }}</span>
-        </motion.div>
-      </AnimatePresence>
+        </div>
+      </Transition>
     </div>
   </div>
 </template>
@@ -149,6 +144,23 @@ function show(key: string, slug: string) {
     box-shadow:
       0 0 0 1px color-mix(in srgb, var(--hue) 60%, transparent),
       0 40px 80px -30px black;
+  }
+
+  .swap-enter-active,
+  .swap-leave-active {
+    transition:
+      opacity 350ms ease,
+      transform 400ms var(--ease-out);
+  }
+
+  .swap-enter-from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+
+  .swap-leave-to {
+    opacity: 0;
+    transform: translateX(-24px);
   }
 
   .can__art {

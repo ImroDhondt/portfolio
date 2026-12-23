@@ -30,6 +30,8 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  // scripts/postbuild.mjs reads the manifest and removes it.
+  build: { manifest: true },
   test: {
     environment: 'happy-dom',
     include: ['tests/**/*.spec.ts'],

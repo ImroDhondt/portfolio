@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { motion } from 'motion-v'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { useLocale } from '@/composables/useLocale'
@@ -51,13 +50,7 @@ function onKeydown(event: KeyboardEvent) {
           :to="routeTo(link.name)"
           :aria-current="isCurrent(link.name) ? 'page' : undefined"
         >
-          <motion.span
-            v-if="isCurrent(link.name)"
-            class="nav__pill"
-            layout-id="nav-pill"
-            :transition="{ type: 'spring', stiffness: 420, damping: 34 }"
-            aria-hidden="true"
-          />
+          <span v-if="isCurrent(link.name)" class="nav__pill" aria-hidden="true"></span>
           <span class="nav__text">{{ link.label }}</span>
         </RouterLink>
       </li>

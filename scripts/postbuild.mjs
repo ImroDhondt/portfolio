@@ -5,11 +5,13 @@
  *    the router knows but the build did not pre-render.
  * 2. Pre-render index.html at every known route. Without this, a static host
  *    answers deep links through the 404 fallback, which renders correctly but
- *    responds with HTTP 404 and keeps crawlers out.
+ *    responds with HTTP 404 and keeps crawlers out. Each copy also asks for the
+ *    code, styles and pictures of its own page right away, which saves a round
+ *    trip or two before the page shows.
  * 3. Write a sitemap and a robots.txt entry for the site's own domain.
  *    SITE_URL overrides the default, which is useful for a staging host.
  */
-import { copyFile, mkdir, writeFile, appendFile } from 'node:fs/promises'
+import { copyFile, mkdir, readFile, rm, writeFile, appendFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 
 const dist = resolve(process.cwd(), 'dist')
@@ -43,11 +45,41 @@ function routePaths() {
   return all
 }
 
-const shell = resolve(dist, 'index.html')
+const shell = await readFile(resolve(dist, 'index.html'), 'utf8')
+const manifest = JSON.parse(await readFile(resolve(dist, '.vite/manifest.json'), 'utf8'))
+await rm(resolve(dist, '.vite'), { recursive: true })
+
+const font = Object.entries(manifest).find(([name]) => name.endsWith('archivo-latin-wdth-normal.woff2'))[1].file
+const views = { '/projects': 'ProjectsView', '/about': 'AboutView', '/skills': 'SkillsView', '/contact': 'ContactView' }
+
+function hints(route) {
+  const [, locale, ...rest] = route.split('/')
+  const tags = [`<link rel="preload" href="/${font}" as="font" type="font/woff2" crossorigin>`]
+  if (!rest.length) {
+    tags.push(`<link rel="preload" href="/art/edge-case/hand-${locale}.webp" as="image" fetchpriority="high">`)
+    return tags
+  }
+  const view = rest.length > 1 ? 'ProjectDetailView' : views[`/${rest[0]}`]
+  const scripts = new Set()
+  const styles = new Set()
+  const collect = (name) => {
+    const chunk = manifest[name]
+    if (chunk.isEntry || scripts.has(chunk.file)) return
+    scripts.add(chunk.file)
+    chunk.css?.forEach((file) => styles.add(file))
+    chunk.imports?.forEach(collect)
+  }
+  collect(`src/views/${view}.vue`)
+  for (const file of scripts) tags.push(`<link rel="modulepreload" crossorigin href="/${file}">`)
+  for (const file of styles) tags.push(`<link rel="stylesheet" crossorigin href="/${file}">`)
+  return tags
+}
+
 for (const route of routePaths()) {
   const target = resolve(dist, `.${route}`, 'index.html')
   await mkdir(dirname(target), { recursive: true })
-  await copyFile(shell, target)
+  const html = shell.replace('</title>', `</title>\n    ${hints(route).join('\n    ')}`).replace('<html lang="en">', `<html lang="${route.slice(1, 3)}">`)
+  await writeFile(target, html, 'utf8')
 }
 console.log(`postbuild: pre-rendered ${routePaths().length} routes`)
 

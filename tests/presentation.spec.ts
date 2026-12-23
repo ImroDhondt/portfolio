@@ -5,7 +5,7 @@ import { DEMO_ANSWERS, DEMO_TIERS, dropDuration, dropPosition } from '@/data/edg
 import { archiveEntry } from '@/data/archive'
 import { findStory } from '@/data/story'
 
-const ART_FILES = ['full', 'wide', 'wide-hero', 'small', 'small-hero', 'card', 'card-hero', 'card-full', 'card-pop', 'depth']
+const ART_FILES = ['full', 'wide', 'wide-hero', 'small', 'small-hero', 'card', 'card-hero', 'card-full', 'card-pop', 'depth', 'hand-en', 'hand-nl']
 
 describe('project presentation', () => {
   it('gives every project its art, an archive entry and a static route', () => {

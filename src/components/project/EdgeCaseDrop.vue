@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { motion } from 'motion-v'
 import { useLocale } from '@/composables/useLocale'
 import { DEMO_ANSWERS, DEMO_TIERS } from '@/data/edgeCaseDemo'
 import { edgeCase } from '@/data/projects/edge-case'
@@ -78,7 +77,7 @@ onBeforeUnmount(() => {
       <p class="drop__intro">{{ t('home.demoIntro') }}</p>
       <p class="drop__prompt">{{ t('home.demoPrompt') }}</p>
       <div class="drop__answers" role="group" :aria-label="t('home.demoPick')">
-        <motion.button
+        <button
           v-for="(answer, i) in DEMO_ANSWERS"
           :key="answer.label"
           type="button"
@@ -86,13 +85,10 @@ onBeforeUnmount(() => {
           :class="{ 'answer--picked': picked === i }"
           :style="landed === i ? { '--tone': DEMO_TIERS[answer.depth - 1]!.color } : undefined"
           :aria-disabled="dropping"
-          :while-hover="{ y: -3 }"
-          :while-press="{ scale: 0.94 }"
-          :transition="{ type: 'spring', stiffness: 500, damping: 22 }"
           @click="play(i)"
         >
           {{ answer.label }}
-        </motion.button>
+        </button>
       </div>
       <p class="drop__status" role="status">{{ status }}</p>
       <div class="drop__links">
@@ -148,10 +144,16 @@ onBeforeUnmount(() => {
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   cursor: pointer;
+  transition: transform 180ms var(--ease-out);
 }
 
 .answer:hover {
+  transform: translateY(-2px);
   border-color: var(--motif-edge);
+}
+
+.answer:active {
+  transform: scale(0.96);
 }
 
 .answer--picked {

@@ -2,7 +2,6 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
-import { motion, MotionConfig } from 'motion-v'
 import AppHeader from '@/components/layout/AppHeader.vue'
 import AppFooter from '@/components/layout/AppFooter.vue'
 import TableBackdrop from '@/components/layout/TableBackdrop.vue'
@@ -17,22 +16,16 @@ const page = computed(() => `${String(route.name)}/${String(route.params.slug ??
 <template>
   <TableBackdrop />
   <a class="skip-link" href="#main">{{ t('nav.skipToContent') }}</a>
-  <MotionConfig reduced-motion="user">
-    <AppHeader />
-  </MotionConfig>
+  <AppHeader />
   <main id="main" tabindex="-1">
-    <MotionConfig reduced-motion="user">
-      <RouterView v-slot="{ Component }">
-        <motion.div
-          :key="page"
-          :initial="{ opacity: 0, y: 18 }"
-          :animate="{ opacity: 1, y: 0 }"
-          :transition="{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }"
-        >
+    <RouterView v-slot="{ Component }">
+      <!-- Only between pages: the first page is there at once. -->
+      <Transition name="page">
+        <div :key="page">
           <component :is="Component" />
-        </motion.div>
-      </RouterView>
-    </MotionConfig>
+        </div>
+      </Transition>
+    </RouterView>
   </main>
   <AppFooter />
 </template>
@@ -60,6 +53,28 @@ const page = computed(() => `${String(route.name)}/${String(route.params.slug ??
 
 main {
   flex: 1 0 auto;
+}
+
+/* The old page leaves at once, so two pages never share the screen. */
+.page-leave-active {
+  display: none;
+}
+
+.page-enter-active {
+  transition:
+    opacity 400ms ease,
+    transform 450ms var(--ease-out);
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active {
+    transition: none;
+  }
 }
 
 main:focus {

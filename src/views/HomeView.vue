@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useLocale } from '@/composables/useLocale'
 import { useSeo } from '@/composables/useSeo'
+import { breathe } from '@/three/support'
 import { featuredProjects } from '@/data/projects'
 import SectionHeading from '@/components/common/SectionHeading.vue'
 import HomeHero from '@/components/home/HomeHero.vue'
@@ -10,6 +12,17 @@ import EdgeCaseDrop from '@/components/project/EdgeCaseDrop.vue'
 import CapabilityMatrix from '@/components/home/CapabilityMatrix.vue'
 import AboutSplit from '@/components/home/AboutSplit.vue'
 import ContactEndpoint from '@/components/home/ContactEndpoint.vue'
+
+/**
+ * When the site opens here, the top is drawn first and the rest follows a frame
+ * later. Not when the browser returns to a spot further down: that needs the
+ * whole page at once.
+ */
+const complete = ref(window.history.state?.scroll != null || window.history.state?.back != null)
+onMounted(async () => {
+  await breathe()
+  complete.value = true
+})
 
 const { t } = useI18n()
 const { routeTo } = useLocale()
@@ -24,35 +37,37 @@ useSeo({
   <div>
     <HomeHero />
 
-    <section class="container section" aria-labelledby="featured-title">
-      <SectionHeading id="featured-title" class="section__title" :title="t('home.featuredTitle')" />
-      <div class="section__lede">
-        <p class="section__intro">{{ t('home.featuredIntro') }}</p>
-        <RouterLink class="section__more" :to="routeTo('projects')">
-          {{ t('actions.allProjects') }} →
-        </RouterLink>
-      </div>
-      <ProjectArchive :projects="featuredProjects" />
-    </section>
+    <template v-if="complete">
+      <section class="container section" aria-labelledby="featured-title">
+        <SectionHeading id="featured-title" class="section__title" :title="t('home.featuredTitle')" />
+        <div class="section__lede">
+          <p class="section__intro">{{ t('home.featuredIntro') }}</p>
+          <RouterLink class="section__more" :to="routeTo('projects')">
+            {{ t('actions.allProjects') }} →
+          </RouterLink>
+        </div>
+        <ProjectArchive :projects="featuredProjects" />
+      </section>
 
-    <section class="container section" aria-labelledby="demo-title">
-      <EdgeCaseDrop title-id="demo-title" link />
-    </section>
+      <section class="container section" aria-labelledby="demo-title">
+        <EdgeCaseDrop title-id="demo-title" link />
+      </section>
 
-    <section class="container section" aria-labelledby="capabilities-title">
-      <SectionHeading id="capabilities-title" :title="t('home.capabilitiesTitle')" />
-      <CapabilityMatrix />
-    </section>
+      <section class="container section" aria-labelledby="capabilities-title">
+        <SectionHeading id="capabilities-title" :title="t('home.capabilitiesTitle')" />
+        <CapabilityMatrix />
+      </section>
 
-    <section class="container section" aria-labelledby="about-title">
-      <SectionHeading id="about-title" :title="t('home.aboutTitle')" />
-      <AboutSplit />
-    </section>
+      <section class="container section" aria-labelledby="about-title">
+        <SectionHeading id="about-title" :title="t('home.aboutTitle')" />
+        <AboutSplit />
+      </section>
 
-    <section class="container section" aria-labelledby="contact-title">
-      <SectionHeading id="contact-title" :title="t('home.contactTitle')" />
-      <ContactEndpoint />
-    </section>
+      <section class="container section" aria-labelledby="contact-title">
+        <SectionHeading id="contact-title" :title="t('home.contactTitle')" />
+        <ContactEndpoint />
+      </section>
+    </template>
   </div>
 </template>
 

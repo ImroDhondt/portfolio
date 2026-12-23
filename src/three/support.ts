@@ -1,17 +1,47 @@
-/** Whether the browser can give us a WebGL2 context. Checked once. */
+/**
+ * Whether the browser can give us a WebGL2 context without a serious slowdown,
+ * so not one that is drawn by the processor. Checked once.
+ */
 let supported: boolean | undefined
 
 export function hasWebGL(): boolean {
   if (supported === undefined) {
     try {
-      const probe = document.createElement('canvas').getContext('webgl2')
-      supported = probe !== null
+      const probe = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })
+      const info = probe?.getExtension('WEBGL_debug_renderer_info')
+      const name = String(info ? probe?.getParameter(info.UNMASKED_RENDERER_WEBGL) : '')
+      supported = probe !== null && !/swiftshader|llvmpipe|basic render|software/i.test(name)
       probe?.getExtension('WEBGL_lose_context')?.loseContext()
     } catch {
       supported = false
     }
   }
   return supported
+}
+
+/** Lets the browser draw and answer input between two steps of heavy work. */
+export function breathe(): Promise<void> {
+  return new Promise((resolve) => {
+    if (document.hidden) setTimeout(resolve, 0)
+    else requestAnimationFrame(() => setTimeout(resolve, 0))
+  })
+}
+
+let calm: Promise<void> | undefined
+
+/**
+ * Resolves once the first page has loaded, has played its entrance and the
+ * browser has a moment to spare. Everything that is only decoration waits for it.
+ */
+export function whenCalm(): Promise<void> {
+  calm ??= (async () => {
+    if (document.readyState !== 'complete') {
+      await new Promise((resolve) => window.addEventListener('load', resolve, { once: true }))
+    }
+    await new Promise((resolve) => setTimeout(resolve, 1400))
+    if ('requestIdleCallback' in window) await new Promise((resolve) => requestIdleCallback(resolve, { timeout: 2500 }))
+  })()
+  return calm
 }
 
 export function prefersStill(): boolean {

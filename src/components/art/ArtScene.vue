@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { hasWebGL } from '@/three/support'
+import { hasWebGL, whenCalm } from '@/three/support'
 import type { ArtHandle } from '@/three/artStage'
 
 /**
@@ -36,6 +36,9 @@ let handle: ArtHandle | undefined
 let waiting: IntersectionObserver | undefined
 
 async function load() {
+  // The still picture is there already; depth can wait until the page is calm.
+  await whenCalm()
+  if (abort.signal.aborted) return
   const { mountArt } = await import('@/three/artStage')
   if (abort.signal.aborted || !canvas.value) return
   handle = mountArt(canvas.value, {
@@ -68,7 +71,7 @@ onMounted(() => {
       waiting?.disconnect()
       load().catch(() => undefined)
     },
-    { rootMargin: '300px' },
+    { rootMargin: '150px' },
   )
   waiting.observe(root.value!)
 })

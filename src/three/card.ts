@@ -11,7 +11,7 @@ import {
   KeepStencilOp,
   Mesh,
   MeshBasicMaterial,
-  MeshStandardMaterial,
+  MeshMatcapMaterial,
   OctahedronGeometry,
   type Material,
   type Object3D,
@@ -25,10 +25,10 @@ import {
   PointsMaterial,
   ShaderMaterial,
   type Texture,
-  TextureLoader,
   Vector2,
 } from 'three'
 import { accentFor } from './support'
+import { freeTexture, loadTexture } from './textures'
 
 export const CARD_WIDTH = 2
 export const CARD_HEIGHT = 2.86
@@ -128,8 +128,6 @@ function paintPlate(canvas: HTMLCanvasElement, text: CardText, accent: string): 
   context.fillText(text.kind, width / 2, height * 0.87)
 }
 
-const loader = new TextureLoader()
-
 /** The window: the background of the art, shifted by its own depth map. */
 function windowMaterial(): ShaderMaterial {
   return new ShaderMaterial({
@@ -222,8 +220,8 @@ export class Card {
   constructor(
     readonly slug: string,
     text: CardText,
-    onLoad: () => void,
-    onFail: () => void,
+    /** Light baked onto a ball, see scripts/hand-shine.mjs. */
+    shine: { metal: Texture; glass: Texture },
   ) {
     this.accent = accentFor(slug)
 
@@ -279,8 +277,8 @@ export class Card {
     this.dust.renderOrder = 2
     this.dust.layers.set(LAYER.hero)
 
-    const metal = new MeshStandardMaterial({ color: '#0d3036', roughness: 0.27, metalness: 0.82 })
-    const colour = new MeshStandardMaterial({ color: this.accent, roughness: 0.24, metalness: 0.62 })
+    const metal = new MeshMatcapMaterial({ color: '#0d3036', matcap: shine.metal, toneMapped: false })
+    const colour = new MeshMatcapMaterial({ color: this.accent, matcap: shine.metal, toneMapped: false })
     const frame = new Mesh(frameGeometry(), metal)
     const line = (grow: number, thick: number, depth: number) => {
       const shape = rounded(
@@ -304,7 +302,7 @@ export class Card {
     const edge = new Mesh(new ExtrudeGeometry(rim, { depth: 0.078, bevelEnabled: false, curveSegments: 10 }), colour)
     const gem = new Mesh(
       new OctahedronGeometry(0.11, 0),
-      new MeshStandardMaterial({ color: this.accent, roughness: 0.08, metalness: 0.1, flatShading: true, emissive: this.accent, emissiveIntensity: 0.25 }),
+      new MeshMatcapMaterial({ color: this.accent, matcap: shine.glass, flatShading: true, toneMapped: false }),
     )
     gem.position.set(0, WINDOW.bottom - 0.014, 0.09)
     gem.scale.set(1.3, 0.85, 0.7)
@@ -331,13 +329,13 @@ export class Card {
 
     this.root.add(shadow, mask, picture, this.subject, ...parts, this.dust)
     this.setText(text)
-    this.load(onLoad).catch(onFail)
   }
 
-  private async load(done: () => void): Promise<void> {
+  /** Fetches the art. Returns the textures, so they can be uploaded one by one. */
+  async load(): Promise<Texture[]> {
     const base = `${import.meta.env.BASE_URL}art/${this.slug}/`
     const [plate, subject, depth] = await Promise.all(
-      ['card', 'card-pop', 'depth'].map((name) => loader.loadAsync(`${base}${name}.webp`)),
+      ['card', 'card-pop', 'depth'].map((name) => loadTexture(`${base}${name}.webp`)),
     )
     this.textures.push(plate!, subject!, depth!)
     subject!.colorSpace = SRGBColorSpace
@@ -348,7 +346,7 @@ export class Card {
     this.inside.map = this.outside.map = subject!
     this.inside.needsUpdate = this.outside.needsUpdate = true
     this.inside.opacity = 1
-    done()
+    return [plate!, subject!, depth!, this.plate.texture]
   }
 
   setText(text: CardText): void {
@@ -383,7 +381,7 @@ export class Card {
   dispose(): void {
     this.plate.texture.dispose()
     this.dust.material.map?.dispose()
-    this.textures.forEach((texture) => texture.dispose())
+    this.textures.forEach(freeTexture)
   }
 }
 

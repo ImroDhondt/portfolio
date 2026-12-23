@@ -32,7 +32,7 @@ function stretchNearPointer(letters: HTMLElement[]) {
         setters[i]!(REST - 26 + near * 51)
       })
     },
-    { signal: abort.signal },
+    { signal: abort.signal, passive: true },
   )
   name.addEventListener('pointerleave', rest, { signal: abort.signal })
 }
@@ -45,9 +45,7 @@ onMounted(() => {
     const letters = gsap.utils.toArray<HTMLElement>('.hero__letter')
     gsap
       .timeline({ onComplete: () => stretchNearPointer(letters) })
-      .from(letters, { yPercent: 115, duration: 1.1, ease: 'expo.out', stagger: 0.035 })
-      .fromTo(letters, { '--w': 62 }, { '--w': REST, duration: 1.1, ease: 'expo.out', stagger: 0.035 }, 0.1)
-      .from('.hero__side > *', { y: 24, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08 }, 0.35)
+      .from(letters, { yPercent: 115, duration: 0.8, ease: 'expo.out', stagger: 0.025 })
   }, root.value!)
 })
 

@@ -9,11 +9,11 @@ import {
   Scene,
   GLSL3,
   type Texture,
-  TextureLoader,
   Vector2,
   WebGLRenderer,
 } from 'three'
-import { damp, prefersStill, Ticker } from './support'
+import { breathe, damp, prefersStill, Ticker } from './support'
+import { freeTexture, loadTexture } from './textures'
 
 /**
  * Gives the rendered project art real depth.
@@ -87,7 +87,6 @@ interface View {
   phase: number
 }
 
-const loader = new TextureLoader()
 const views = new Set<View>()
 const clock = new Ticker()
 const PICTURE = 16 / 9
@@ -121,6 +120,7 @@ function stage(): WebGLRenderer {
       ratio: { value: PICTURE },
     },
   })
+  gl.debug.checkShaderErrors = import.meta.env.DEV
   const mesh = new Mesh(triangle, material)
   mesh.frustumCulled = false
   scene = new Scene()
@@ -222,17 +222,23 @@ export function mountArt(canvas: HTMLCanvasElement, options: ArtOptions): ArtHan
   }
   let gone = false
   const { base, size } = options
-  void Promise.all([`${base}${size}.webp`, `${base}${size}-hero.webp`, `${base}depth.webp`].map((url) => loader.loadAsync(url)))
-    .then((textures) => {
-      if (gone) return textures.forEach((texture) => texture.dispose())
+  void Promise.all([`${base}${size}.webp`, `${base}${size}-hero.webp`, `${base}depth.webp`].map(loadTexture))
+    .then(async (textures) => {
       for (const texture of textures) {
         // Colours pass straight through, so the canvas matches the still image.
         texture.colorSpace = NoColorSpace
         texture.generateMipmaps = false
         texture.minFilter = LinearFilter
       }
+      // One upload per frame, so the page keeps moving.
+      for (const texture of textures) {
+        await breathe()
+        if (gone) return textures.forEach(freeTexture)
+        stage().initTexture(texture)
+      }
+      await stage().compileAsync(scene, camera)
+      if (gone) return textures.forEach(freeTexture)
       view.textures = textures
-      stage()
       draw(view)
       options.onReady()
       wake()
@@ -270,7 +276,7 @@ export function mountArt(canvas: HTMLCanvasElement, options: ArtOptions): ArtHan
       seen.disconnect()
       resize.disconnect()
       views.delete(view)
-      view.textures.forEach((texture) => texture.dispose())
+      view.textures.forEach(freeTexture)
     },
   }
 }
