@@ -13,6 +13,8 @@ interface Options {
   active: number
   onActive: (index: number) => void
   onOpen: (index: number) => void
+  /** The art could not be loaded: show the flat cards instead. */
+  onFail: () => void
 }
 
 interface Slot {
@@ -65,7 +67,7 @@ export class Hand {
     this.active = options.active
     this.centre = (options.cards.length - 1) / 2
     this.slots = options.cards.map((data) => {
-      const card = new Card(data.slug, data, () => this.start())
+      const card = new Card(data.slug, data, () => this.start(), options.onFail)
       const scene = new Scene()
       scene.environment = environment
       scene.environmentIntensity = 0.5

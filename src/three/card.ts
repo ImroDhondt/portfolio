@@ -223,6 +223,7 @@ export class Card {
     readonly slug: string,
     text: CardText,
     onLoad: () => void,
+    onFail: () => void,
   ) {
     this.accent = accentFor(slug)
 
@@ -330,7 +331,7 @@ export class Card {
 
     this.root.add(shadow, mask, picture, this.subject, ...parts, this.dust)
     this.setText(text)
-    void this.load(onLoad)
+    this.load(onLoad).catch(onFail)
   }
 
   private async load(done: () => void): Promise<void> {

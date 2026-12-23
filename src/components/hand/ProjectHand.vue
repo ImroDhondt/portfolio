@@ -66,6 +66,11 @@ onMounted(async () => {
       active: active.value,
       onActive: (index) => (active.value = index),
       onOpen: open,
+      onFail: () => {
+        hand?.destroy()
+        hand = undefined
+        flat.value = true
+      },
     })
     hand.deal()
     if (!prefersStill()) {
