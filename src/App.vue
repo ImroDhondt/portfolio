@@ -58,6 +58,10 @@ const page = computed(() => `${String(route.name)}/${String(route.params.slug ??
   transform: translateY(0);
 }
 
+main {
+  flex: 1 0 auto;
+}
+
 main:focus {
   outline: none;
 }

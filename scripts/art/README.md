@@ -11,3 +11,6 @@ mkdir -p out
 ```
 
 `ghost.py` needs the game's map: set `GHOST_MAP` to `map/Map.json` of the Ghost Haunter repository.
+
+`desk.py` is the scene on the about page. It takes the figures out of the other scripts and puts them
+around one laptop; `export_desk.py` writes it to `public/about`.

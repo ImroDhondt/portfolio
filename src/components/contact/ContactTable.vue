@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import AvailabilityCard from './AvailabilityCard.vue'
 import ChannelCards from './ChannelCards.vue'
 
-/** The last card on the table: when Imro is available, and how to reach him. */
+/** When Imro is available, and how to reach him. */
 const props = defineProps<{ heading: 'h1' | 'p'; intro: string }>()
 const { t } = useI18n()
 const compact = computed(() => props.heading === 'p')
@@ -21,7 +20,6 @@ const compact = computed(() => props.heading === 'p')
       <p class="table__intro">{{ intro }}</p>
     </div>
     <ChannelCards class="table__channels" />
-    <div class="table__ace"><AvailabilityCard /></div>
   </div>
 </template>
 
@@ -58,48 +56,15 @@ const compact = computed(() => props.heading === 'p')
   line-height: 1.5;
 }
 
-.table__ace {
-  position: relative;
-  justify-self: center;
-  width: min(72%, 330px);
-  margin-block: var(--space-5);
-  transform: rotate(4deg);
-}
-
-@media (min-width: 620px) {
+@media (min-width: 1000px) {
   .table {
-    grid-template-columns: minmax(0, 1fr) clamp(200px, 30vw, 380px);
-    column-gap: clamp(var(--space-6), 6vw, 5.5rem);
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+    column-gap: var(--space-8);
     align-items: center;
   }
 
-  .table__channels {
-    grid-column: 1 / -1;
-    max-width: 760px;
-  }
-
-  .table__ace {
-    grid-column: 2;
-    grid-row: 1;
-    width: 100%;
-  }
-}
-
-@media (min-width: 1000px) {
-  .table {
-    row-gap: var(--space-7);
-  }
-
   .table__statement {
-    font-size: clamp(3rem, 4.8vw, 4.5rem);
-  }
-
-  .table__channels {
-    grid-column: 1;
-  }
-
-  .table__ace {
-    grid-row: 1 / 3;
+    font-size: clamp(2.9rem, 4.3vw, 4.1rem);
   }
 
   .table--compact .table__statement {

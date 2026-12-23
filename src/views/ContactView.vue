@@ -27,4 +27,10 @@ useSeo({
   padding-block: var(--space-6) var(--space-7);
   overflow-x: clip;
 }
+
+@media (min-width: 620px) {
+  .contact {
+    padding-block: clamp(var(--space-7), 12svh, 10rem) var(--space-8);
+  }
+}
 </style>

@@ -9,13 +9,14 @@ import ProjectCard from './ProjectCard.vue'
 
 /**
  * The gallery. With a mouse the cards stand side by side in a fan and the one
- * you point at unfolds. On touch screens and small windows they form a pile
- * that you deal through by scrolling the page, held in place by `sticky` only.
+ * you point at unfolds. Tablets and small windows get a plain grid. Phones get
+ * a pile that you deal through by scrolling, held in place by `sticky` only.
  */
 const props = defineProps<{ projects: Project[] }>()
 
 const { t } = useI18n()
 const fan = useMediaQuery('(min-width: 960px) and (min-height: 560px) and (hover: hover)')
+const pile = useMediaQuery('(max-width: 719px) and (orientation: portrait)')
 const still = useMediaQuery('(prefers-reduced-motion: reduce)')
 const root = ref<HTMLElement | null>(null)
 const chosen = ref(props.projects[0]?.slug)
@@ -55,6 +56,13 @@ function lean(event: PointerEvent) {
   })
 }
 
+/** Without the fan a card opens once it is in view; in the pile only the top one. */
+function isOpen(slug: string, index: number) {
+  if (fan.value) return index === openIndex.value
+  if (!seen.value.has(slug)) return false
+  return !pile.value || !props.projects.slice(index + 1).some((project) => seen.value.has(project.slug))
+}
+
 /** In the pile, a subject rises out of its card once the card is in view. */
 function watchPile() {
   observer?.disconnect()
@@ -90,7 +98,7 @@ onMounted(() => {
   }, root.value!)
 })
 
-watch([fan, () => props.projects], () => void nextTick(watchPile))
+watch([fan, pile, () => props.projects], () => void nextTick(watchPile))
 
 onBeforeUnmount(() => {
   window.clearTimeout(timer)
@@ -104,7 +112,7 @@ onBeforeUnmount(() => {
   <div
     ref="root"
     class="gallery"
-    :class="fan ? 'gallery--fan' : 'gallery--pile'"
+    :class="fan ? 'gallery--fan' : 'gallery--full'"
     :style="{ '--n': projects.length }"
     @pointermove="lean"
   >
@@ -122,7 +130,7 @@ onBeforeUnmount(() => {
       >
         <ProjectCard
           :project="project"
-          :open="fan ? index === openIndex : seen.has(project.slug)"
+          :open="isOpen(project.slug, index)"
           :distance="fan ? index - openIndex : 0"
           :eager="fan ? index < 7 : index < 2"
         />
@@ -197,49 +205,68 @@ onBeforeUnmount(() => {
   transform: translateY(40%) rotate(3deg);
 }
 
-/* The pile ---------------------------------------------------------- */
+/* Full cards: a grid, and a pile on phones ----------------------------- */
 
-.gallery--pile .gallery__row {
-  --height: clamp(480px, 100svh - 190px, 720px);
-  --title-size: clamp(2.1rem, 9.6vw, 4rem);
-  container-type: inline-size;
+.gallery--full .gallery__row {
+  /* Never tied to the height of the window: on phones that changes while you
+     scroll, when the address bar slides away. */
+  --height: clamp(530px, 142vw, 640px);
+  --title-size: clamp(1.9rem, 8.6vw, 3rem);
   display: grid;
   gap: var(--space-7);
 }
 
-.gallery--pile .gallery__item {
+.gallery--full .gallery__item {
   --art-w: max(var(--height) * 1.18, 100cqw);
-  --art-x: calc(50cqw - var(--focus) * var(--art-w));
+  /* The subject goes to the middle, as far as the picture reaches. */
+  --art-x: clamp(100cqw - var(--art-w), 50cqw - var(--focus) * var(--art-w), 0px);
   --art-bottom: calc(var(--height) - var(--art-w) * 0.5625 - 8px);
+  container-type: inline-size;
   height: var(--height);
 }
 
-@media (min-height: 640px) {
-  .gallery--pile .gallery__item {
+@media (min-width: 720px) {
+  .gallery--full .gallery__row {
+    --height: 560px;
+    --title-size: 2.6rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-5);
+  }
+
+  /* One wide card first, and one last when a card would stand alone. */
+  .gallery--full .gallery__item:first-child,
+  .gallery--full .gallery__item:last-child:nth-child(even) {
+    --height: 600px;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 719px) and (orientation: portrait) {
+  .gallery--full .gallery__item {
     position: sticky;
-    top: calc(104px + var(--i) * 5px);
+    top: calc(84px + var(--i) * 5px);
   }
 
   /* A card reached by keyboard comes out of the pile. */
-  .gallery--pile .gallery__item:focus-within {
+  .gallery--full .gallery__item:focus-within {
     z-index: 5;
   }
 }
 
-.gallery--pile .deal-enter-active,
-.gallery--pile .deal-leave-active {
+.gallery--full .deal-enter-active,
+.gallery--full .deal-leave-active {
   transition:
     opacity 320ms ease,
     transform 420ms var(--ease-out);
 }
 
-.gallery--pile .deal-enter-from,
-.gallery--pile .deal-leave-to {
+.gallery--full .deal-enter-from,
+.gallery--full .deal-leave-to {
   opacity: 0;
   transform: translateY(60px) rotate(3deg);
 }
 
-.gallery--pile .deal-leave-active {
+.gallery--full .deal-leave-active {
   position: absolute;
   width: 100%;
 }

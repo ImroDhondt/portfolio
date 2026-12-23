@@ -19,7 +19,7 @@ html {
 }
 
 body {
-  min-height: 100vh;
+  min-height: 100svh;
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -27,6 +27,13 @@ body {
   line-height: var(--leading-normal);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* The footer always reaches the bottom of the window. */
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
 }
 
 img,

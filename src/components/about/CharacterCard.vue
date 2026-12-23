@@ -3,16 +3,14 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { gsap } from 'gsap'
 import { useLocale } from '@/composables/useLocale'
-import { archiveEntry } from '@/data/archive'
-import { featuredProjects } from '@/data/projects'
 import { profile } from '@/data/profile'
 import { prefersStill } from '@/three/support'
 import { suits } from '@/components/skills/suits'
-import MonogramEmblem from './MonogramEmblem.vue'
 
 /**
- * Imro's own card. It leans towards the pointer, which also moves the foil
- * and the layers in the window. The back holds the facts.
+ * Imro's own card, made like the project cards: one scene, here his desk with
+ * the figure of every project on it. It leans towards the pointer and the
+ * figures move a little ahead of the room. The back holds the facts.
  */
 const { t } = useI18n()
 const { text } = useLocale()
@@ -27,7 +25,7 @@ const turnedBy = { value: 0 }
 let steer: ((x: number, y: number) => void) | undefined
 let idle: gsap.core.Tween | undefined
 
-/** All ten suits, once: the foil shines through this pattern. */
+/** All ten suits, once: printed on the back. */
 const pattern = `url("data:image/svg+xml,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 64" width="160" height="64">${Object.values(suits)
     .map(({ mark }, i) => {
@@ -40,8 +38,6 @@ const pattern = `url("data:image/svg+xml,${encodeURIComponent(
     })
     .join('')}</svg>`,
 )}")`
-
-const middle = (featuredProjects.length - 1) / 2
 
 function turn() {
   back.value = !back.value
@@ -68,7 +64,7 @@ onMounted(() => {
   }
   steer = (x, y) => gsap.to(pointer, { x, y, duration: 0.7, ease: 'power3.out', overwrite: true, onUpdate: paint })
 
-  // Until someone moves it, the card sways so the foil shows itself.
+  // Until someone moves it, the card sways a little.
   const sway = () => {
     idle = gsap.to(pointer, { x: 0.55, y: -0.4, duration: 3.6, ease: 'sine.inOut', yoyo: true, repeat: -1, onUpdate: paint })
   }
@@ -90,22 +86,13 @@ onMounted(() => {
   stage.value!.addEventListener('pointerleave', () => steer?.(0, 0), { signal })
 
   gsap.from(stage.value, {
-    y: 260,
-    rotation: 16,
-    scale: 0.8,
+    y: 90,
+    rotation: 5,
     opacity: 0,
     duration: 1.2,
     ease: 'expo.out',
     clearProps: 'transform,opacity',
   })
-  gsap.from(stage.value!.querySelectorAll('.fan__card'), {
-    rotation: 0,
-    duration: 1.1,
-    delay: 0.45,
-    ease: 'power3.out',
-    clearProps: 'transform',
-  })
-
   // No reason to keep swaying off screen.
   const watcher = new IntersectionObserver(([entry]) => idle?.paused(!entry?.isIntersecting))
   watcher.observe(stage.value!)
@@ -126,22 +113,12 @@ onBeforeUnmount(() => {
         <div ref="body" class="body" :style="{ '--suits': pattern }">
           <div class="face front" :inert="back" :aria-hidden="back">
             <div class="window">
-              <div class="rays"></div>
-              <div class="foil"></div>
-              <div class="fan" aria-hidden="true">
-                <img
-                  v-for="(project, i) in featuredProjects"
-                  :key="project.slug"
-                  class="fan__card"
-                  :src="`${base}art/${project.slug}/small.webp`"
-                  alt=""
-                  :style="{ '--i': i - middle, '--hue': archiveEntry(project.slug).hue }"
-                />
-              </div>
-              <div class="floor"></div>
+              <img class="scene" :src="`${base}about/desk.webp`" alt="" width="1000" height="1430" decoding="async" />
             </div>
-            <MonogramEmblem class="monogram" />
-            <span class="gem" aria-hidden="true"></span>
+            <div class="frame" aria-hidden="true"></div>
+            <div class="figures">
+              <img class="scene scene--near" :src="`${base}about/desk-figures.webp`" alt="" width="1000" height="1430" decoding="async" />
+            </div>
             <div class="plate">
               <p class="plate__name">{{ profile.name }}</p>
               <p class="plate__class">{{ text(profile.role) }}</p>
@@ -152,7 +129,6 @@ onBeforeUnmount(() => {
 
           <div class="face rear" :inert="!back" :aria-hidden="!back">
             <div class="rear__pattern" aria-hidden="true"></div>
-            <MonogramEmblem class="rear__mark" />
             <dl class="facts">
               <div>
                 <dt>{{ t('about.school') }}</dt>
@@ -228,171 +204,87 @@ onBeforeUnmount(() => {
   inset: 0;
   border-radius: 5.5cqw;
   backface-visibility: hidden;
-  background:
-    linear-gradient(150deg, #47878d 0, #1b4e56 16%, #0d2f35 46%, #174850 72%, #0b2a30);
+  background: linear-gradient(160deg, #1d535a, #0b2c31 30%, #08262a);
   box-shadow:
-    inset 0 0 0 1.5px rgb(190 255 246 / 0.4),
-    inset 0 3px 4px rgb(255 255 255 / 0.25),
-    inset 0 -4px 6px rgb(0 0 0 / 0.45),
-    calc(var(--x) * -22px) calc(34px + var(--y) * -14px) 60px -14px rgb(0 0 0 / 0.75);
-}
-
-/* The metal of the front carries a thin rainbow that slides with the card. */
-.front {
-  transform-style: preserve-3d;
-  background:
-    linear-gradient(
-        115deg,
-        transparent 20%,
-        #ff9ccb80 32%,
-        #ffe9a680 40%,
-        #9dffe080 48%,
-        #9cc4ff80 56%,
-        #d5b3ff80 64%,
-        transparent 78%
-      )
-      calc(50% + var(--x) * 50%) calc(50% + var(--y) * 50%) / 240% 240%,
-    linear-gradient(150deg, #47878d 0, #1b4e56 16%, #0d2f35 46%, #174850 72%, #0b2a30);
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    calc(var(--x) * -18px) calc(30px + var(--y) * -12px) 56px -16px rgb(1 10 12 / 0.85);
 }
 
 .rear {
   transform: rotateY(180deg);
 }
 
-/* Window --------------------------------------------------------------- */
+/* Scene ------------------------------------------------------------------ */
 
 .window {
   position: absolute;
-  inset: 5cqw 5cqw 39.2cqw;
+  inset: 2.4cqw;
   overflow: hidden;
-  border: 0.9cqw solid var(--cyan);
-  border-radius: 4cqw;
-  background: radial-gradient(circle at 50% 42%, #2ba79d, #0b4a50 46%, #04191d 82%);
-  box-shadow:
-    0 0 0 0.6cqw #04191d,
-    inset 0 0 8cqw rgb(0 0 0 / 0.7);
+  border-radius: 3.4cqw;
+  background: #0b262b;
 }
 
-.rays {
+.frame {
   position: absolute;
-  inset: -30%;
-  background: repeating-conic-gradient(from 3deg at 50% 47%, rgb(150 255 240 / 0.2) 0 5deg, transparent 5deg 15deg);
-  mask: radial-gradient(circle at 50% 47%, #000 10%, transparent 58%);
-  translate: calc(var(--x) * 2cqw) calc(var(--y) * 2cqw);
+  inset: calc(2.4cqw - 1px);
+  border: 1.5px solid color-mix(in srgb, var(--cyan) 55%, transparent);
+  border-radius: 3.5cqw;
 }
 
-.fan {
+.figures {
   position: absolute;
-  left: 50%;
-  top: 11cqw;
-  translate: calc(var(--x) * -1.8cqw) calc(var(--y) * -1.5cqw);
+  inset: 2.4cqw;
+  overflow: hidden;
+  border-radius: 3.4cqw;
 }
 
-.fan__card {
+/* A little larger than the window, so moving it never shows an edge. */
+.scene {
   position: absolute;
-  left: -15cqw;
-  width: 30cqw;
+  inset: -2%;
+  width: 104%;
   max-width: none;
-  height: 42cqw;
+  height: 104%;
   object-fit: cover;
-  border: 0.8cqw solid color-mix(in oklab, var(--hue) 75%, #0b2c31);
-  border-radius: 2.5cqw;
-  box-shadow: 0 1.5cqw 4cqw rgb(0 0 0 / 0.55);
-  transform-origin: 50% 175%;
-  transform: rotate(calc(var(--i) * 12.5deg));
+  translate: calc(var(--x) * -0.7cqw) calc(var(--y) * -0.5cqw);
 }
 
-.floor {
-  position: absolute;
-  inset: 45% 0 0;
-  background: linear-gradient(transparent, #03171bd9 58%, #03171b);
+.scene--near {
+  translate: calc(var(--x) * 0.9cqw) calc(var(--y) * 0.6cqw);
 }
 
-.monogram {
-  position: absolute;
-  left: 22cqw;
-  top: 42cqw;
-  width: 56cqw;
-  filter: drop-shadow(0 3cqw 4cqw rgb(0 0 0 / 0.6));
-  transform: translateZ(46px);
-}
-
-.gem {
-  position: absolute;
-  left: 50%;
-  bottom: 35.4cqw;
-  width: 15cqw;
-  height: 7.6cqw;
-  margin-left: -7.5cqw;
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-  background: conic-gradient(from 0deg at 50% 50%, #2cb4a8 0 25%, #0f6b6b 0 50%, #3fd3c4 0 75%, #d6fffa 0);
-}
-
-/* Name plate ------------------------------------------------------------- */
+/* Name ------------------------------------------------------------------- */
 
 .plate {
   position: absolute;
-  inset: auto 6cqw 5.5cqw;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  height: 29.5cqw;
-  border-radius: 3cqw;
-  background: linear-gradient(#0a2a30, #0f383f);
-  box-shadow:
-    0 0 0 1px rgb(160 240 230 / 0.45),
-    0 0 0 0.9cqw #0b2c32,
-    0 0 0 1.15cqw rgb(160 240 230 / 0.28),
-    inset 0 1cqw 3cqw rgb(0 0 0 / 0.5);
-  text-align: center;
+  inset: auto 2.4cqw 2.4cqw;
+  padding: 22cqw 5cqw 5.5cqw;
+  border-radius: 0 0 3.4cqw 3.4cqw;
+  background: linear-gradient(transparent, rgb(6 25 28 / 0.82) 42%, #06191c 72%);
 }
 
 .plate__name {
   font-size: 10.5cqw;
   font-weight: 820;
-  font-stretch: 116%;
+  font-stretch: 122%;
   line-height: 1;
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
 
 .plate__class {
-  margin-top: 2.2cqw;
-  font-size: 4.2cqw;
+  margin-top: 2.4cqw;
+  font-size: max(4.1cqw, 0.875rem);
   font-weight: 650;
-  line-height: 1.2;
+  line-height: 1.25;
   color: var(--cyan);
 }
 
 .plate__line {
-  margin-top: 1.6cqw;
-  font-size: max(3.3cqw, 0.75rem);
-  line-height: 1.3;
+  margin-top: 1cqw;
+  font-size: max(3.6cqw, 0.8125rem);
+  line-height: 1.35;
   color: var(--text-soft);
-}
-
-/* Foil ----------------------------------------------------------------- */
-
-.foil {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    115deg,
-    #ff7ab8 0,
-    #ffe08a 9%,
-    #7dffd6 18%,
-    #7ab6ff 27%,
-    #c79bff 36%,
-    #ff7ab8 45%
-  );
-  background-size: 260% 260%;
-  background-position: calc(50% + var(--x) * 45%) calc(50% + var(--y) * 45%);
-  /* The suits only show where the light falls. */
-  mask:
-    var(--suits) 0 0 / 34cqw auto,
-    radial-gradient(circle at calc(50% + var(--x) * 45%) calc(45% + var(--y) * 45%), #000, #0004 45%, #0002);
-  mask-composite: intersect;
-  opacity: 0.8;
 }
 
 .glare {
@@ -402,7 +294,7 @@ onBeforeUnmount(() => {
   pointer-events: none;
   background: radial-gradient(
     circle at calc(50% + var(--x) * 45%) calc(50% + var(--y) * 45%),
-    rgb(214 255 250 / 0.34),
+    rgb(214 255 250 / 0.2),
     rgb(214 255 250 / 0.07) 34%,
     transparent 58%
   );
@@ -413,9 +305,9 @@ onBeforeUnmount(() => {
 
 .rear__pattern {
   position: absolute;
-  inset: 3.5cqw;
-  border: 0.8cqw solid var(--cyan);
-  border-radius: 4cqw;
+  inset: 2.4cqw;
+  border: 1.5px solid color-mix(in srgb, var(--cyan) 55%, transparent);
+  border-radius: 3.4cqw;
   background: #0a2d33;
   overflow: hidden;
 }
@@ -427,14 +319,6 @@ onBeforeUnmount(() => {
   background: var(--cyan);
   mask: var(--suits) 0 0 / 40cqw auto;
   opacity: 0.09;
-}
-
-/* Struck into the back like a watermark. */
-.rear__mark {
-  position: absolute;
-  right: 9cqw;
-  top: 8cqw;
-  width: 17cqw;
 }
 
 .facts {

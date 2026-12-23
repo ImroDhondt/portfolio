@@ -100,6 +100,8 @@ in `scripts/art/` (no image generators). They use what the projects themselves o
 Sneeze, the bug and the depth colours come from Edge Case, and the Ghost Haunter house is built from
 the game's own map file. The other scenes are illustrations of the idea and never imitate a screen.
 
+The card on the about page shows the figures of all seven projects on one desk (`scripts/art/desk.py`).
+
 Real screenshots live in `public/shots/<slug>/` and are listed under `shots` in `src/data/story.ts`.
 Check the sharing permissions before adding more: the QHSE platform is marked confidential.
 

@@ -15,7 +15,7 @@ const year = new Date().getFullYear()
 
 const pages = ['home', 'projects', 'about', 'skills', 'contact']
 /** Only on pages that do not deal the project cards themselves. */
-const showDeck = computed(() => route.name === 'about' || route.name === 'skills')
+const showDeck = computed(() => ['about', 'skills', 'contact'].includes(String(route.name)))
 </script>
 
 <template>

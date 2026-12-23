@@ -343,7 +343,7 @@ const made = computed(() => {
   opacity: 0;
 }
 
-.card--open .card__shade::after {
+.gallery--fan .card--open .card__shade::after {
   opacity: 1;
 }
 
@@ -357,33 +357,43 @@ const made = computed(() => {
 
 /* Phones and tablets: a pile of full cards --------------------------- */
 
-.gallery--pile .card__spine {
+.gallery--full .card__spine {
   display: none;
 }
 
 
-.gallery--pile .card__body {
+.gallery--full .card__body {
+  isolation: isolate;
   right: calc(var(--edge) + 16px);
   bottom: calc(var(--edge) + 16px);
   left: calc(var(--edge) + 16px);
   gap: var(--space-2);
 }
 
-.gallery--pile .card__shade::before {
+.gallery--full .card__shade::before {
   opacity: 0;
 }
 
-.gallery--pile .card__shade::after {
-  opacity: 1;
-  background: linear-gradient(0deg, #06191c 34%, rgba(5, 22, 25, 0.88) 48%, transparent 72%);
+.gallery--full .card__shade::after {
+  opacity: 0;
 }
 
-.gallery--pile .card__tagline {
+/* The shade belongs to the text, so it reaches above the first line. */
+.gallery--full .card__body::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -5rem -16px -16px;
+  border-radius: 0 0 13px 13px;
+  background: linear-gradient(0deg, #06191c calc(100% - 9.5rem), rgba(5, 22, 25, 0.86) calc(100% - 5rem), transparent);
+}
+
+.gallery--full .card__tagline {
   font-size: var(--text-base);
 }
 
 @media (max-width: 519px) {
-  .gallery--pile .card__cta {
+  .gallery--full .card__cta {
     justify-self: stretch;
     justify-content: center;
   }

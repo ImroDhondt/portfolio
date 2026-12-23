@@ -72,7 +72,6 @@ onMounted(() => {
     if (still()) return
     gsap.from('.channel__card', {
       y: 48,
-      rotation: (i) => 5 - i * 3,
       duration: 0.9,
       delay: 0.12,
       ease: 'expo.out',
@@ -331,32 +330,23 @@ onBeforeUnmount(() => {
   background-color: color-mix(in oklab, var(--cyan-bright), white calc(var(--spark) * 8%));
 }
 
-/* Upright cards, held like a hand ------------------------------------ */
+/* Upright cards, side by side ----------------------------------------- */
 
 @media (min-width: 620px) {
   .channels {
-    grid-template-columns: 1.24fr 1fr 1fr;
-    gap: 0;
+    grid-template-columns: 1.16fr 1fr 1fr;
+    gap: var(--space-4);
   }
 
   .channel {
     container-type: inline-size;
-    transform: rotate(-1.5deg);
     transition: transform 460ms var(--ease-out);
-  }
-
-  .channel--github {
-    transform: translate(-1%, 3px);
-  }
-
-  .channel--linkedin {
-    transform: translate(-2%, 8px) rotate(1.5deg);
   }
 
   .channel:hover,
   .channel:focus-within {
     z-index: 2;
-    transform: translateY(-10px);
+    transform: translateY(-6px);
   }
 
   /* Keeps the card under the pointer while it lifts. */
@@ -373,23 +363,27 @@ onBeforeUnmount(() => {
 
   .channel__card {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr auto;
+    /* The same rows on every card, so the names line up. */
+    grid-template-rows: auto 112px 1fr auto;
     gap: var(--space-3);
     min-height: 292px;
-    padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
+    padding: var(--space-4);
   }
 
   .channel__pip {
     display: block;
     width: 22px;
-    margin-left: -6px;
   }
 
   .channel__sign {
     align-self: center;
     justify-self: center;
-    width: min(56cqw, 118px);
+    width: min(56cqw, 104px);
     height: auto;
+  }
+
+  .channel__link {
+    align-self: start;
   }
 
   .channel__address {
@@ -403,10 +397,6 @@ onBeforeUnmount(() => {
     font-weight: 750;
     text-decoration: underline;
     text-underline-offset: 0.25em;
-  }
-
-  .channel__copy {
-    margin-left: -8px;
   }
 }
 </style>
